@@ -1,0 +1,126 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"> 
+
+  <h:head>
+    <title>P.P.P.P 2.0!</title>
+  </h:head>
+
+  <h:body>
+    <h:form id="formPedido">
+      <p:messages id="messages" showDetail="true" closable="true"/>
+
+    <p:panel header="Inserção de Dados (Pedido):">
+      <h:panelGrid columns="2" cellpadding="5">
+        <p:outputLabel value="Código:"/>
+        <p:inputText value="#{ctlPedido.pedido.codigo}"/>
+
+        <p:outputLabel value="Data:"/>
+        <p:inputMask value="#{ctlPedido.pedido.data_pedido}" mask="99/99/9999"/>
+
+        <p:outputLabel value="Quantidade:"/>
+        <p:inputNumber value="#{ctlPedido.pedido.quantidade}" decimalPlaces="0"/>
+
+        <p:outputLabel value="Tipo de Produto:"/>
+        <p:selectOneMenu value="#{ctlPedido.tipoProduto}">
+          <f:selectItem itemLabel="Selecione" itemValue=""/>
+          <f:selectItem itemLabel="Perecível" itemValue="perecivel"/>
+          <f:selectItem itemLabel="Permanente" itemValue="permanente"/>
+          <p:ajax update="painelProduto" process="@this"/>
+        </p:selectOneMenu>
+
+      </h:panelGrid>
+
+      <p:separator/>
+
+      <p:outputPanel id="painelProduto">
+        <p:fieldset legend="Dados do Produto Perecível" rendered="#{ctlPedido.tipoProduto == 'perecivel'}">
+          <h:panelGrid columns="2" cellpadding="5">
+            <h:outputLabel value="Código Produto:"/>
+            <p:inputNumber value="#{ctlPedido.perecivel.codigo}" decimalPlaces="0"/>
+            <h:outputLabel value="Descrição:" />
+            <p:inputText value="#{ctlPedido.perecivel.descricao}"/>
+            <h:outputLabel value="Valor Unidade:"/>
+            <p:inputNumber value="#{ctlPedido.perecivel.valor_unit}"/>
+            <h:outputLabel value="Data Validade:"/>
+            <p:inputMask value="#{ctlPedido.perecivel.data_validade}" mask="99/99/9999"/>
+            <h:outputLabel value="Origem:" />
+            <p:inputText value="#{ctlPedido.perecivel.cidade_origem}"/>
+          </h:panelGrid>
+
+        </p:fieldset>
+
+        <p:fieldset legend="Dados do Produto Permanente" rendered="#{ctlPedido.tipoProduto == 'permanente'}">
+          <h:panelGrid columns="2" cellpadding="5">
+            <h:outputLabel value="Código Produto:"/>
+            <p:inputText value="#{ctlPedido.permanente.codigo}"/>
+            <h:outputLabel value="Descrição:" />
+            <p:inputText value="#{ctlPedido.permanente.descricao}"/>
+            <h:outputLabel value="Valor Unidade:"/>
+            <p:inputText value="#{ctlPedido.permanente.valor_unit}"/>
+            <h:outputLabel value="Desvalorização:"/>
+            <p:inputNumber value="#{ctlPedido.permanente.perc_desvalorizacao}"/>
+            <h:outputLabel value="Escritório:"/>
+            <p:selectBooleanButton value="#{ctlPedido.permanente.escritorio}"/>
+          </h:panelGrid>
+
+        </p:fieldset>
+
+      </p:outputPanel>
+
+      <f:facet name="footer">
+        <p:commandButton value="Finalizar Pedido" action="#{ctlPedido.finalizar}" update="@form" icon="pi pi-check"/>
+      </f:facet>
+    
+    </p:panel>
+
+      <p:outputPanel rendered="#{ctlPedido.imprimirResumo}" style="margin-top: 20px">
+        <p:staticMessage severity="info" summary="RESUMO DO PEDIDO / PRODUTO" style="width: 100%"/>
+        <p:panelGrid columns="2" style="width: 100%">
+          <h:outputText value="Data:"/>
+          <h:outputText value="#{ctlPedido.ultimoPedido.data_pedido}"/>
+          <h:outputText value="Código do Pedido:"/>
+          <h:outputText value="#{ctlPedido.ultimoPedido.codigo}"/>
+          <h:outputText value="Qtde:"/>
+          <h:outputText value="#{ctlPedido.ultimoPedido.quantidade}"/>
+
+          <h:outputText value="Código do Produto:"/>
+          <h:outputText value="#{ctlPedido.ultimoPedido.item.codigo}"/>
+          <h:outputText value="Valor da Unidade:"/>
+          <h:outputText value="#{ctlPedido.ultimoPedido.item.valor_unit}"/>          
+
+          <h:panelGroup rendered="#{ctlPedido.tipoAntigoProduto == 'Permanente'}">
+            <h:outputText value="Tipo:"/>
+            <h:outputText value="Permanente" />
+            <h:outputText value="Desvalorização:"/>
+            <h:outputText value="#{ctlPedido.ultimoPedido.permanente.perc_desvalorizacao}"/>
+            <h:outputText value="Escritório:"/>
+            <h:outputText value="#{ctlPedido.ultimoPedido.permanente.escritorio}"/>
+          </h:panelGroup>
+
+          <h:panelGroup rendered="#{ctlPedido.tipoAntigoProduto == 'Perecivel'}">
+            <h:outputText value="Tipo:"/>
+            <h:outputText value="Perecivel"/>
+            <h:outputText value="Validade:"/>
+            <h:outputText value="#{ctlPedido.ultimoPedido.perecivel.data_validade}"/>
+            <h:outputText value="Origem:"/>
+            <h:outputText value="#{ctlPedido.ultimoPedido.perecivel.cidade_origem}"/>
+          </h:panelGroup>
+
+          <h:outputText value="Descrição do Produto:" />
+          <h:outputText value="#{ctlPedido.ultimoPedido.item.descricao}" />
+          <h:outputText value="Total:"/>
+          <h:outputText value="#{ctlPedido.ultimoPedido.calcValorTotal()}" style="font-weight: bold; color: green"/>
+        </p:panelGrid>
+      </p:outputPanel>
+
+      <p:separator />
+      <p:button value="VOLTAR" outcome="/exemploAula/exFinal" icon="pi pi-arrow-left" styleClass="ui-button-secondary"/>
+      <p:button value="PROX" outcome="/exemploPrimeFace/exCicloVida" icon="pi pi-arrow-right" styleClass="ui-button-secondary"
+                style="margin-left: 10px;"/>
+    </h:form>
+
+  </h:body>
+
+</html>

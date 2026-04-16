@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+  <h:head>
+    <title>P.P.P.P!</title>
+  </h:head>
+
+  <h:body>
+    <h1>"Produto, Perecível, Permanente, Pedido" </h1>
+    <h2> Inserção de dados: </h2>
+    <h:form>
+      <h3> Pedido: </h3>
+      Código:
+        <h:inputText value="#{ctlPedido.pedido.codigo}"/>
+        <br/>
+      Data:
+        <h:inputText value="#{ctlPedido.pedido.data_pedido}"/>
+        <br/>
+      Quantidade:
+        <h:inputText value="#{ctlPedido.pedido.quantidade}"/>
+        <br/>
+        <br/>
+      Tipo de Produto:
+      <h:selectOneMenu value="#{ctlPedido.tipoProduto}">
+        <f:selectItem itemLabel="Selecione" itemValue=""/>
+        <f:selectItem itemLabel="Perecível" itemValue="perecivel"/>
+        <f:selectItem itemLabel="Permanente" itemValue="permanente"/>
+        <f:ajax render="painelTriste" />
+      </h:selectOneMenu>
+      <br/>
+      <br/>
+      <h:panelGroup id="painelTriste">
+        <h:panelGroup rendered="#{ctlPedido.tipoProduto == 'perecivel'}">
+          Código Produto:
+          <h:inputText value="#{ctlPedido.perecivel.codigo}"/>
+          <br/>
+          Descrição:
+          <h:inputText value="#{ctlPedido.perecivel.descricao}"/>
+          <br/>
+          Valor:
+          <h:inputText value="#{ctlPedido.perecivel.valor_unit}"/>
+          <br/>
+          Data Validade:
+          <h:inputText value="#{ctlPedido.perecivel.data_validade}"/>
+          <br/>
+          Cidade Origem:
+          <h:inputText value="#{ctlPedido.perecivel.cidade_origem}"/>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{ctlPedido.tipoProduto == 'permanente'}">
+          Código Produto:
+          <h:inputText value="#{ctlPedido.permanente.codigo}"/>
+          <br/>
+          Descrição:
+          <h:inputText value="#{ctlPedido.permanente.descricao}"/>
+          <br/>
+          Valor:
+          <h:inputText value="#{ctlPedido.permanente.valor_unit}"/>
+          <br/>
+          Desvalorização:
+          <h:inputText value="#{ctlPedido.permanente.perc_desvalorizacao}"/>
+          <br/>
+          Escritório:
+          <h:selectBooleanCheckbox value="#{ctlPedido.permanente.escritorio}"/>
+        </h:panelGroup>
+      </h:panelGroup>
+      <br/>
+      <br/>
+      <h:commandButton value="Finalizar Pedido" action="#{ctlPedido.finalizar}"/>
+      <br/>
+      <br/>
+      <h:panelGroup rendered="#{ctlPedido.imprimirResumo}">
+        <h:panelGrid columns="1" border="1" >
+          <h:outputText value="+------------------------------+"/>
+          <h:outputText value="|   Resumo: Pedido / Produto   |"/>
+          <h:outputText value="+------------------------------+"/>
+          <h:outputText value="[Pedido]"/>
+          <h:outputText value="data: #{ctlPedido.ultimoPedido.data_pedido}"/>
+          <h:outputText value="codigo: #{ctlPedido.ultimoPedido.codigo}"/>
+          <h:outputText value="qtde: #{ctlPedido.ultimoPedido.quantidade}"/>
+          <h:outputText value="[Produto]"/>
+          <h:outputText value="codigo: #{ctlPedido.ultimoPedido.item.codigo}"/>
+          <h:outputText value="valor_uni: #{ctlPedido.ultimoPedido.item.valor_unit}"/>
+
+          <h:panelGroup rendered="#{ctlPedido.tipoAntigoProduto == 'Permanente'}">
+            <h:outputText value="[Permanente]"/>
+            <h:outputText value="desvalorizacao: #{ctlPedido.ultimoPedido.permanente.perc_desvalorizacao}"/>
+            <h:outputText value="escritorio: #{ctlPedido.ultimoPedido.permanente.escritorio}"/>
+          </h:panelGroup>
+
+          <h:panelGroup rendered="#{ctlPedido.tipoAntigoProduto == 'Perecivel'}">
+            <h:outputText value="[Perecivel]"/>
+            <h:outputText value="validade: #{ctlPedido.ultimoPedido.perecivel.data_validade}"/>
+            <h:outputText value="origem: #{ctlPedido.ultimoPedido.perecivel.cidade_origem}"/>
+          </h:panelGroup>
+
+        <h:outputText value="total: #{ctlPedido.ultimoPedido.calcValorTotal()}"/>
+        <h:outputText value="desc: #{ctlPedido.ultimoPedido.item.descricao}"/>
+        <h:outputText value="+------------------------------+"/>
+        </h:panelGrid>
+      </h:panelGroup>
+      <br/>
+      <br/>
+      <h:link value="VOLTAR" outcome="/exemploAula/exViewRequest"/>
+      <br/>
+      <br/>
+      <h:link value="TABELA" outcome="/exemploAula/exTabela"/>
+      <br/>
+      <br/>
+      <h:link value="PROX" outcome="/exemploPrimeFace/exFinalBonito"/>
+    </h:form>
+  </h:body>
+</html>

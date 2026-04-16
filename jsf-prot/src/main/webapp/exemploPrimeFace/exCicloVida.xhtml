@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Ciclo de Vida JSF </title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px;}
+        .dashboard-container { max-width: 1200px; margin: 0 auto; position: relative; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .status-badge { display: inline-block; padding: 10px 20px; background: #0d6efd; color: white; border-radius: 5px; font-weight: bold; font-size: 1.2rem; }
+        
+        .grid-mvc { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; position: relative; margin-top: 50px; padding-top: 20px; }
+        .camada { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 2; position: relative; border: 2px solid #dee2e6; transition: all 0.5s; }
+        .camada h3 { margin-top: 0; color: #495057; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        
+        .dado-box { background: #e9ecef; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 1rem; margin-top: 15px; border: 1px solid #ced4da; }
+        .sub-titulo-dado { font-weight: bold; color: #495057; display: block; margin-bottom: 5px;}
+        
+        /* BLOCO DE CÓDIGO JAVA */
+        .java-code { background-color: #f8f9fa; font-family: 'Courier New', Courier, monospace; font-size: 0.95rem; line-height: 1.4; color: #212529; }
+        .keyword { color: #0d6efd; font-weight: bold; }
+        
+        /* MOTOR DE ANIMAÇÃO ESPACIAL CSS REFINADO (ENTRE CAMADAS) */
+        .seta-animada {
+            position: absolute;
+            font-size: 5rem; 
+            color: #dc3545; /* Vermelho vibrante */
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10;
+            top: -30px; 
+            transform-origin: center center;
+        }
+        
+        /* Mapeamento de coordenadas centralizadas nas bordas */
+        .pos-fase-1 { left: 33.33%; top: 140px; transform: rotate(0deg) translate(-50%, -50%); color: #6c757d; } /* Volta pro Navegador */
+        .pos-fase-2 { left: 33.33%; top: 140px; transform: rotate(0deg) translate(-50%, -50%); } /* Na borda Navegador -> Componente */
+        .pos-fase-3 { left: 33.33%; top: 230px; transform: rotate(0deg) translate(-50%, -50%); color: #ffc107; } /* Fica na borda Componente */
+        .pos-fase-4 { left: 66.66%; top: 150px; transform: rotate(0deg) translate(-50%, -50%); } /* Na borda Componente -> Bean */
+        .pos-fase-5 { left: 66.66%; top: 150px; transform: rotate(0deg) translate(-50%, -50%); color: #0d6efd; } /* Fica na borda Bean */
+        .pos-fase-6 { left: 28%; top: 120px; transform: rotate(180deg) translate(-50%, -50%); color: #198754; } /* Volta o HTML pro Navegador */
+
+        /* DESTAQUE VISUAL DE MUTAÇÃO  */
+        .highlight-phase-2 { border-color: #0d6efd !important; border-width: 4px !important; }
+        .highlight-phase-4 { border-color: #198754 !important; border-width: 4px !important; }
+        .inner-highlight { background: #d1e7dd; border-color: #0f5132 !important; transition: background 0.5s; }
+
+        .controles { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 20px; text-align: center; }
+        .btn { padding: 10px 20px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; margin: 0 10px; }
+        .btn-primary { background: #0d6efd; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+    </style>
+</h:head>
+
+  <h:body>
+    <div class="dashboard-container">
+      <h:form id="formSimulador">
+      <div class="header">
+        <h2>Ciclo de Vida JSF</h2>
+        <div class="status-badge">
+          <h:outputText value="#{ctlSimuladorBean.faseAtual.titulo}" />
+        </div>
+        <p><h:outputText value="#{ctlSimuladorBean.faseAtual.descricao}" /></p>
+      </div>
+
+      <div class="grid-mvc">
+        <div class="seta-animada #{ctlSimuladorBean.faseAtual.cssPosition}">➔</div>
+
+        <p:panel header="Client-Side (Navegador)"
+          styleClass="camada #{ctlSimuladorBean.faseAtual == 'RENDER_RESPONSE' ? 'highlight-phase-2' : ''}">
+          <div class="dado-box">
+            <span class="sub-titulo-dado">HTTP Request Parameter:</span>
+            <p:inputText value="#{ctlSimuladorBean.dadoInputNavegador}" style="width:100%" placeholder="Digite algo..." />
+          </div>
+        </p:panel>
+
+        <p:panel header="UIComponent Tree (Servidor)"
+          styleClass="camada #{ctlSimuladorBean.faseAtual == 'APPLY_REQUEST_VALUES' ? 'highlight-phase-2' : ''}">
+          <p:outputPanel id="pnlTree">
+            <div class="dado-box #{ctlSimuladorBean.faseAtual == 'APPLY_REQUEST_VALUES' ? 'inner-highlight' : ''}">
+              <span class="sub-titulo-dado">UIInput.submittedValue:</span>
+              <h:outputText value="#{ctlSimuladorBean.submittedValue == null ? 'null' : ctlSimuladorBean.submittedValue}"
+                styleClass="#{ctlSimuladorBean.submittedValue == null ? '' : 'valor-preenchido'}" />
+            </div>
+                        
+            <div class="dado-box #{ctlSimuladorBean.faseAtual == 'PROCESS_VALIDATIONS' ? 'inner-highlight' : ''}">
+              <span class="sub-titulo-dado">UIInput.localValue:</span>
+              <h:outputText value="#{ctlSimuladorBean.localValue == null ? 'null' : ctlSimuladorBean.localValue}"
+                styleClass="#{ctlSimuladorBean.localValue == null ? '' : 'valor-preenchido'}" />
+            </div>
+          </p:outputPanel>
+        </p:panel>
+
+        <p:panel header="Backing Bean (Model)"
+          styleClass="camada #{ctlSimuladorBean.faseAtual == 'UPDATE_MODEL_VALUES' ? 'highlight-phase-4' : ''}">
+          <p:outputPanel id="pnlBean"
+            styleClass="dado-box java-code #{ctlSimuladorBean.faseAtual == 'UPDATE_MODEL_VALUES' ? 'inner-highlight' : ''}">
+            <span class="sub-titulo-dado">Value Bound:</span>
+            <span class="keyword">this</span>.nome = 
+            <h:outputText value="#{ctlSimuladorBean.dadoBackingBean == null ? 'null' : ctlSimuladorBean.dadoBackingBean}"
+              styleClass="#{ctlSimuladorBean.dadoBackingBean == null ? '' : 'valor-preenchido'}" />
+            <span style="color: #6c757d;">;</span>
+            <br/>
+            <br/>
+            <span class="keyword">@Named</span>
+            <br/>
+            <span class="keyword">@ViewScoped</span>
+            <br/>
+            <span class="keyword">public class</span> SimuladorBean { 
+            <br/>
+            &#160;&#160;<span class="keyword">private</span> String nome;
+            <br/>
+            }
+          </p:outputPanel>
+        </p:panel>
+      </div>
+
+      <div class="controles">
+        <div style="margin-bottom: 20px;">
+          <p:selectBooleanCheckbox id="chkErro" value="#{ctlSimuladorBean.erroValidacao}" itemLabel="Simular falha na validação"
+                                   style="color: #dc3545; font-weight: bold;"/>
+        </div>
+        <p:commandButton value="Avançar Fase" action="#{ctlSimuladorBean.avancarFase}" update="@form"
+                         icon="pi pi-step-forward" styleClass="ui-button-raised" />
+        <p:commandButton value="Reset" action="#{ctlSimuladorBean.reiniciar}" update="@form"
+                        icon="pi pi-refresh" styleClass="ui-button-outlined ui-button-secondary" style="margin-left: 10px;"/>
+      </div>
+      <p:separator />
+      <p:button value="VOLTAR" outcome="/exemploPrimeFace/exFinalBonito" icon="pi pi-arrow-left" styleClass="ui-button-secondary" />
+      </h:form>
+    </div>
+  </h:body>
+</html>

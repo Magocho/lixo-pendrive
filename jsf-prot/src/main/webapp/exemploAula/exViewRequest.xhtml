@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+  <h:body>
+    <h1>"View e Request" </h1>
+    <br/>
+    <h:form>      
+      Descrição (RequestScoped):
+      <h:inputText value="#{ctlProduto.teste_produto.descricao}"/>
+      <br/>
+      <br/>
+      <h:outputText value="#{ctlProduto.teste_produto.descricao}"/>
+      <br/>
+      <br/>
+      <h:commandButton value="Atualizar Request"/>
+    </h:form>      
+      <br/>
+      <br/>
+    <h:form>      
+      Descrição (ViewScoped):
+      <h:inputText value="#{ctlPermanente.teste_permanente.descricao}"/>
+      <br/>
+      <br/>
+      <h:outputText value="#{ctlPermanente.teste_permanente.descricao}"/>
+      <br/>
+      <br/>
+      <h:commandButton value="Atualizar View"/>
+      <br/>
+      <br/>
+      <h:link value="PROX" outcome="/exemploAula/exFinal"/>
+      <br/>
+      <br/>
+      <h:link value="VOLTAR" outcome="/exemploAula/exGetSet"/>
+    </h:form>      
+  </h:body>
+ 
+</html>
