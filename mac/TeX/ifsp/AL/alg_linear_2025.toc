@@ -1,0 +1,52 @@
+\babel@toc {brazilian}{}\relax 
+\contentsline {chapter}{\numberline {1}Matrizes}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Definição de Matriz}{2}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Ordem de Matriz}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Matriz quadrada}{2}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Matriz coluna}{2}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}Matriz linha}{2}{subsection.1.1.4}%
+\contentsline {subsection}{\numberline {1.1.5}Diagonal principal}{2}{subsection.1.1.5}%
+\contentsline {subsection}{\numberline {1.1.6}Matriz escalar}{3}{subsection.1.1.6}%
+\contentsline {subsection}{\numberline {1.1.7}Matriz unidade \(\left (I\right )\)}{3}{subsection.1.1.7}%
+\contentsline {subsection}{\numberline {1.1.8}Matriz zero}{3}{subsection.1.1.8}%
+\contentsline {subsection}{\numberline {1.1.9}Igualdade de Matriz}{3}{subsection.1.1.9}%
+\contentsline {section}{\numberline {1.2}Adição de Matriz}{3}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Subtração de Matriz}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Propriedade da adição e subtração de matrizes}{3}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Propriedade da multiplicação de uma matriz por um escalar}{3}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}Multiplicação de Matrizes}{3}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Exercício}{4}{subsection.1.3.1}%
+\contentsline {section}{\numberline {1.4}Determinantes}{4}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Exercício}{4}{subsection.1.4.1}%
+\contentsline {section}{\numberline {1.5}Escalonamento de Matriz}{4}{section.1.5}%
+\contentsline {subsubsection}{Exemplo}{5}{section*.2}%
+\contentsline {subsection}{\numberline {1.5.1}Exercício}{5}{subsection.1.5.1}%
+\contentsline {section}{\numberline {1.6}Matriz transposta}{5}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Matriz inversa}{5}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Exercício}{5}{subsection.1.6.2}%
+\contentsline {section}{\numberline {1.7}Sistemas Lineares}{6}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}Classificação dos sistemas lineares}{6}{subsection.1.7.1}%
+\contentsline {subsection}{\numberline {1.7.2}Exercício}{6}{subsection.1.7.2}%
+\contentsline {chapter}{\numberline {2}Espaço vetorial}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Espaços Vetoriais}{7}{section.2.1}%
+\contentsline {subsubsection}{Propriedades da adição (A)}{7}{section*.3}%
+\contentsline {subsubsection}{Propriedades do produto por escalar (PPe)}{7}{section*.4}%
+\contentsline {subsubsection}{Exemplo}{8}{section*.5}%
+\contentsline {subsection}{\numberline {2.1.1}Exercício}{8}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Subespaço Vetorial}{9}{section.2.2}%
+\contentsline {subsubsection}{Exemplo}{9}{section*.6}%
+\contentsline {subsection}{\numberline {2.2.1}Dependência Linear}{9}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Geradores de um espaço vetorial}{9}{subsection.2.2.2}%
+\contentsline {subsubsection}{Exemplo}{9}{section*.7}%
+\contentsline {section}{\numberline {2.3}Base e Dimensão para um Espaço Vetorial}{10}{section.2.3}%
+\contentsline {subsubsection}{Espaços das linhas de uma matriz}{10}{section*.8}%
+\contentsline {subsubsection}{Exemplos}{10}{section*.9}%
+\contentsline {subsection}{\numberline {2.3.1}Exercício}{10}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Coordenadas de um vetor em relação à Base}{11}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Exercício}{11}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}Mudança de Base}{11}{section.2.5}%
+\contentsline {subsubsection}{Exemplo}{11}{section*.10}%
+\contentsline {subsection}{\numberline {2.5.1}Exercício}{12}{subsection.2.5.1}%
+\contentsline {section}{\numberline {2.6}Transformações Lineares}{12}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Autovalor e Autovetor}{12}{subsection.2.6.1}%
+\contentsline {subsubsection}{Equação característica}{12}{section*.11}%

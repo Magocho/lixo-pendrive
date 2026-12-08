@@ -1,0 +1,449 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.1.30)  30 JUN 2026 21:21
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**aula.tex
+(./aula.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/geometry/geometry.s
+ty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks18
+) (/home/lucas/.local/share/texlive/2025/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2026/01/26 v26.2 The multilingual framework for LuaLaTeX, pdfLaT
+eX and XeLaTeX
+\babel@savecnt=\count286
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2078.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2080.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2082.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2083.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2084.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2086.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2111.
+\U@D=\dimen157
+\l@unhyphenated=\language90
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/generic/babel/txtbabel.de
+f)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count287
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/generic/babel/locale/pt/b
+abel-brazilian.tex)
+Package babel Info: Importing font and identification data for brazilian
+(babel)             from babel-pt-BR.ini. Reported on input line 4330.
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/generic/babel-portuges/br
+azilian.ldf
+Language: portuges 2026/01/24 v1.2u Portuguese support from the babel system
+Package babel Info: Hyphen rules for 'brazilian' set to \l@portuguese
+(babel)             (\language72). Reported on input line 100.
+Package babel Info: Making " an active character on input line 132.
+))
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/lipsum/lipsum.sty
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/l3packages/l3keys2e
+/l3keys2e.sty
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2026-01-19 L3 programming layer (loader) 
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend
+-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count288
+))
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
+\g__lipsum_par_int=\count289
+\l__lipsum_a_int=\count290
+\l__lipsum_b_int=\count291
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/lipsum/lipsum.ltd.t
+ex))
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/tools/multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count292
+\mult@box=\box53
+\multicol@leftmargin=\dimen158
+\c@unbalance=\count293
+\c@collectmore=\count294
+\doublecol@number=\count295
+\multicoltolerance=\count296
+\multicolpretolerance=\count297
+\full@width=\dimen159
+\page@free=\dimen160
+\premulticols=\dimen161
+\postmulticols=\dimen162
+\multicolsep=\skip51
+\multicolbaselineskip=\skip52
+\partial@page=\box54
+\last@line=\box55
+\mc@boxedresult=\box56
+\maxbalancingoverflow=\dimen163
+\mult@rightbox=\box57
+\mult@grightbox=\box58
+\mult@firstbox=\box59
+\mult@gfirstbox=\box60
+\@tempa=\box61
+\@tempa=\box62
+\@tempa=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\c@minrows=\count298
+\c@columnbadness=\count299
+\c@finalcolumnbadness=\count300
+\last@try=\dimen164
+\multicolovershoot=\dimen165
+\multicolundershoot=\dimen166
+\mult@nat@firstbox=\box97
+\colbreak@box=\box98
+\mc@col@check@num=\count301
+\g__mc_curr_col_int=\count302
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/algorithms/algorith
+m.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count303
+\float@exts=\toks19
+\float@box=\box99
+\@float@everytoks=\toks20
+\@floatcapt=\box100
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\@float@every@algorithm=\toks21
+\c@algorithm=\count304
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/algorithmicx/algpse
+udocode.sty
+Package: algpseudocode 
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/algorithmicx/algori
+thmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count305
+\c@ALG@rem=\count306
+\c@ALG@nested=\count307
+\ALG@tlm=\skip53
+\ALG@thistlm=\skip54
+\c@ALG@Lnr=\count308
+\c@ALG@blocknr=\count309
+\c@ALG@storecount=\count310
+\c@ALG@tmpcounter=\count311
+\ALG@tmplength=\skip55
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/lettrine/lettrine.s
+ty
+File: lettrine.sty 2025-12-06 v2.83 (Daniel Flipo)
+\c@DefaultLines=\count312
+\c@DefaultDepth=\count313
+\DefaultFindent=\dimen167
+\DefaultNindent=\dimen168
+\DefaultSlope=\dimen169
+\DiscardVskip=\dimen170
+\L@lbox=\box101
+\c@L@lines=\count314
+\c@L@depth=\count315
+\L@Pindent=\dimen171
+\L@Findent=\dimen172
+\L@Nindent=\dimen173
+\L@lraise=\dimen174
+\L@first=\dimen175
+\L@next=\dimen176
+\L@slope=\dimen177
+\L@height=\dimen178
+\L@novskip=\dimen179
+\L@target@ht=\dimen180
+\L@target@dp=\dimen181
+\L@target@tht=\dimen182
+\LettrineWidth=\dimen183
+\LettrineHeight=\dimen184
+\LettrineDepth=\dimen185
+\L@finalht=\dimen186
+\L@finaldp=\dimen187
+
+Loading lettrine.cfg
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/lettrine/lettrine.c
+fg)
+\Lettrine@tweaks=\toks22
+\Llist@everypar=\toks23
+)
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/csquotes/csquotes.s
+ty
+Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.s
+ty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count316
+)
+\csq@reset=\count317
+\csq@gtype=\count318
+\csq@glevel=\count319
+\csq@qlevel=\count320
+\csq@maxlvl=\count321
+\csq@tshold=\count322
+\csq@ltx@everypar=\toks24
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/csquotes/csquotes.d
+ef
+File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/csquotes/csquotes.c
+fg
+File: csquotes.cfg 
+))
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/varwidth/varwidth.s
+ty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box102
+\sift@deathcycles=\count323
+\@vwid@loff=\dimen188
+\@vwid@roff=\dimen189
+)
+==> First Aid for varwidth.sty applied!
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.st
+y
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.s
+ty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks25
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+\drop=\skip56
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'brazilian'.
+ (./aula.aux
+Package babel Info: 'brazilian' activates 'portuges' shorthands.
+(babel)             Reported on input line 5.
+)
+\openout1 = `aula.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 66.
+LaTeX Font Info:    ... okay on input line 66.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(85.35826pt, 455.24411pt, 56.9055pt)
+* v-part:(T,H,B)=(85.35826pt, 702.78308pt, 56.9055pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=702.78308pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-23.91173pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=35.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 67.
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 67.
+
+
+(/home/lucas/.local/share/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+Underfull \hbox (badness 10000) in paragraph at lines 67--67
+
+ []
+
+[1
+
+{/home/lucas/.local/share/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex
+.map}{/home/lucas/.local/share/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super
+/cm-super-t1.enc}]
+
+LaTeX Font Warning: Font shape `T1/cmr/m/n' in size <30.28462> not available
+(Font)              size <29.86> substituted on input line 75.
+
+Package lettrine.sty Info: Targeted height = 20.79736pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 20.56146pt (A);
+(lettrine.sty)             reported on input line 75.
+[2
+
+] [3] (./aula.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 0.42462pt have occurred.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 5449 strings out of 467533
+ 92536 string characters out of 5412201
+ 616540 words of memory out of 5000000
+ 34300 multiletter control sequences out of 15000+600000
+ 648460 words of font info for 89 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 73i,9n,77p,250b,546s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</home/lucas/.local/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmmi12.pfb></home/lucas/.local/share/texlive/2025/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmr12.pfb></home/lucas/.local/share/texlive/2025/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmsy10.pfb></home/lucas/.local/share/texlive/2025/
+texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></home/lucas/.local/s
+hare/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></home/lu
+cas/.local/share/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.p
+fb></home/lucas/.local/share/texlive/2025/texmf-dist/fonts/type1/public/cm-supe
+r/sfbx1440.pfb></home/lucas/.local/share/texlive/2025/texmf-dist/fonts/type1/pu
+blic/cm-super/sfbx1728.pfb></home/lucas/.local/share/texlive/2025/texmf-dist/fo
+nts/type1/public/cm-super/sfbx2488.pfb></home/lucas/.local/share/texlive/2025/t
+exmf-dist/fonts/type1/public/cm-super/sfcc1200.pfb></home/lucas/.local/share/te
+xlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></home/lucas/.lo
+cal/share/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></ho
+me/lucas/.local/share/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1
+200.pfb></home/lucas/.local/share/texlive/2025/texmf-dist/fonts/type1/public/cm
+-super/sfrm1440.pfb></home/lucas/.local/share/texlive/2025/texmf-dist/fonts/typ
+e1/public/cm-super/sfrm1728.pfb></home/lucas/.local/share/texlive/2025/texmf-di
+st/fonts/type1/public/cm-super/sfrm2986.pfb></home/lucas/.local/share/texlive/2
+025/texmf-dist/fonts/type1/public/cm-super/sfti1728.pfb>
+Output written on aula.pdf (3 pages, 202060 bytes).
+PDF statistics:
+ 100 PDF objects out of 1000 (max. 8388607)
+ 60 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+

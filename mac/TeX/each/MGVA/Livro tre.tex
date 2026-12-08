@@ -1,0 +1,518 @@
+\documentclass[a4paper]{report}
+
+\usepackage[a4paper, top=3cm,
+bottom=2cm,
+left=3cm,
+right=2cm]{geometry}
+
+%Tabela
+\usepackage{tabularx}
+
+%Math symbol
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+
+%Definição de língua...
+\usepackage[brazilian]{babel}
+
+%Numeração
+\usepackage{enumerate}
+\usepackage[bookmarks=true]{hyperref} 
+\usepackage{bookmark}
+
+%Gráfico
+\usepackage{tikz}
+\usetikzlibrary{angles}
+\usetikzlibrary {arrows.meta}
+\usepackage{pgfplots}
+%Título e epigráfe
+\usepackage{epigraph}
+\usepackage{lettrine}
+
+\renewcommand{\chaptername}{}
+\NewDocumentCommand{\conjv}{}{\( V \)}
+\NewDocumentCommand{\conju}{}{\( U \)}
+\NewDocumentCommand{\conjw}{}{\( W \)}
+\NewDocumentCommand{\im}{}{\text{Im} \,}
+
+%reduções pela ABL
+\newtheorem{definir}{defin.} 
+\newtheorem{propor}{propos.} 
+\newtheorem{obs}{obs.}
+\newtheorem{corol}{Cor.}
+\newtheorem{lema}{Lema}
+\newtheorem{teo}{Teor.}
+
+\title{Notas de matrizes, vetores e geometria analítica\\(MVGA)}
+\author{L.D.L.C.}
+\date{2022}
+
+\begin{document}
+%\frontmatter
+\maketitle
+\begin{abstract}
+O caderno tinha a finalidade de introduzir o referido aluno à álgebra linear, tanto é que se baseara nas aulas ministradas pelo docente Helton Hideraldo Biscaro, o qual afirmava realizar uma  introdução dos conceitos básicos de geometria analítica e álgebra linear na universidade de São Paulo na escola de artes e ciências humanas, onde cursara para obter o bacharelato de sistema de informação, esse contém explicações acerca de: espaço vetorial; espaço finitamente gerado; transformação linear; e exercícios gerais e suas resoluções.
+\end{abstract}
+
+\tableofcontents
+
+	\chapter{Espaços Vetoriais}
+
+\section{Espaço vetorial}
+Um espaço vetorial sobre \(\mathbb{R}\) é um sistema  \( \left( V , + , \bullet \right) \), onde \( V \) é um conjunto não vazio e \( \left(+, \bullet \right)\) são operações de soma e de multiplicação por escalar, sastifazendo as seguintes propriedades: 
+\[ \forall \alpha , \,\beta \in \mathbb{R} \: \text{ e } \: \forall u , \, v \in V \]
+\begin{enumerate}[i.]
+\item \(u + v = v + u\)
+\item \( u + ( v + w ) = ( u + v ) + w\)
+\item \( \exists \) um elemento neutro \( e \in V \) tal que \( u + e =  u, \, \forall u \in V \)
+\item \( \forall u \in V \), existe \( -u \) tal que \( u + (-u) = e \)
+\item \( \alpha (\beta u ) = ( \alpha \beta )u \)
+\item \( ( \alpha + \beta ) u = \alpha u + \beta u \)
+\item \( \alpha( u + v ) = \alpha u + \alpha v \)
+\item \( 1 \cdot u = u \)
+\end{enumerate}
+
+\subsection{Propriedades de um espaço vetorial:}
+
+\begin{enumerate}[a.]
+\item \( \alpha \cdot e = e \)
+\item \( 0 \cdot u = e \)
+\item \( \alpha \cdot u = e \), ou \( \alpha = 0 \), ou \( \alpha =  e \)
+\item \( (-\alpha) \cdot u = \alpha \cdot (-u) = -(\alpha \cdot u) \)
+\item \( ( \alpha - \beta)u = \alpha u - \beta u \)
+\item \( \alpha( u - v) = \alpha u -\alpha v \)
+\item \( \beta(\sum\limits_{i=1}^{n} \alpha_{i} u_{i}) = \sum\limits_{i=1}^{n} ( \beta \alpha_{i}) u_{i}\)
+\end{enumerate}
+
+\section{Subespaço vetorial}
+
+Seja \( V\), um espaço vetorial, qualquer \( U \subset V \), \(U\) é subespaço vetorial de \(V\), tal que:
+
+\begin{enumerate}[i.]
+\item \( e \in U \)
+\item \( \forall u , \: v \in U , \: u + v \in U \)
+\item \( \forall \alpha \in \mathbb{R} , \: \forall u \in U , \: \alpha \cdot u \in U \)
+\end{enumerate}
+\begin{obs}
+A interseção de dois subespaços vetoriais do mesmo espaço \( V \) é também um subespaço de \( V \): \[ U , \: W \subset V \implies U \cap W \subset V \]
+\end{obs}
+
+\subsection{Soma de subespaço}
+
+Dado dois subespaços \(U\) e \(V\) de um espaço vetorial \(W\). Define-se:
+\begin{definir}
+\( U + V = \{ \: u + v,  \text{ onde }  u \in U  \text{ e }  v \in V \: \} \)
+\end{definir}
+ 
+\begin{propor}
+ \( U + V \) é subespaço de \(W\).
+\end{propor}
+
+\begin{proof}
+mostra-se as condições do subespaço vetorial:
+\begin{enumerate}[a)]
+\item \(e \in W\), logo \(e \in U, \: V\) pois são subconjuntos de \(W\).
+\item \(u, \: v \in W\), logo \( u + v \in W\), pois \( u \in W\) e \(v \in W\).
+\item \(\alpha \left( u + v \right) \in W\), pois \(\alpha \left( u + v \right) = \alpha u + \alpha v\) e \(\alpha u \in W\) e \(\alpha v \in W\).
+\end{enumerate}
+\end{proof}
+
+\subsection{Soma direta}
+\[ U \oplus V = \{ \: u + v , \: u \in U, \: v \in V \: \} \: \text{ e } \: U \cap V = \left\lbrace e \right\rbrace \]
+\begin{propor}
+\(U \oplus V\) se, somente se, então todo o vetor \( w \in U \oplus V\) é escrito de maneira única, como: \[ w = u + v , \: u \in U , \: v \in V \]
+\end{propor}
+
+\section{Combinações lineares}
+
+Seja \(V\) um espaço vetorial, \(S \subset V\) e \( S = \{ \: u_{1} ,  \: u_{2} , \: \cdots  , \: u_{n} \: \}\), indiquemos por \(  \left[ \, S \, \right] \) o seguinte conjunto:
+\[ \left[ \, S \, \right] = \left\lbrace \: \alpha_{1} u_{1} +  \cdots + \alpha_{n} u_{n}  \: | \: \alpha_{1} , \: \cdots, \:\alpha_{n} \in \mathbb{R} \: \right\rbrace\]
+\begin{enumerate}[]
+\item \( [ \, S \, ] \) é o conjunto gerado por \( S \) e \( S \) é chamado de \emph{conjunto de geradores};
+\item \( [ \, S \, ] \) é o conjunto de todos as combinações lineares dos elementos de \( S \);
+\item \( [ \, S \, ] \) é subconjunto de \(V\).
+\end{enumerate}
+
+\subsubsection{Casos particulares}
+\begin{enumerate}[i.]
+\item Se \(S = \emptyset\) define-se: \( [ \, \emptyset \, ] = \{ e \}\)
+\item \( S \) é um conjunto infinito, dizemos que \( U \in [ \, S \, ]\) se existir: \[ u_{1} , \: u_{2}, \: \cdots , \: u_{n} \in S \: \text{ e } \: \alpha_{1} , \: \alpha_{2} , \: \cdots , \: \alpha_{n} \in \mathbb{R} \: | \: U = \alpha_{1} u_{1} + \cdots + \alpha_{n} u_{n}\]
+\end{enumerate}
+  
+\section{Exercícios}
+%Arrumar e terminar os exercícios...
+\begin{enumerate}
+
+\item Sejam \( u , v \text{ e } w \) vetores de um espaço vetorial qualquer. Mostre que se \( u + v = u + w\), então \(v = w\);
+
+\item Mostre que, para todo espaço vetorial \(V\), o vetor nulo \(e\) é único;
+
+\item Mostre que cada vetor \(u \in V\) admite um único valor simétrico \(-u\);
+
+\item Seja \(V = \mathbb{R}^{2}\). Se \(u = \left( x_{1}, x_{2} \right) \in V \) e \(v = \left( y_{1}, y_{2} \right) \in V \), então \(V\), com as operações de adição:
+\[ u + v = \left( x_{1} + y_{1}, x_{2} + y_{2} \right)\]
+e multiplicação por escalar
+\[\alpha u = \left( \alpha^{2} x_{1}, \alpha^{2} x_{2} \right)\]
+é um espaço vetorial sobre \(\mathbb{R}\)?
+
+\item Seja \(V = \mathbb{R}^{2}\). Se \(u = \left( x_{1}, x_{2} \right) \in V \) e \(v = \left( y_{1}, y_{2} \right) \in V \), então \(V\), com as operações de adição:
+\[ u + v = \left( x_{1} + y_{1}, x_{2} + y_{2} \right)\]
+e multiplicação por escalar
+\[\alpha u = \left( - \alpha x_{1}, - \alpha x_{2} \right)\]
+é um espaço vetorial sobre \(\mathbb{R}\)?
+
+\item Seja \(V = \mathbb{R}^{3}\). Verifique quais dos subconjuntos abaixo são subespaços de \(V\):
+\begin{enumerate}
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : x + y + z = 0 \right\rbrace\);
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : x \geq y \geq z \right\rbrace\);
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : x - 3z = 0 \right\rbrace\);
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : x \in \mathbb{Z} \right\rbrace\);
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : x_{2} + y_{2} + z_{2} \leq 1 \right\rbrace\);
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : x \geq 0 \right\rbrace\);
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : xy = 0 \right\rbrace\);
+\item \(W = \left\lbrace \left( x, y, z \right) \in V : x = z^{2} \right\rbrace\);
+\end{enumerate}
+\item Sejam \(V\) um espaço vetorial sobre \(\mathbb{R}\) e \( W_{1}\), \(W_{2}\) subespaços de \(V\). Mostre que \(W_{1} \cup W_{2} \) é subespaço de \(V\) se, e somente se, \(W_{1} \subseteq W_{2}\) ou \(W_{2} \subseteq W_{1}\).
+
+\end{enumerate}
+
+	\chapter{Base e Dimensão}
+
+\section{Espaço finitamente gerado}
+
+Um espaço vetorial \(V\) é dito finitamente gerado se existe um conjunto finito \( S = \left\lbrace u_{1} , \: \cdots , \: u_{n}\right\rbrace\) tal que \([\, S\,] = V \).
+
+\subsection{Independência linear}
+
+Um conjunto \( L = \left\lbrace u_{1} , \: \cdots , \: u_{n} \right\rbrace \) é \underline{linearmente independente} (L.I.) se, e somente se:
+\[ \alpha_{1} \cdot u_{1} + \cdots + \alpha_{n} \cdot u_{n} = e \implies \alpha_{1} = \cdots = \alpha_{n} = 0 \]
+
+Um conjunto \( L = \{ u_{1} , \: \cdots , \: u_{n} \} \) é \underline{linearmente dependente} (L.D.) se não for (L.I.), então:
+\[ \text{Existe } \: \alpha_{1} \cdot u_{1} + \cdots + \alpha_{n} \cdot u_{n} = e \: \text{ com pelo menos um } \: \alpha_{i} \not = 0 \]
+
+\subsubsection{Propriedades}
+\begin{enumerate}[P.1.]
+\item Todo conjunto \( L \) que contém \( e \), é (L.D.);
+
+\item Se \( L = \{u\} , \:  u \not = e \), então \( L \) é (L.I.);
+
+\item Se um conjunto \( L = \{ u_{1}, \: u_{2} , \: \cdots, \: u_{n}\} \) for (L.D.), um dos vetores de \( L \) pode ser escrito como combinação linear dos outros;
+
+\item Sejam \( S_{1}, \, S_{2} \)  dois conjuntos finitos não vazios tal que  \( S_{1} \subset S_{2} \)  e \( S_{1} \) é (L.D.) então \( S_{2} \) também é;
+
+\item Sejam  \( S_{1},\, S_{2} \)  dois conjuntos finitos e não vazios, com \( S_{1} \subset S_{2} \), se \( S_{2} \) é (L.I.), \( S_{1} \) também é;
+
+\item Se \( S = \{ u_{1}, \: \cdots, \: u_{n} \} \) é (L.I) e para um certo \( u \in V\), \( S \, \cup \, \{u\} = \{ u_{1}, \: \cdots, \: u_{n}, \: u\} \) for (L.D.) então \( u \) é combinação linear dos vetores de \( S \), ou seja, \( u \in [ \, S \, ] \);
+
+\item Se \( S = \{ u_{1}, \: \cdots, \: u_{j}, \: \cdots, \: u_{n} \} \) e \( u_{j} \in [  S - \{u_{j}\}  ] \), então \( [ \, S \, ] = [ S - \{u_{j}\}  ] \).
+\end{enumerate}
+
+\section{Base de um espaço finitamente gerado}
+
+Seja \(V\) um espaço vetorial; Um conjunto \(B \subset V\) é chamado de base de \(V\) se:
+\begin{enumerate}[a)]
+\item \( [ \, B \, ] = V \)
+\item \( B \) é (L.I)
+\end{enumerate}
+
+\begin{obs}
+Todo espaço vetorial tem base.
+\end{obs}
+
+\subsection{Teorema da Invariância}
+
+Dado um espaço vetorial \(V\), qualquer uma de suas bases tem o mesmo número de elementos.
+
+\section{Dimensão}
+Dado um espaço vetorial \(V\), definimos a dimensão de \(V\) o número de elementos de qualquer uma de suas bases (notação: \( \dim V\) ).
+
+\subsection{Teorema do completamento}
+Seja \(V\) um espaço vetorial de dimensão \( n \) e um conjunto \( S = \{ u_{1}, \: \cdots , \: u_{r}\} \subset V\), \( r < n \). Então existe um conjunto \( C =  \{ v_{1}, \: \cdots , \: v_{n - r}\} \subset V \) tal que \( S \cup C \) é uma base de \conjv.
+
+\subsection{Dimensão da soma de subespaço}
+Seja \(W\) um espaço vetorial, se \(U\) e \(V\) são dois subespaços de \(W\): \[ \dim \left( U+V \right) = \dim  U  + \dim V - \dim \left( U \cap V \right) \]
+
+\section{Coordenadas}
+Seja \(V\) um espaço vetorial, \[ B = \{ u_{1}, \: u_{2}, \: \cdots, \: u_{n}\} \text{ uma base ordenada} \] 
+
+\( [ \, B \, ] = V \), então, para \( \forall u \in V \) existe um conjunto de escalares \( \{ \alpha_{1}, \: \alpha_{2}, \: \cdots, \: \alpha_{n}\} \subset \mathbb{R}\) tal que:
+
+\[ u = \alpha_{1} \cdot u_{1}   + \cdots + \alpha_{n} \cdot u_{n} \]
+
+O conjunto \( \{ \alpha_{1}, \: \alpha_{2}, \: \cdots, \: \alpha_{n}\} \) é um \emph{conjunto de coordenadas} de \(u\) em relação \(B\).
+
+Dado uma base \( B = \{ u_{1}, \: \cdots, \: u_{n}\} \) e um vetor \(u\), o conjunto das coordenadas de \(u\) em relação a \(B\) é unicamente determinado (L.I.).
+
+\section{Mudança de base}
+
+Considere um espaço vetorial \(V\); \( B = \{ u_{1} , \: \cdots, \: u_{n}\}\) e \( C =  \{ v_{1}, \: \cdots , \: v_{n}\}\) duas bases de \( V\), tal que:
+\begin{align*}
+v_{1} &= \alpha_{1 1} \cdot u_{1} + \alpha_{1 2} \cdot u_{2} + \cdots + \alpha_{1 n} \cdot u_{n} \\
+v_{2} &= \alpha_{2 1} \cdot u_{1} + \alpha_{2 2} \cdot u_{2} + \cdots + \alpha_{2 n} \cdot u_{n} \\
+& \cdots \\
+v_{i} &= \alpha_{i 1} \cdot u_{1} + \alpha_{i 2} \cdot u_{2} + \cdots + \alpha_{i n} \cdot u_{n} \\
+& \cdots \\
+v_{n} &= \alpha_{n 1} \cdot u_{1} + \alpha_{n 2} \cdot u_{2} + \cdots + \alpha_{n n} \cdot u_{n}\\
+\end{align*}
+De modo geral:
+\[v_{j} = \sum\limits_{i = 1}^{n} \alpha_{j i} \cdot u_{i} \: \text{ para } \: j = 1, \: 2, \: \cdots, \: n \]
+
+Assim, matriz de mudança de base de \(B\) para \(C\) é:
+\[ P = 
+\begin{pmatrix}
+\alpha_{1 1} & \alpha_{1 2} & \cdots & \alpha_{1 n}\\
+\alpha_{2 1} & \alpha_{2 2} & \cdots & \alpha_{2 n}\\
+\cdots & \cdots & \cdots & \cdots \\
+\alpha_{n 1} & \alpha_{n 2} & \cdots & \alpha_{n n}
+\end{pmatrix}
+\]
+
+\subsubsection{Casos particulares}
+\begin{enumerate}
+
+\item Se \( B = \{ u_{1}, \: \cdots, \: u_{n}\} = C\), a matriz de mundaça de base \(P\) é a matriz indentidade.
+
+\item Dado o espaço vetorial \conjv \,e suas bases \( B = \{ u_{1}, \cdots, u_{n}\}, \, C = \{ v_{1}, \cdots, v_{n}\} \, \text{ e } \, D = \{ w_{1}, \cdots, w_{n}\} \), tal que:
+\[ P = ( \alpha_{i j}), \: \text{matriz de mudança da base} \: B \: \text{para} \: C ;\]
+\[ Q = ( \beta_{j k}), \: \text{matriz de mudança da base} \: C \: \text{para} \: D ;\]
+
+Assim, 
+\[
+v_{j} = \sum\limits_{i = 1}^{n} \alpha_{i j} u_{i} \: \text{ para } \: ( j= 1, \cdots, n) \, \text{ e } \,
+w_{k} = \sum\limits_{j = 1}^{n} \beta_{j k} v_{k} \: \text{ para } \: ( k = 1, \cdots, n)
+\]
+
+Logo,
+\[
+w_{k} = \sum\limits_{i = 1}^{n} ( \sum\limits_{j = 1}^{n} \alpha_{i j} \beta_{j k} ) u_{i} \: \text{ para } \: ( k = 1, \cdots, n)\text{, ou }
+\] 
+
+\[
+P.Q. =
+\begin{pmatrix}
+\alpha_{1 1} & \alpha_{1 2} & \cdots & \alpha_{1 j}\\
+\alpha_{2 1} & \alpha_{2 2} & \cdots & \alpha_{2 j}\\
+\cdots & \cdots & \cdots & \cdots \\
+\alpha_{i 1} & \alpha_{i 2} & \cdots & \alpha_{i j}
+\end{pmatrix}
+\cdot
+\begin{pmatrix}
+\beta_{1 1} & \beta_{1 2} & \cdots & \beta_{1 k}\\
+\beta_{2 1} & \beta_{2 2} & \cdots & \beta_{2 k}\\
+\cdots & \cdots & \cdots & \cdots \\
+\beta_{j 1} & \beta_{j 2} & \cdots & \beta_{j k}
+\end{pmatrix}
+=
+\underbrace{\begin{pmatrix}
+\sum\limits_{j = 1}^{n} \alpha_{1 j} \beta_{j 1} & \cdots & \sum\limits_{j = 1}^{n} \alpha_{1 j} \beta_{j k}\\
+\cdots &\cdots &\cdots \\
+\sum\limits_{j = 1}^{n} \alpha_{i j} \beta_{j 1} & \cdots & \sum\limits_{j = 1}^{n} \alpha_{i j} \beta_{j k}
+\end{pmatrix}}_{\sum\limits_{i = 1}^{n} ( \sum\limits_{j = 1}^{n} \alpha_{i j} \beta_{j k} )}
+\]
+
+Portanto \(P.Q.\) é a matriz de mudança da base \(B\) para \(D\).
+
+\item Consequência, a matriz de mudança de base é inversível.
+
+\begin{tikzpicture}
+\node[draw, circle] at (0, 0) {\(B\)};
+\draw[arrows=->] (0.5, 0) -- (2.5 , 0);
+\node[above] at (1.5,0) {\(P\)};
+\node[draw, circle] at (3, 0) {\(C\)};
+\draw[arrows=->] (3.5, 0) -- (5.5 , 0);
+\node[above] at (4.5,0) {\(Q\)};
+\node[draw, circle] at (6, 0) {\(B\)};
+\draw[arrows=->] (0.5, -0.5) to[bend right] (5.5, -0.5);
+\node[below] at (3,-1.5) {\(I\)};
+\end{tikzpicture}
+
+Isto é, \( P \cdot \ Q = I \implies Q = P^{-1}\), logo, \(P\) é inversível.
+
+\end{enumerate}
+
+\section{Exercícios}
+
+\begin{enumerate}
+
+\item Seja \( \left\lbrace u , \: v, \: w \right\rbrace \) um conjunto L.I. de um espaço vetorial \(V\). Prove que o conjunto \( \left\lbrace u + v - 3w, \: u + 3v - w, \: v + w \right\rbrace \) é L.D.;
+
+\item Suponha que \( \left\lbrace v_{1}, \: \cdots, \: v_{n} \right\rbrace\) é um conjunto L.I. de um espaço vetorial. Mostrar que \( \left\lbrace a_{1}v_{1}, \: \cdots, \: a_{n}v_{n} \right\rbrace\) também é L.I., desde que \(a_{i`s}\) sejam todos não-nulos;
+
+\item Considere o conjunto \( \left\lbrace a_{1}v_{1}, \: \cdots, \: a_{n}v_{n} \right\rbrace\) do exercício anterior. O que acontece se um dos \(a_{i`s}\) for zero? Justifique.
+
+\item Determine quais dos conjuntos são bases de \(V = \mathbb{R}^{3}\).
+\begin{enumerate}
+\item \(\left\lbrace \left( 1, 1, 1 \right), \left( 1, 0, 1 \right), \left( 1, 1, 0 \right)  \right\rbrace\);
+\item \(\left\lbrace \left( 1, 1, 1 \right), \left( 1, 0, 1 \right), \left( 1, 2, 1 \right)\right\rbrace\);
+\item \(\left\lbrace \left( 3, 0, 0 \right), \left( 1, 1, 0 \right), \left( 2, 2, 2 \right), \left( 1, 3, 5 \right)  \right\rbrace\);
+\item \(\left\lbrace \left( 1, 1, 1 \right), \left( 2, 2, 0 \right) \right\rbrace\);
+\end{enumerate}
+
+\item Considere \( \left\lbrace u_{1} , \: u_{2}, \: u_{3} \right\rbrace \) uma base de um espaço vetorial \(V\). Prove que o conjunto \( \left\lbrace v_{1} , \: v_{2}, \: v_{3} \right\rbrace \), onde \(v_{i} = u_{1} + u_{i}\), também é base de \(V\).
+
+\item Mostre que se \( B = \left\lbrace v_{1}, \: \cdots, \: v_{n} \right\rbrace\) é uma base de um espaço vetorial \(V\), a equação:
+\[c_{1}v_{1} + \cdots + c_{k}v_{k} = c_{k+1}v_{k+1} + \cdots + c_{n}v_{n}\]
+Só pode ser verdadeira quando todos os \(c_{i`s} = 0\).
+
+\item Mostre que, considerando uma base \(B = \left\lbrace v_{1}, \: \cdots, \: v_{n} \right\rbrace\) de um espaço vetorial \(V\), cada combinação linear é única, isto é, cada vetor \( u \in V\) pode ser escrito de maneira única como combinação linear dos vetores de \(B\).
+
+\end{enumerate}
+
+\chapter{Transformações lineares}
+
+\section{Transformações lineares}
+
+Sejam \(U\) e \(V\) dois espaços vetoriais a função \( T:U \rightarrow V\) é uma transformação linear se:
+\begin{enumerate}[a)]
+\item \( \forall \: u_{1}, \,  u_{2} \in U \: | \: T\left( u_{1} + u_{2} \right) = T\left(u_{1}\right) + T\left(u_{2}\right)\)
+\item \( \forall \: u \in U, \, \forall \: \alpha \in \mathbb{R} \: | \: T\left(\alpha u\right) = \alpha \cdot T\left(u\right)\)
+\end{enumerate}
+
+\begin{tikzpicture}
+\draw (0, 0) circle[x radius=0.25, y radius=0.5];
+\node[above] at (0 , 0.5) {\(U\)};
+\draw (3, 0) circle[x radius=0.25, y radius=0.5];
+\node[above] at (3 , 0.5) {\(V\)};
+\draw[arrows=->] (0, 0) to[bend left] (3, 0);
+\node[above] at (1.5,0.5) {\(T\)};
+\end{tikzpicture}
+
+\subsection{Propriedades para qualquer transformação linear}
+\begin{enumerate}[i.]
+\item \( T\left(e\right) = e \)
+\begin{proof}
+\begin{align*}
+T\left(e\right) &= T\left(e + e\right) = T\left(e\right) +T\left(e\right)\\
+&\implies T\left(e\right) + \left( - T\left(e\right) \right) = T\left(e\right) + T\left(e\right) + \left( - T\left(e\right)\right)\\
+&\implies e = T\left(e\right)
+\end{align*}
+\end{proof}
+\item \( T\left( - u\right) = - T\left(u\right)\)
+\item \( T\left( u - v\right) = T\left(u\right) - T\left(v\right)\)
+\begin{proof}
+\[T\left(u - v\right) = T\left(u + \left( - v \right)\right) = T\left(u\right) +T\left(-v\right) = T\left(u\right) - T\left(v\right)\]
+\end{proof}
+\item Seja \(W \subset U\) um subespaço vetorial, então, a imagem de \(w\) por \(T\), \(T(w)\) é subespaço de \(V\):
+
+\begin{tikzpicture}
+\draw (0, 0) circle[x radius=0.75, y radius=1.25];
+\node[above] at (0 , 1.25) {\(U\)};
+\draw (0, -0.25) circle[x radius=0.25, y radius=0.35];
+\node[above] at (0 , 0) {\(W\)};
+\draw (3, 0) circle[x radius=0.75, y radius=1.25];
+\node[above] at (3 , 1.25) {\(V\)};
+\draw (3, -0.25) circle[x radius=0.25, y radius=0.35];
+\node[above] at (3 , 0) {\(T\left(w\right)\)};
+\draw[arrows=->] (0, 0.75) to[bend left] (3, 0.75);
+\draw[arrows=->] (0, -0.25) to[bend left] (3, -0.25);
+\node[above] at (1.5,1.25) {\(T\)};
+\node[right] at (4.25, 0) { \(T\left(w\right) = \left\lbrace v \in C \, | \, \exists u \in W \: \text{ e } \: T\left(u\right) = v\right\rbrace \)};
+\end{tikzpicture}
+
+
+\item \(T\left( \sum\limits_{i = 1}^{n} \alpha_{i} u_{i}\right) = \sum\limits_{i = 1}^{n} \alpha_{i} T\left(u_{i}\right)\)
+\end{enumerate}
+
+\section{Núcleo e Imagem}
+
+Seja \( T:U \rightarrow V\), uma transformação linear o núcleo — \emph{kernel}, \( \ker (T) \) — é o seguinte conjunto: 
+\[
+\ker \left(T\right) = \left\lbrace u \in U \, | \, T\left(u\right) = e \right\rbrace
+\]
+%melhorar desenho... está correto
+\begin{tikzpicture}
+\draw (0, 0) circle[x radius=0.75, y radius=1.25];
+\node[above] at (0 , 1.25) {\(U\)};
+\filldraw[color=black, fill=black!15, thick](0,-0.25) ellipse (0.25 and 0.5);
+\node[above] at (0 , 0.25) {\(\ker (T)\)};
+\draw (3, 0) circle[x radius=0.75, y radius=1.25];
+\node[above] at (3 , 1.25) {\(V\)};
+\draw (3, -0.25) circle[x radius=0.25, y radius=0.5][thick];
+\node[above] at (3 , -0.25) {\(e\)};
+\draw[arrows=->] (3.25, -0.25) to (4.5 , -0.25);
+\draw[arrows=->] (0, -0.25) to[bend left] (3, -0.25);
+\node[above] at (1.5,0.25) {\(T\)};
+\node[right] at (4.5 , -0.25) {\(\im (T)\)};
+\end{tikzpicture}
+
+Imagem de \(T\) ou \( \im (T) = \{ v \in V \, | \, \exists u \in U ,\,  T(u) = v \} \) 
+
+\begin{propor}
+Dado \( T:U \rightarrow V\), uma transformação linear:
+\begin{enumerate}[i.]
+\item\( \ker (T) \) é subespaço \conju
+\item \(T\) é injetora se e somente se \( \ker (e) =  e\)
+\end{enumerate}
+\end{propor}
+\begin{obs}
+\begin{enumerate}[1)]
+\item \(T\) é \underline{injetora} se \(\forall u_{1}, \, u_{2} \text{ tem que } T(u_{1}) = T(u_{2}) \implies u_{1} = u_{2}\) 
+\item \(T\) é \underline{sobrejetora} quando \( \forall v \in V, \, \exists u \in U \) tal que \( T(u) = v \) ou \( \im (T) = V \)
+\item bijetora é injetora e sobrejetora ao mesmo tempo.  
+\end{enumerate}
+\end{obs}
+
+\subsection{Teorema do núcleo e da imagem}
+
+Sejam \conju \,e \conjv \,espaços vetoriais e \( T:U \rightarrow V\) uma transformação linear, então:
+\[
+\dim U = \dim ( \ker (T) ) + \dim ( \im (T) )
+\]
+\begin{corol}
+Sejam \conju \,e \conjv \,espaços vetoriais de mesma dimensão \((n)\) e \( T:U \rightarrow V\) uma transformação linear. São afirmativas equivalentes:
+\begin{enumerate}[(I)]
+\item \(T\) é sobrejetora;
+\item \(T\) é bijetora;
+\item \(T\) é injetora;
+\item \(T\) transforma base de \conju em base de \conjv.
+\end{enumerate}
+\[ \therefore (I) \rightarrow (II) \rightarrow (III) \rightarrow (IV) \rightarrow (I) \rightarrow \cdots \]
+\end{corol}
+
+\section{Isomorfismo e automorfismo}
+\begin{definir}
+\underline{Isomorfismo} é uma transformação linear \( F:U \rightarrow V\) que é bijetora. No caso particular, onde \( F:U \rightarrow U\), ele, é chamado de \underline{automorfismo}.   
+\end{definir}
+\begin{propor}
+Se \( F:U \rightarrow V\) é um isoformismo então \( F^{-1}:V \rightarrow U\) também é isomorfismo.
+\end{propor}
+
+\paragraph{Lema.}  Sejam \conju \,e \conjv \,espaços vetoriais, \( B = \{ u_{1} , \cdots , u_{n} \} \) base de \conju. Para a sequência \( v_{1}, \cdots, v_{n}\) de vetores a função definida por \(  F( \sum\limits_{i = 1}^{n} \alpha_{i} u_{i}) = \sum\limits_{i = 1}^{n} \alpha_{i} v_{i} \) é linear e \( F(u_{i}) = v_{i}\). Além disso, se \( G:U \rightarrow V\) é tal que \( G(u_{i}) = v_{i}, \: \text{ então } \: G = F. \)
+
+
+\begin{teo}
+Sejam \conju \,e \conjv \,espaços vetoriais. \conju \,e \conjv \,são isomorfos se e somente se \( \dim U = \dim V \).
+\end{teo}
+
+\chapter{Espaços com Produto Interno}
+
+\section{Produto interno do espaço vetorial}
+
+Seja \(V\) um espaço vetorial sobre  \(\mathbb{R}\), portanto é produto interno de \(V\) se satisfazer:
+
+\begin{enumerate}[a)]
+\item \( < u + v, w > \: = \: < u , w > + < v , w > \)
+\item \( < \alpha u, v > \: = \: \alpha < u , v > \)
+\item \( < u, v > \: = \: < v , u > \)
+\item \( < u , u > \: \geq \: 0 \) , \(< u , u > \: = \: 0 \: \Leftrightarrow \: u = e \)
+\end{enumerate}
+
+\paragraph{Generalizando}
+
+\(
+< u, w > \: = \sum\limits_{i = 1}^{n} x_{i} y_{i}
+\)
+
+\[
+V = \mathbb{R}^{n} \text{ , } u = \left(x_{1}, \cdots, x_{n}\right) \text{, } v = \left(y_{1}, \cdots, y_{n}\right) \text{, } w = \left(z_{1}, \cdots, z_{n}\right)
+\]
+
+\begin{enumerate}[1.]
+\item \(< u + v, w > \: = \sum\limits_{i = 1}^{n} \left( x_{i} + y_{i} \right) \cdot z_{i} = \sum\limits_{i = 1}^{n} x_{i} z_{i} + \sum\limits_{i = 1}^{n} y_{i} z_{i} = \: < u, w > + < v, w >\)
+\item \(< \alpha u, v > \: = \sum\limits_{i = 1}^{n} \left( \alpha x_{i} \right) y_{i} = \alpha \left( \sum\limits_{i = 1}^{n} x_{i} y_{i} \right) = \: \alpha < u, v > \) 
+\end{enumerate}
+
+
+\end{document}
+

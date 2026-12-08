@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage[brazilian]{babel}
+\usepackage{translations}
+\usepackage{changelog}
+\DeclareTranslation{Brazilian}{changelog-Added}{Adicionado}
+\DeclareTranslation{Brazilian}{changelog-Changed}{Modificado}
+\DeclareTranslation{Brazilian}{changelog-Deprecated}{Obsoleto}
+\DeclareTranslation{Brazilian}{changelog-Removed}{Removido}
+\DeclareTranslation{Brazilian}{changelog-Fixed}{Corrigido}
+\DeclareTranslation{Brazilian}{changelog-Security}{Segurança}
+\DeclareTranslation{Brazilian}{changelog-Miscellaneous}{Anedotas}
+\DeclareTranslation{Brazilian}{changelog-Unreleased}{Não publicado}
+\DeclareTranslation{Brazilian}{changelog-Yanked}{Exterminado}
+\usepackage{hyperref}
+\usepackage[a4paper, top=3cm,
+bottom=2cm,
+left=3cm,
+right=2cm]{geometry}
+\usepackage{xcolor}
+\begin{document}
+\section{Um breve registro do BOT}
+Esse documento apresenta uma lista das modificações feitas no BOT Chess-IF, inspirado no recomendável site de \href{https://keepachangelog.com/}{\textcolor{blue}{Olivier Lacan}}.
+
+\begin{changelog}[section=true]
+
+\begin{version}[v=0.0.1,
+date=09-05-2025]
+\added
+\item Criação da conta do Lichess — BOT Chess-IF;
+\item Compilação dos lances das partidas coletadas em aber\textunderscore novas.bin (81 lances no total);
+\item Implementação do lichess-bot com stockfish e aber\textunderscore novas.bin.
+\end{version}
+
+\begin{version}[date=12-05-2025]
+\fixed
+\item A percentagem para cada lances em aber\textunderscore novas.bin agora é proporcional a sua frequência.
+\changed
+\item Permitir na config.yml do lichess-bot Blitz e Rated;
+\item Limitação do stockfish para Skill Level 1.
+\end{version}
+
+\begin{version}[date=17-05-2025]
+\added
+\item Compilação de novos lances das partidas coletadas em mov\textunderscore alunos.bin (171 lances no total).
+\deprecated
+\item aber\textunderscore novas.bin em config.yml.
+\end{version}
+
+\begin{version}[v=0.0.2, date=19-05-2025]
+\added
+\item mov\textunderscore alunos.bin como principal no config.yml.
+\removed
+\item aber\textunderscore novas.bin de config.yml.
+\changed
+\item De Skill Level 1 para Skill Level 0 do stockfish.
+\end{version}
+
+\end{changelog}
+
+\end{document}

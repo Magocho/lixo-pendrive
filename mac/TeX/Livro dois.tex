@@ -1,0 +1,1168 @@
+\documentclass[a4paper]{report}
+
+\usepackage[a4paper, top=3cm,
+bottom=2cm,
+left=3cm,
+right=2cm]{geometry}
+
+\usepackage[brazilian]{babel}
+
+\usepackage{enumerate}
+\usepackage[bookmarks=true]{hyperref} 
+\usepackage{bookmark}
+%Símbolos
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{relsize}
+\usepackage{xcolor}
+
+%Gráfico
+\usepackage{tikz}
+\usepackage{pgfplots} 
+ \usetikzlibrary{patterns}
+\usetikzlibrary{angles}
+\usetikzlibrary {arrows.meta}
+\usetikzlibrary {3d}
+\usetikzlibrary {matrix} 
+
+
+\newtheorem{definir}{defin.} 
+\newtheorem{obs}{obs.}
+
+\title{Notas de Álgebra Linear \\ (SLTALLI)}
+\author{L.D.L.C.}
+\date{2024}
+
+\begin{document}
+
+\maketitle
+\clearpage
+\thispagestyle{empty}
+\hfill
+\clearpage
+%\begin{abstract}
+%As notas tinham a finalidade de introduzir o referido aluno à geometria analítica, tanto é que se baseara nas aulas ministradas pelo docente Victor Correa Lattari, o qual afirmava realizar uma  introdução dos conceitos básicos de geometria analítica no Instituto Federal de São Paulo, campus Salto. Onde esse aluno cursara para obter o bacharelato de ciência da computação, essas notas contém explicações e exercícios apresentados nas aulas.
+%\end{abstract}
+\tableofcontents
+
+\chapter{Fundamentos}
+
+\section{Definição de Matriz}
+
+Chama-se matriz de ordem \(m\) por \(n\):
+
+\[
+A =
+\begin{bmatrix}
+a_{1 1} & a_{1 2} & a_{1 3} & \cdots & a_{1 n}\\
+a_{2 1} & a_{2 2} & a_{2 3} & \cdots & a_{2 n}\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+a_{m 1} & a_{m 2} & a_{m 3} & \cdots & a_{m n}
+\end{bmatrix}
+\begin{cases}
+m \text{ — } n^{\circ} \text{ de linhas}\\
+n \text{ — } n^{\circ} \text{ de colunas}
+\end{cases}
+\]
+
+Cada elemento da matriz está representada por \(a_{i j}\): \(i\) — linhas; \(j\) — coluna.
+
+\subsubsection{Ordem de Matriz}
+
+Se a matriz \(A\) possui \(m\) linhas e \(n\) colunas, a representamos por \(A_{m n}\).
+
+ex. \(A_{3, 4}\), a matriz possui \(3\) linhas e \(4\) colunas.
+
+\subsubsection{Matriz quadrada}
+
+Dizemos que uma matriz é quadrada quando \(m = n\).
+
+\subsubsection{Matriz coluna}
+
+A matriz coluna é do tipo \(
+A =
+\begin{bmatrix}
+a_{1 1}\\
+a_{2 1}\\
+\vdots\\
+a_{m 1}
+\end{bmatrix}
+\)
+
+\subsubsection{Matriz linha}
+
+A matriz coluna é do tipo \(
+A =
+\begin{bmatrix}
+a_{1 1} & a_{1 2} & a_{1 3} & \cdots & a_{1 n}
+\end{bmatrix}
+\)
+
+\subsubsection{Diagonal principal}
+
+Numa matriz quadrada de qualquer, os elementos \(a_{i j}\) cujo \(i = j\) representam a diagonal principal.
+
+Assim a diagonal principal é formada por \(a_{1 1}, a_{2 2}, a_{3 3}, \cdots, a_{n n}\).
+
+\begin{center}
+\begin{tikzpicture}
+\matrix (m) [matrix of math nodes,left delimiter={[},right delimiter={]} ]
+{
+  a_{11} & a_{12} & a_{13}\\
+  a_{21} & a_{22} & a_{23}\\
+  a_{31} & a_{32} & a_{33}\\
+};
+\draw[-Stealth] (m-1-1.north west) -- (m-3-3.south east);
+\end{tikzpicture}
+\(\searrow\) diagonal
+\end{center}
+
+\subsubsection{Matriz escalar}
+
+A matriz possui \(a_{i j}\) iguais \(\forall i = j\), ex. \(
+A =
+\begin{bmatrix}
+5 & 0 & 0\\
+0 & 5 & 0\\
+0 & 0 & 5
+\end{bmatrix}
+\)
+
+\subsubsection{Matriz unidade \(\left(I\right)\)}
+
+A matriz unidade é uma matriz escalar cujos elementos \(a_{i j} = 1\), \(\forall i = j\), exemplo:
+\(
+I =
+\begin{bmatrix}
+1 & 0 & 0\\
+0 & 1 & 0\\
+0 & 0 & 1
+\end{bmatrix}
+\)
+
+\subsubsection{Matriz zero}
+Todos os elementos são zeros
+\(
+A =
+\begin{bmatrix}
+0 & 0 & 0\\
+0 & 0 & 0\\
+0 & 0 & 0
+\end{bmatrix}
+\)
+
+\subsubsection{Igualdade de Matriz}
+
+Duas matrizes \(A = \left[ a_{i j}\right]\) e \(B = \left[ b_{i j}\right]\) de ordem \(m, n\) são iguais, se e somente se, \(a_{i j} = b_{i j}\).
+\[
+\begin{bmatrix}
+1 & 4\\
+2 & 5
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 & 4\\
+2 & 5
+\end{bmatrix}
+\]
+
+\subsubsection{Adição de Matriz}
+A soma de duas matrizes \(A = \left[ a_{i j}\right]\) e \(B = \left[ b_{i j}\right]\), de ordem \(m, n\) é dado por \(c_{i j} = a_{i j} + b_{i j}\).
+
+\subsubsection{Subtração de Matriz}
+Seguimos a mesma regra da adição de matrizes: \(c_{i j} = a_{i j} - b_{i j}\).
+
+\subsubsection{Propriedade da adição e subtração de matrizes}
+\begin{enumerate}[i.]
+\item \(A + \left(B + C \right) = \left(A + B \right) + C\)
+\item \(A + 0 = 0 + A = A\)
+\item \(\left(- A \right) + A = A - A = 0\)
+\item \(A + B = B + A\) (Soma é comutativa)
+\end{enumerate}
+
+\subsubsection{Propriedade da multiplicação de uma matriz por um escalar}
+\begin{enumerate}[I.]
+\item \(\lambda \cdot \mu \cdot \left(A \right) = \lambda \cdot \left(\mu \cdot A \right)\)
+\item \(\left(\lambda + \mu \right) \cdot A = \lambda \cdot A +\mu \cdot A\)
+\item \( \lambda \cdot \left(A + B \right) = \lambda \cdot A +\lambda \cdot B\)
+\item \(1 \cdot A = A\)
+\end{enumerate}
+
+\subsubsection{Multiplicação de Matrizes}
+Regra de existência da multiplicação:
+\begin{align*}
+A_{2,3} \cdot B_{4,2} &\implies 3 \neq 4 \text{ não existe } \nexists\\
+C_{2,2} = A_{2,3} \cdot B_{3,2} &\implies 3 = 3 \text{ existe } \exists\\
+\end{align*}
+Generalizando:
+\[
+c_{i j} = \sum^{n}_{k = 1} a_{i k} \cdot b_{k j}, \: C_{a \times b} = A_{a \times n} \cdot B_{n \times b}
+\]
+
+\section{Determinantes}
+
+Dada a matriz
+\(
+A =
+\begin{bmatrix}
+3 & 2 & -1\\
+-1 & 4 & 0\\
+0 & 1 & 3
+\end{bmatrix}
+\) para calcular o determinate podemos usar:
+
+\(\left(1^{\circ}\right)\) Sarrus:
+
+\begin{center}
+\begin{tikzpicture}
+\matrix (m) [matrix of math nodes,left delimiter={[},right delimiter={]} ]
+{
+  a_{11} & a_{12} & a_{13}\\
+  a_{21} & a_{22} & a_{23}\\
+  a_{31} & a_{32} & a_{33}\\
+};
+\draw[-Stealth] (m-1-1.north west) -- (m-3-3.south east);
+\end{tikzpicture}
+\end{center}
+
+\(\left(2^{\circ}\right)\) Laplace:
+\[
+A =
+\begin{bmatrix}
+3 & 2 & -1\\
+-1 & 4 & 0\\
+0 & 1 & 3
+\end{bmatrix}
+=
+3 \cdot \begin{bmatrix}
+4 & 0\\
+1 & 3
+\end{bmatrix}
+\cdot \left( -1\right)^{2} +
+\left(-1\right) \cdot
+\begin{bmatrix}
+3 & -1\\
+0 & 3
+\end{bmatrix}
+\cdot \left( - 1\right)^{3} +
+0 \cdot
+\begin{bmatrix}
+2 & -1\\
+4 & 0
+\end{bmatrix}
+\cdot \left( - 1 \right)^{4} = 43
+\]
+
+\pagebreak
+
+
+\subsection{Exercício}
+%\emph{Dado que $ \| \vec u \| = \sqrt{ \left(u_{1}\right)^{2} + \left(u_{2}\right)^{2} + \left(u_{3}\right)^{2} } $ e $\hat u = \frac{\vec u}{\| \vec u \|}$}
+\begin{enumerate}
+\item Calcule o vetor unitário dos seguintes vetores:
+\begin{enumerate} 
+\item \( \vec u = 3 \hat i - 4 \hat j + 5 \hat k\)
+
+\item \( \vec u = -2 \hat i + 4 \hat j - 4 \hat k\)
+
+\end{enumerate}
+
+\item Suponha o vetor $ \vec u = \hat i + 3 \hat j - 2 \hat k$ e $ \vec v = 2 \hat i- 4 \hat j + \hat k$. Calcule:
+\begin{enumerate}
+\item $\vec u + 2 \vec v$
+
+\item $3 \vec u - \vec v$
+
+\item $2 \cdot \left( \vec u - 3 \vec v \right)$
+
+\item $4 \hat u - 2 \hat v$\footnote{\emph{Continha miserável de prazerosa!}}
+
+\end{enumerate}
+
+\item Determine o versor que possui a mesma direção e sentido dos seguintes vetores:
+\begin{enumerate}
+\item \( \vec u = 2 \hat i + 2 \hat j + \hat k\)
+
+\item \( \vec v = - \hat i + 3 \hat j - \hat k\)
+
+\item \( \vec u = 3 \hat i - \hat j - \hat k\)
+\end{enumerate}
+
+\end{enumerate}
+
+\section{Produto interno (Escalar)}
+\begin{definir}
+Sejam: \(
+\begin{cases}
+\vec u = u_{1} \cdot \hat i + u_{2} \cdot \hat j + u_{3} \cdot \hat k\\
+\vec v = v_{1} \cdot \hat i + v_{2} \cdot \hat j + v_{3} \cdot \hat k
+\end{cases}\)o produto interno de \(\vec u \text{ e } \vec v\) é definido como:
+\[ \vec u \cdot \vec v = u_{1} \cdot v_{1} + u_{2} \cdot v_{2} + u_{3} \cdot v_{3} \]
+\end{definir}
+\begin{obs}
+O produto interno entre os dois vetores é um escalar.
+\end{obs}
+
+\subsection{Propriedades}
+
+Valem as seguintes propriedades para o produto interno, sendo $k$ um escalar real:
+
+\begin{enumerate}
+\item \( \vec u \cdot \vec v = \vec v \cdot \vec u \)
+\item \( \vec u \cdot \left( \vec v + \vec w\right) = \vec u \cdot \vec v + \vec u \cdot \vec w \)
+\item \( k \cdot \left( \vec u \cdot \vec v \right) =  \left( k \cdot \vec u \right) \cdot \vec v =  \vec u \cdot \left( k \cdot \vec v \right)  \)
+\item \( \vec u \cdot \vec u = \| \vec u \|^{2}\)(Demonstração)\footnote{
+\emph{Demonstração}: Dado que \( \vec u = u_{x}\cdot \hat i + u_{y} \cdot \hat j + u_{z} \cdot \hat k \implies \vec u \cdot \vec u = u_{x}^{2} + u_{y}^{2} + u_{z}^{2} \)\[
+\text{Logo, }\| \vec u \| = \sqrt{ u_{x}^{2} + u_{y}^{2} + u_{z}^{2}}\implies \| \vec u \|^{2 } =  u_{x}^{2} + u_{y}^{2} + u_{z}^{2}\]\[\therefore \| \vec u \| = \vec u \cdot \vec u\]
+}
+\item \( \vec u \cdot \vec 0 = 0 \)
+\end{enumerate}
+
+\subsection{Teorema}
+
+Se $\vec u$ e $\vec v$ são não-nulos e $\theta$ é o ângulo entre eles, então:\\
+
+%\[ \cos \theta = \frac{\vec u \cdot \vec v}{\| \vec u \| \cdot \| \vec v \|} \]
+
+\begin{tikzpicture}
+
+\draw(2,0) node[right]{$\cos \theta =$\Large\,$\frac{\vec u \, \cdot \, \vec v}{\| \vec u \| \, \cdot \, \| \vec v \|}$};
+
+\draw[thin, -Stealth] (6,-0.5) -- (7.5,-0.5) node[midway, below]{$\vec v$};
+
+\draw[thin, black, -Stealth] (6,-0.5) -- (7,0.5) node[midway, above]{$\vec u$};
+
+ \draw (6.75, -0.5) coordinate (A) -- (6,-0.5) coordinate (B) -- (6.75, 0.25) coordinate (C)
+pic [draw, -,black, angle radius=0.5cm] {angle}; 
+
+\draw (6.5, -0.25) node [right]{$\theta$}; 
+
+\end{tikzpicture}
+
+\subsubsection{Três possibilidades}
+
+\begin{tikzpicture}
+
+\draw[thin, -Stealth] (6,0) -- (7.5,0) node[midway, below]{$\vec v$};
+
+\draw (7, -0.75) node [below]{( $\vec u \cdot \vec v > 0$ )}; 
+
+\draw[thin, black, -Stealth] (6,0) -- (7,1) node[midway, above]{$\vec u$};
+
+ \draw (6.75, 0) coordinate (A) -- (6,0) coordinate (B) -- (6.75, 0.75) coordinate (C)
+pic [draw, -,black, angle radius=0.5cm] {angle}; 
+
+\draw (6.45, 0.25) node [right]{$\theta$}; 
+
+\draw[thin, -Stealth] (10,0) -- (11,0) node[midway, below]{$\vec v$};
+
+\draw (10.5, -0.75) node [below]{( $\vec u \cdot \vec v = 0$ )};
+
+\draw[thin, black, -Stealth] (10,0) -- (10,1) node[midway, left]{$\vec u$};
+
+ \draw (11, 0) coordinate (A) -- (10,0) coordinate (B) -- (10, 1) coordinate (C)
+pic [draw, -,black, angle radius=0.25cm] {right angle = A--B--C}; 
+
+\draw[thin, -Stealth] (14,0) -- (15.25,0) node[midway, below]{$\vec v$};
+
+\draw (14.625, -0.75) node [below]{( $\vec u \cdot \vec v < 0$ )};
+
+\draw[thin, black, -Stealth] (14,0) -- (13,1) node[midway, left]{$\vec u$};
+
+ \draw (15.25, 0) coordinate (A) -- (14,0) coordinate (B) -- (13, 1) coordinate (C)
+pic [draw, -,black!50, angle radius=0.35cm] {angle}; 
+
+\draw (14, 0.5) node [right]{$\theta$}; 
+\end{tikzpicture}
+
+\subsubsection{Um pouco mais de produto escalar}
+\begin{minipage}{0.15\linewidth}
+\begin{tikzpicture}
+
+\draw[thin, -Stealth] (6,-0.5) -- (7.5,-0.5) node[midway, below]{$\vec A$};
+
+\draw[thin, black, -Stealth] (6,-0.5) -- (7,0.5) node[midway, above]{$\vec B$};
+
+ \draw (6.75, -0.5) coordinate (A) -- (6,-0.5) coordinate (B) -- (6.75, 0.25) coordinate (C)
+pic [draw, -,black, angle radius=0.5cm] {angle};
+
+\draw (6.5, -0.25) node [right]{$\theta$}; 
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.45\linewidth}
+\[\vec A \cdot \vec B = \| \vec A \| \cdot \| \vec B \| \cdot \cos \theta\]
+\end{minipage}\\
+\begin{minipage}{0.15\linewidth}
+\emph{(Projeção)}
+\end{minipage}
+\begin{minipage}{0.15\linewidth}
+\begin{tikzpicture}
+\draw[thick, -] (6,-0.5) -- (7.5,-0.5);
+\draw[thick, -Stealth] (6,-0.5) -- (7.5,1) node[midway, above left]{$\vec A$};
+\draw[thick, -] (7.5,-0.5) -- (7.5,1);
+
+ \draw (6.75, -0.5) coordinate (A) -- (6,-0.5) coordinate (B) -- (6.75, 0.25) coordinate (C)
+pic [draw, -,black, angle radius=0.5cm] {angle}; 
+
+\draw (6.5, -0.25) node [right]{$\theta$}; 
+
+ \draw (6,-0.5) coordinate (A) --(7.5,-0.5) coordinate (B) -- (7.5,1) coordinate (C)
+pic [draw, -,black, angle radius=0.25cm] {right angle = A--B--C}; 
+\end{tikzpicture}
+\end{minipage}
+\(\implies \cos \theta = \frac{\text{Cateto Adjacente}}{\text{Hipotenusa}} = \frac{\vec u \, \cdot \, \vec v}{\| \vec u \| \, \cdot \, \| \vec v \|} \)
+
+\subsubsection{Exemplo}
+Determine o ângulo entre:
+\begin{enumerate}[( i.)]
+\item$\begin{cases}
+\vec u = \hat i - 2 \hat j + 2 \hat k\\
+\vec v = -3 \hat i + 6 \hat j + 2 \hat k 
+\end{cases}$ Assim temos para tais valores:
+\begin{align}
+ \vec u \cdot \vec v &= -11, \, \| \vec u \| = 3 \text{ e } \| \vec v \| = 7\\
+\cos \theta &= \frac{\vec u \, \cdot \, \vec v}{\| \vec u \| \, \cdot \, \| \vec v \|} \implies \cos \theta = \frac{-11}{3 \cdot 7} \implies \cos \theta = -\frac{11}{21}
+\end{align}
+\item$\begin{cases}
+\vec u = \hat i - 2 \hat j + 2 \hat k\\
+\vec v = -2 \hat i + 7 \hat j + 6 \hat k 
+\end{cases}$ Assim temos para tais valores:
+\begin{align}
+ %\begin{align}
+ \vec u \cdot \vec v &= -4, \, \| \vec u \| = 3 \text{ e } \| \vec v \| = \sqrt{89}\\
+\cos \theta &= \frac{\vec u \, \cdot \, \vec v}{\| \vec u \| \, \cdot \, \| \vec v \|} \implies \cos \theta = \frac{-4}{3 \cdot \sqrt{89}} \implies \cos \theta = -\frac{4}{3 \cdot \sqrt{89}}\\
+\implies &\arccos  \left( -\frac{4}{3 \cdot \sqrt{89}} \right) = \theta \approx 98^{\circ}
+\end{align}
+\end{enumerate}
+
+\subsection{Exercício}
+\begin{enumerate}
+\item Determine o ângulo entre:
+\begin{enumerate}
+
+\item$\begin{cases}
+\vec u = 3 \hat i - 2 \hat j + 5 \hat k\\
+\vec v = 7 \hat i - 6 \hat j + 3 \hat k 
+\end{cases}$
+
+\item$\begin{cases}
+\vec u = 3 \hat i + 5 \hat j -2 \hat k\\
+\vec v = -2 \hat i - \hat j + 4 \hat k 
+\end{cases}$
+\end{enumerate}
+\end{enumerate}
+
+\section{Produto vetorial}
+\begin{minipage}{0.45\linewidth}
+\emph{(Projeção)}
+\begin{tikzpicture}
+  \draw[thin, -Stealth] (0,0,0) -- (3, 0, 0)node[below]{$y$};
+  \draw[thin, -Stealth] (0,0,0) -- (0, 3, 0)node[right]{$z$};
+  \draw[thin, -Stealth] (0,0,0) -- (0, 0, 3)node[below]{$x$};
+  
+  \draw[thick,red, -Stealth] (0,0,0) -- (1, 0, 0)node[midway, above]{$\hat j$};
+  \draw[thick,purple, -Stealth] (0,0,0) -- (0, 1, 0)node[midway, left]{$\hat k$};
+  \draw[thick,blue, -Stealth] (0,0,0) -- (0, 0, 1)node[midway, below]{$\hat i$};
+  
+  \draw[thin, red!75,-Stealth] (0,0,0) -- (2, 0, 0)node[above]{$\vec B$};
+  \draw[thin, purple!75,-Stealth] (0,0,0) -- (0, 2, 0)node[right]{$\vec A \times \vec B$};
+  \draw[thin, blue!75, -Stealth] (0,0,0) -- (0, 0, 2)node[below]{$\vec A$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\linewidth}
+\begin{flalign*}
+\vec A &= A_{x} \hat i + A_{y} \hat j + A_{z} \hat k\\
+\vec B &= B_{x} \hat i + B_{y} \hat j + B_{z} \hat k\\
+\vec A \times \vec B &=
+\begin{bmatrix}
+\hat i &\hat j &\hat k\\
+A_{x} &A_{y} &A_{z}\\
+B_{x} &B_{y} &B_{z}\\
+\end{bmatrix}
+\end{flalign*}
+\end{minipage}
+
+\subsubsection{Exemplo}
+
+Determine o produto vetorial entre os seguintes vetores:
+\begin{enumerate}
+
+\item $\begin{cases}
+\vec u = 2 \hat i - \hat j + 3 \hat k\\
+\vec v = \hat i + 2 \hat j - \hat k
+\end{cases}
+\implies
+\vec u \times \vec v =
+\begin{bmatrix}
+\hat i &\hat j &\hat k\\
+2 &-1 &3\\
+1 &2 &-1\\
+\end{bmatrix} \implies \vec u \times \vec v = -5 \hat i + 5 \hat j + 5 \hat k$
+
+\item $\begin{cases}
+\vec u = 3 \hat i + \hat j - \hat k\\
+\vec v = \hat i - 2 \hat j + \hat k
+\end{cases}
+\implies
+\vec u \times \vec v =
+\begin{bmatrix}
+\hat i &\hat j &\hat k\\
+3 &1 &-1\\
+1 &-2 &1\\
+\end{bmatrix} \implies \vec u \times \vec v = 3 \hat i - 4 \hat j - 7 \hat k $
+
+\end{enumerate}
+
+\subsection{Teorema de Laplau para cálculo de determinante}
+
+O teorema de Laplau consiste em escolher uma das filas (linhas ou coluna) da matriz e somar os elementos dessa fila pelo seus respectivos cofatores.
+\[
+A =
+\begin{pmatrix}
+a_{11} &a_{12} &a_{13}\\
+a_{21} &a_{22} &a_{23}\\
+a_{31} &a_{32} &a_{33}
+\end{pmatrix}
+\]
+Por exemplo, escolhendo a primeira coluna:
+\[ \det \left( A \right)= a_{11} \cdot A_{11} + a_{21} \cdot A_{21} + a_{31} \cdot A_{31}\]
+Onde $A_{ij}$ são os cofatores
+\[A_{ij} = \left(-1\right)^{i + j}P_{ij} \text{ , assim } A_{11} = \left(-1\right)^{1 + 1} \cdot \begin{bmatrix}
+a_{22} &a_{23}\\
+a_{32} &a_{33}
+\end{bmatrix}\]
+
+\subsubsection{Exemplo}
+
+\begin{enumerate}
+\item$
+A = \begin{pmatrix}
+1 &2 &-1\\
+2 &3 &0\\
+-1 &1 &1
+\end{pmatrix}
+\implies \det \left( A \right)= a_{11}  A_{11} + a_{21}  A_{21} + a_{31}  A_{31}$
+\[
+\det \left( A \right) = 1 \cdot \begin{pmatrix}
+3 &0\\
+1 &1
+\end{pmatrix} - 2 \cdot \begin{pmatrix}
+2 &0\\
+-1 &1
+\end{pmatrix} - 1 \cdot \begin{pmatrix}
+2 &3\\
+-1 &1
+\end{pmatrix}
+= 1 \cdot 3 - 2 \cdot 2 - 1 \cdot 5 = -6
+\]
+
+\item$
+A = \begin{pmatrix}
+-2 &3 &1\\
+0 &1 &-1\\
+3 &-1 &2
+\end{pmatrix}
+\implies \det \left( A \right)= a_{11}  A_{11} + a_{21}  A_{21} + a_{31}  A_{31}$
+\[
+\det \left( A \right) = -2 \cdot \begin{pmatrix}
+1 &-1\\
+-1 &2
+\end{pmatrix} - 3 \cdot \begin{pmatrix}
+0 &-1\\
+3 &2
+\end{pmatrix} + 1 \cdot \begin{pmatrix}
+0 &1\\
+3 &-1
+\end{pmatrix}
+= -2 \cdot 1 - 3 \cdot 3 + 1 \cdot \left( -3 \right) = -14 
+\]
+\end{enumerate}
+ 
+ \subsection{Propriedades do produto vetorial}
+ 
+ Sejam $\vec u$, $\vec v$ e $\vec w$ vetores no espaço e $\alpha$ um escalar:
+ 
+ \begin{enumerate}
+ \item \( \vec u \times \vec v = \left( - \vec v \right) \times \vec u \) (Demonstração)\footnote{
+Demonstração,
+dado \( \begin{cases}
+ \vec u =  u_{x} \hat i + u_{y} \hat j + u_{z} \hat k\\
+ \vec v = v_{x} \hat i + v_{y} \hat j + v_{z} \hat k
+\end{cases} \)
+ temos \(  \left( - \vec v \right) = - v_{x} \hat i - v_{y} \hat j - v_{z} \hat k\)
+}
+ 
+ \item $ \vec u \times \vec v = 0$, se e somente se $ \vec u = \alpha \cdot \vec v $, ou seja, $ \vec u $ e $ \vec v $ possuem mesma direção e sentido.
+ 
+ \item \( \left( \vec u \times \vec v \right) \cdot \vec u = \left( \vec u \times \vec w \right) \cdot \vec w = 0\)
+ 
+ \item\( \alpha \left( \vec u \times \vec v \right) = \left( \alpha \vec u \right) \times \vec v = \vec u\times \left( \alpha \vec v \right) \)
+ 
+ \item \( \vec u \times \left( \vec v \times \vec w \right) = \vec u \times \vec v + \vec u \times \vec w\) ou também \( \left( \vec u \times \vec v \right) \times \vec w = \vec u \times \vec w + \vec v \times \vec w\)
+ \end{enumerate} 
+ 
+ \subsubsection{Complemento}
+\begin{enumerate}[i.)]
+\item Prove que \(\vec u \times \vec v = - \vec v \times \vec u\)
+\item Demonstre que \( \alpha \left( \vec u \times \vec v \right) = \left( \alpha \vec u \right) \times \vec v = \vec u\times \left( \alpha \vec v \right) \)
+ \end{enumerate}
+ 
+ \begin{definir}
+ Podemos calcular o módulo do produto vetorial entre dois vetores $\vec u$ e $\vec v$ através de: 
+ \[ \| \vec u \times \vec v \| = \| \vec u \| \cdot \| \vec v \| \cdot \sin \theta \iff \sin \theta = \frac{\| \vec u \times \vec v \|}{\| \vec u \| \cdot \| \vec v \|} \]
+ \end{definir}
+ 
+ \subsubsection{Exemplo}
+ Determine o ângulo entre os seguintes vetores  \(
+ \begin{cases}
+ \vec u = 2 \hat i - 3 \hat j + 0 \hat k\\
+ \vec v = 4 \hat i + 5 \hat j + 0 \hat k
+ \end{cases}
+ \)usando o produto vetorial:
+ 
+  \begin{minipage}{0.4\linewidth}
+ \begin{align*}
+ &\| \vec u \| = \sqrt{\left(2\right)^2 + \left( - 3 \right)^2 + \left(0 \right)^2} = \sqrt{13}\\
+ &\| \vec v \| = \sqrt{\left(4\right)^2 + \left( 5 \right)^2 + \left(0 \right)^2} = \sqrt{41}\\
+ &\vec u \times \vec v =
+\begin{bmatrix}
+\hat i &\hat j &\hat k\\
+2 &-3 &0\\
+4 &5 &0\\
+\end{bmatrix}
+= 22 \hat k\\
+&\| \vec u \times \vec v \| = \sqrt{\left(0\right)^2 + \left( 0 \right)^2 + \left(22 \right)^2} = 22\\
+&\sin \theta = \frac{22}{\sqrt{13} \cdot \sqrt{41}} \approx 0,95\\
+&\therefore \arcsin \left( 0,95 \right) = \theta = 72,3^{\circ}  \tag*{$\square$} 
+ \end{align*}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}
+\begin{tikzpicture}
+\draw[->] (0,0,0)--(0,2.75,0) node[right]{$z$};
+\draw[->] (0,0,-0.5)--(0,0,2.5) node[below]{$x$};
+\draw[->] (-2,0,0)--(3,0,0) node[right]{$y$};
+
+\draw[dashed, -] (0,0,-0.5)--(0,0,-1.5) ;
+\draw[dashed, -] ((0,2.75,0)--(0,-1.5,0);
+
+\draw[blue, -Stealth] (0,0,0)--(-1.5,0,1) node[left]{$\vec u$};
+\draw[red, -Stealth] (0,0,0)--(2.5,0,2) node[right]{$\vec v$};
+\draw[green, -Stealth] (0,0,0)--(0,2.5,0) node[right]{$\vec u \times \vec v$};
+
+\draw (-0.03, 0, 0.02) coordinate (A) -- (0,0,0) coordinate (B) -- (0.05, 0,0.04) coordinate (C) 
+pic [draw, -, angle radius=0.35cm] {angle}; 
+\draw (0.25, 0, 1.5) node [right]{$\theta$};
+
+\draw[dashed, black!50](0,0,1)--(-1.5,0,1);
+\draw[dashed, black!50](-1.5,0,0)--(-1.5,0,1);
+
+\draw[dashed, black!50](0,0,2)--(2.5,0,2);
+\draw[dashed, black!50](2.55,0,0)--(2.5,0,2);
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Exercício}
+\begin{enumerate}
+\item Calcule \(\theta\) e esboçe o gráfico:
+\begin{enumerate}[(a)]
+\item \(\begin{cases}
+\vec u =  \hat i - 2 \hat j + 4 \hat k\\
+\vec v = - 2 \hat i +  \hat j - 3 \hat k 
+\end{cases}\)
+\item \(\begin{cases}
+\vec u = 2 \hat i + 2 \hat j - \hat k\\
+\vec v = 3 \hat i - \hat j + \hat k 
+\end{cases}\)
+\item \(\begin{cases}
+\vec u =  3 \hat i - \hat j + 2 \hat k\\
+\vec v = 2 \hat i +  \hat j + \hat k 
+\end{cases}\)
+\end{enumerate}
+
+\item Faça o esboço dos seguintes vetores e determine o módulo, direção e sentido:\begin{enumerate}[(a)]
+\item \( \vec u = -\hat i + 3\hat j + 2 \hat k \)
+\item \( \vec v = 2\hat i + \hat j - \hat k \)
+\item \( \vec w = \hat i - 2\hat j - \hat k \)
+\end{enumerate}
+
+\item Calcule o produto vetorial e o produto escalar dos seguintes vetores:\begin{enumerate}[(a)]
+\item \(\begin{cases}
+\vec u =  3\hat i - 4 \hat j + \hat k\\
+\vec v = 2 \hat i +  \hat j + \hat k 
+\end{cases}\)
+
+\item  \(\begin{cases}
+\vec u =  4\hat i + 3 \hat j -  \hat k\\
+\vec v = - 2 \hat i - \hat j + 3 \hat k 
+\end{cases}\)
+
+\item  \(\begin{cases}
+\vec u =  \hat i + \hat j - 2 \hat k\\
+\vec v = - 2 \hat i + \hat j + 3 \hat k 
+\end{cases}\)
+\end{enumerate}
+
+\item Determine o ângulo entre os seguintes vetores:\begin{enumerate}[(a)]
+
+\item \(\begin{cases}
+\vec u =  2\hat i + 4 \hat j + 3\hat k\\
+\vec v = \hat i + 2\hat j + \hat k 
+\end{cases}\)
+
+\item  \(\begin{cases}
+\vec u =  -2\hat i + 3 \hat j + \hat k\\
+\vec v = 2 \hat i + 4\hat j + \hat k 
+\end{cases}\)
+
+\item  \(\begin{cases}
+\vec u =  \hat i - 2\hat j + 3\hat k\\
+\vec v = \hat i + \hat j - \hat k 
+\end{cases}\)
+\end{enumerate}
+
+\end{enumerate}
+
+  \subsection{Aplicações do produto vetorial}
+  
+  \subsubsection{Área do paralelograma}
+
+Sejam dois vetores $\vec u$ e $\vec v$ com um mesmo ponto inicial, de modo a formar um ângulo diferente de zero e também de $\pi$ radianos.\\
+
+\begin{minipage}{0.65\linewidth}
+O módulo do produto vetorial entre $\vec u$ e $\vec v$ pode ser interpretado como a área do paralelograma que tem $\vec u$ e $\vec v$ como lados contíguos.
+\[ A = \| \vec u \times \vec v \|\]
+\end{minipage}\hfill
+\begin{minipage}{0.30\linewidth}
+\begin{tikzpicture}
+\draw[-Stealth](0,0)--(1,2)node[midway, left]{$\vec u$};
+\draw[-Stealth](0,0)--(2.5,0) node[midway, below]{$\vec v$};
+
+\draw[dashed](2.5,0)--(3.5,2);
+\draw[dashed](1,2)--(3.5,2);
+
+\fill[pattern=north west lines] (0,0)--(1,2)--(3.5,2)--(2.5,0)--(0,0);
+\end{tikzpicture}
+\end{minipage}
+  
+  \subsubsection{Área do triângulo}
+\begin{minipage}{0.6\linewidth}
+  A metade do módulo do produto vetorial entre $\vec u$ e $\vec v$ pode ser interpretado como a área A do triângulo que tem dois lados como vetores $\vec u$ e $\vec v$, como origens no mesmo ponto, isto é:
+\[ A = \frac{1}{2} \cdot \left\| \vec u \times \vec v \right\|\]
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}
+\begin{tikzpicture}
+\draw[-Stealth](0,0)--(1,2)node[midway, left]{$\vec u$};
+\draw[-Stealth](0,0)--(2.5,0) node[midway, below]{$\vec v$};
+
+\draw[dashed](2.5,0)--(3.5,2);
+\draw[dashed](1,2)--(3.5,2);
+
+\draw[dashed](1,2)--(2.5,0);
+
+\fill[pattern=north west lines] (0,0)--(1,2)--(2.5,0)--(0,0);
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Exercício}
+
+\begin{enumerate}
+
+\item Os vetores \(\vec u =  \hat i + 2 \hat j + 3\hat k\) e \( \vec v = 4\hat i - \hat k \) representam dois lados de um paralelograma calcule a área do paralelograma.
+
+\item Se os vetores \(\vec u =  2\hat i - \hat j + 4\hat k\) e \( \vec v = -3\hat i - 5\hat j + \hat k \) são lados de um paralelograma calcule a área. 
+
+\item Dado os pontos \(A\left( 1, 0, 0 \right) \), \(B\left( 0, 2, 0 \right) \) e \(C\left( 0, 0, 3 \right) \) calcule a área do triângulo formado por estes pontos.
+
+\item Dado os pontos \(A\left( 1, 1, 0 \right) \), \(B\left( 0, 3, 0 \right) \) e \(C\left( 0, 0, 2 \right) \) calcule a área do triângulo formado por estes pontos.
+
+\item Dado os pontos \(A\left( 1, 1, 1 \right) \), \(B\left( 4, 2, 0 \right) \) e \(C\left( 2, 3, 5 \right) \) calcule a área do triângulo formado por estes pontos.
+
+\item Dado os pontos \(A\left( 1, 2, 3 \right) \), \(B\left( 4, 6, 8 \right) \), \(C\left( 7, 10, 12 \right) \) e \(D\left( 4, 6, 7 \right) \) calcule a área do paralelograma formado por estes pontos.
+
+\item Dado os pontos \(A\left( 2, 1, 0 \right) \), \(B\left( 5, 3, 4 \right) \), \(C\left( 7, 6, 2 \right) \) e \(D\left( 4, 4, -2 \right) \) calcule a área do paralelograma formado por estes pontos.
+
+\item Determine a área do triângulo formado pelos seguintes pontos:\begin{enumerate}
+
+\item \(A\left( 3, 0, 1 \right) \), \(B\left( 1, 2, -2 \right) \) e \(C\left( 5, -1, 4 \right) \)
+
+\item \(A\left( 2, 3, 1 \right) \), \(B\left( 0, 5, 4 \right) \) e \(C\left( -1, 0, 3 \right) \)
+
+\item \(A\left( 0, 0, 0 \right) \), \(B\left( 2, 1, 3 \right) \) e \(C\left( 4, -1, 2 \right) \)
+
+\item \(A\left( -1, 2, 3 \right) \), \(B\left( 3, -2, 1 \right) \) e \(C\left( 0, 1, 4 \right) \)
+
+\end{enumerate}
+
+\item Determine a área do paralelograma formado pelos seguintes pontos:\begin{enumerate}
+
+\item \(A\left( 1, 1, 1 \right) \), \(B\left( 3, 4, 5 \right) \), \(C\left( 6, 0, 8 \right) \) e \(D\left( 4, 5, 6 \right) \)
+
+\item \(A\left( 1, 2, 3 \right) \), \(B\left( 4, 3, 6\right) \), \(C\left( 2, 5, 1 \right) \) e \(D\left( 5, 6, 4 \right) \)
+
+\item \(A\left( 1, 1, 1 \right) \), \(B\left( 4, 2, 3 \right) \), \(C\left( 6, 4, 5 \right) \) e \(D\left( 3, 3, 3 \right) \)
+
+\item \(A\left( 2, 0, 1 \right) \), \(B\left( 5, 1, 2 \right) \), \(C\left( 7, 3, 4 \right) \) e \(D\left( 4, 2, 1 \right) \)
+\end{enumerate}
+
+\end{enumerate}
+
+\chapter{Parte 2}
+
+\section{Equação da reta}
+
+Uma reta pode ser definida por uma equação geométrica ou equação geral. No espaço tridimensional, as retas são determinadas por um \emph{ponto} e um \emph{vetor diretor}.
+
+\subsection{Equação paramétrica}
+
+Dada uma reta que passa por um ponto \( P\left( x_{a}, y_{a}, z_{a}\right) \) e por um vetor diretor \( \vec v = \left( a, b, c \right) \) podemos definir a equação reta como:
+\[ \vec R = P + \vec v \cdot t \text{, ou então: }
+\begin{cases}
+x = x_{a} + a \cdot t\\
+y = y_{a} + b \cdot t\\
+z = z_{a} + c \cdot t
+\end{cases}\]
+
+\subsubsection{Exemplo}
+Determine as equações da reta que passa pelo ponto \(P \left( 1, 2, 3\right) \) e tem um vetor diretor \( \vec v = \left( 2, -1, 1 \right) \)
+\[\text{Dado o enunciado, temos } \begin{cases}
+x = 1 + 2 \cdot t\\
+y = 2 - 1 \cdot t\\
+z = 3 + 1 \cdot t
+\end{cases}
+\text{( eq. paramétrica )}\]
+
+\subsection{Equação geral da reta \(2\)D}
+
+Em um plano, a reta pode ser expressa na forma geral \(Ax + By + C = 0\) onde \(A, B \text{ e } C\) são constantes.
+
+\subsection{Equação do plano}
+
+No plano tridimensional, o ponto pode ser determinado por um \emph{ponto} e um \emph{vetor normal}. Se um plano contém um ponto \( P\left( x_{o}, y_{o}, z_{o}\right) \) e possuir um vetor normal \( \vec n = \left( A, B, C\right) \), então a equação do plano é dado por: \[  A\left( x - x_{o}\right) + B\left( y - y_{o}\right)+C\left( z - z_{o}\right) = 0 \]
+
+\subsection{Exercício}
+
+\begin{enumerate}
+\item Dado o ponto \( P\left( 4, -1, 2 \right)\) e o vetor \(\vec n = \left( 3, 1, -2\right) \), encontre a equação do plano que passa por \(P\).
+
+\item Determine a equação da reta que passa pelo ponto \( P\left( 1, -2, 4 \right)\) e pelo ponto \( Q\left( -1, -3, 2 \right)\).
+
+\item Determine a equação da reta que passa pelo ponto \( P\left( 1, -2, 1 \right)\) e tem vetor diretor \(\vec n = \left( 2, 1, 2\right) \).
+
+\item Determine a equação do plano que passa pelo ponto \( P\left( 1, 0, 1 \right)\) e pelos vetores \(\vec u = \left( 1, 1, 1\right) \) e \(\vec v = \left( 2, 1, 3\right) \).
+
+\item Determine a equação do plano que passa pela reta \( 2x + y + z = 2 \) e \( x + y+ z = 1\).
+
+\end{enumerate}
+
+\section{Distância entre Ponto e Reta}
+
+No plano \(2\)D, a distância do ponto \( P\left( x_{1}, y_{1} \right) \) até uma reta \(Ax + By + C = 0\) é dada pela seguinte equação:\[
+d = \frac{\| Ax_{1} + By_{1} + C\|}{\sqrt{A^{2} + B^{2}}}\]
+
+No espaço \(3\)D, considere a reta na forma paramétrica: \(\begin{cases}
+x = x_{a} + a \cdot t\\
+y = y_{a} + b \cdot t\\
+z = z_{a} + c \cdot t
+\end{cases}\)para calcular a distância do ponto \( P\left( x_{1}, y_{1} \right) \) a reta, usamos:\[
+d = \frac{\| \vec v \cdot \vec{PQ}\|}{\|\vec v\|} \]
+onde \(\vec v\) é o vetor diretor da reta \(\vec v = \left( a, b, c\right)\) e \(\overline{PQ} = \left( a, b, c\right)\).
+
+\subsection{Distância entre Ponto e Plano}
+
+A distância do ponto \( P\left( x_{1}, y_{1}, z_{1} \right) \) a um plano \(Ax + By + Cz + D = 0\) é calculado por:\[
+d = \frac{\| Ax + By + Cz + D \|}{\sqrt{A^{2} + B^{2} + C^{2}}}\]
+
+\subsection{Distância entre Reta e Plano / Reta e Reta / Plano e Plano}
+
+\begin{enumerate}
+\item Escolha um Ponto \( P\left( x_{1}, y_{1}, z_{1} \right) \) na reta ou plano; 
+\item Utilize a equação da distância entre \textsc{ponto e reta / ponto e plano}
+\end{enumerate}
+
+\subsection{Exercício}
+
+\begin{enumerate}
+\item Calcule a distância entre o ponto \( P\left( 1, 0, 3 \right)\) e o plano \( x - 2y + z - 6= 0 \).
+
+\item Determine a distância entre a  reta \( x = 2 + 3t\), \(y = 1 + t\), \(z = -4t\) ao plano \( x + 2y + 2z - 10 = 0 \).
+
+\item Determine se o ponto \( P\left( 0, 1, 2 \right)\) está sobre a reta \( x = 1 + t\), \(y = -2 + 3t\), \(z = 4t\).
+
+\item Determine se a reta que passa pelos pontos \( A\left( -1, 0, 1 \right)\) e \( P\left( 2, -1, 3 \right)\) pertence ao plano \( x - y + 2z - 6 = 0 \).
+
+\item Calcule a distância entre o ponto \( P\left( -1, 2, 4 \right)\) a reta \( x = 2 - t\), \(y = 1 + t\) e \(z = 3 - t\).
+
+\item Calcule a distância entre o ponto \( P\left( -1, 1, 3 \right)\) e o plano \( x - 2y + 3z - 1= 0 \).
+\end{enumerate}
+
+\section{Equações Cônicas}
+
+\subsection{Circuferência}
+\begin{minipage}{0.5\linewidth}
+Equação reduzida: \[\left( x - x_{c}\right)^{2} + \left( y - y_{c}\right)^{2} = r^{2}\]
+
+Equação geral: \[Ax^{2} + By^{2} + Cx + Dy + E = 0\]
+
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}
+\draw[thin, -Stealth] (0,-0.5) -- (0,2.75) node[right]{$y$};
+\draw[thin, -Stealth] (-0.5,0) -- (2.75,0) node[below right]{$x$};
+
+\draw[dashed] (1.75,1.75)--(0,1.75) node[left]{$y_{c}$};
+\draw[dashed] (1.75,1.75)--(1.75,0) node[below]{$x_{c}$};
+\draw[dashed] (1.75, 1.75)--(2.45,2.45) node[right, midway]{\(r\)};
+\fill (1.75, 1.75) circle[radius=1pt];
+\draw[black!50, fill=none](1.75,1.75) circle[radius=10mm];
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Elipse}
+\begin{minipage}{0.5\linewidth}
+Equação reduzida geral:\[\frac{\left( x - x_{0}\right)^{2}}{a^{2}} + \frac{\left( y - y_{0}\right)^{2}}{b^{2}} = 1\]
+Excentricidade e outras propriedades:
+\[ e = \frac{c}{a} \text{ ; }
+\begin{cases}
+b^{2} + c^{2} = a^{2}\\
+d_{1} + d_{2} = 2a
+\end{cases}\]
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}[scale=1.25]
+
+\draw[thin, -Stealth] (0,-1.25) -- (0,1.75) node[right]{$y$};
+\draw[thin, -Stealth] (-2.5,0) -- (2.75,0) node[below right]{$x$};
+
+\fill (2, 0) circle[radius=1pt] node[below right]{\(a\)};
+\fill (0,1) circle[radius=1pt] node[above left]{\(b\)};
+\draw[thin, black](1, 0.15)node[above]{$F$}--(1, -0.15) node[below]{$c$};
+\draw[thin, black](-1, 0.15) node[above]{$-F$}--(-1, -0.15);
+
+\draw[dashed] (0, 1)--(1,0) node[above, midway]{\(a\)};
+
+\draw[dashed] (-1, 0)-- node[left, midway]{\(d_{1}\)}(-1.73, -0.5);
+\draw[dashed] (1, 0)--(-1.73,- 0.5) node[below, midway]{\(d_{2}\)};
+\fill (-1.73,- 0.5) circle[radius=1pt] node[below]{\(P\)};
+\draw[green!50] (0,0) ellipse (2cm and 1cm);
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Parábola}
+\begin{minipage}{0.5\linewidth}
+\[Ax^{2} + Bx + C = y\]
+Equação reduzida:\[x^{2} = 4py \text{ note que: } p = F\]
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}[scale=1.25]
+\draw[thin, -Stealth] (0,-0.5) -- (0,2.75) node[right]{$y$};
+\draw[thin, -Stealth] (-1.75,0) -- (1.75,0) node[below right]{$x$};
+\fill (0, 0.125) circle[radius=1pt] node[above left]{\(p\)};
+\draw[red, thin,domain=-1.10:1.10,smooth] plot (\x,{2*(\x)^2});
+\draw[purple, thick] (-1.1, -0.125)--(1.1,-0.125);
+
+\fill (1, 2) circle[radius=1pt] node[left]{\(a\)};
+\fill (-1,2) circle[radius=1pt] node[left]{\(-a\)};
+\fill (0, -0.125) circle[radius=1pt] node[below left]{\(-p\)};
+
+\draw[dashed] (0, 0.125)--(1,2) node[above left, midway]{\(d\)};
+\draw[dashed] (0, 0.125)--(-1,2) node[above right, midway]{\(d\)};
+\draw[dashed] (1, -0.125)--(1,2) node[right, midway]{\(d\)};
+\draw[dashed] (-1, -0.125)--(-1,2) node[left, midway]{\(d\)};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Hipérbole}
+\begin{minipage}{0.5\linewidth}
+(Inversão da Elipse)
+Equação reduzida geral:\[\frac{\left( x - x_{0}\right)^{2}}{a^{2}} - \frac{\left( y - y_{0}\right)^{2}}{b^{2}} = 1\]
+Excentricidade e outras propriedades:
+\[ e = \frac{c}{a} \text{ ; }
+\begin{cases}
+b^{2} + a^{2} = c^{2}\\
+\|d_{1} - d_{2}\| = 2a
+\end{cases}\]
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}
+\draw[thin, -Stealth] (0,-1.25) -- (0,1.75) node[right]{$y$};
+\draw[thin, -Stealth] (-2.5,0) -- (2.75,0) node[below right]{$x$};
+
+\draw[dashed] (0.75, 0)--(0,-0.5) node[below, midway]{\(c\)};
+
+\draw[dashed] (-1.5, 0)-- node[left, midway]{\(d_{1}\)}(-1.25, 0.66);
+\draw[dashed] (1.5, 0) --node[above right, midway]{\(d_{2}\)}(-1.25,0.66);
+
+\fill (0.75,0) circle[radius=1pt] node[below]{\(a\)};
+%\fill (-0.75,0) circle[radius=1pt] node[below]{\(-a\)};
+
+%\fill (0,0.5) circle[radius=1pt] node[left]{\(b\)};
+\fill (0,-0.5) circle[radius=1pt] node[left]{\(-b\)};
+
+\fill (1.5,0) circle[radius=1pt] node[below]{\(c\)};
+\fill (-1.5,0) circle[radius=1pt] node[below]{\(-c\)};
+
+\fill (-1.25,0.66) circle[radius=1pt] node[above]{\(P\)};
+
+\draw[blue] plot[domain=-2:2] ({0.75*cosh(\x)},{0.5*sinh(\x)});
+\draw[blue] plot[domain=-2:2] ({-0.75*cosh(\x)},{0.5*sinh(\x)});
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Exercício}
+
+\begin{enumerate}
+
+\item Determine o centro e o raio da circunferência dada pela equação \( x^{2} + y^{2} - 6x + 8y - 11 = 0\).
+
+\item Escreva a equação reduzida da circunferência com centro \(\left( 3 , -2\right)\) e raio \(5\).
+
+\item Classifique a cônica \(9x^{2} + 16y^{2} - 144 = 0\) e encontre seus elementos principais (centro, vértice, foco).
+
+\item Determine a equação da Elipse com centro na origem, eixo maior de comprimento \(9\) ao longo do eixo \(x\) e menor comprimento \(6\).
+
+\item Determine o vértice, a diretriz e o foco da parábola dada pela equação \( y^{2} - 4x - 6y +12 = 0\).
+
+\item Encontre a equação da parábola que possui foco em \( \left( 0 , 3 \right) \) e diretriz \( y = -3\).
+
+\item Determine a equação reduzida da hipérbole com foco em \( \left( \pm 5 , 0 \right) \) e vértice em \( \left( \pm 3 , 0 \right) \).
+
+\item Esboce o gráfico da hipérbole definida por \( 4x^{2} - 9y^{2} = 36\).
+
+\item Classifique a cônica definida pela equação \( 4x^{2} + 9y^{2} - 24x + 18y - 18 = 0\) e esboce seu gráfico.
+
+\item Classifique a cônica definida pela equação \( x^{2} - 4y^{2} + 8x - 16y - 20 = 0\) e esboce seu gráfico.
+\end{enumerate}
+
+
+\chapter{Resoluções}
+
+\section{1.2.7}
+\begin{enumerate}
+\item
+\begin{enumerate} 
+\item \( \| \hat u \| = \sqrt{\left(\frac{3\sqrt{2}}{10}\right)^{2} - \left(\frac{2\sqrt{2}}{5}\right)^{2} + \left(\frac{\sqrt{2}}{2}\right)^{2}} = 1 \)
+\item \(  \| \hat u \| = \sqrt{\frac{1}{9}+\frac{4}{9} + \frac{4}{9}} = 1 \)
+\end{enumerate}
+\item
+\begin{enumerate}
+\item \( \vec u + 2 \vec v = 5 \hat i- 5 \hat j + 0 \hat k\)
+\item \(3 \vec u - \vec v = \hat i + 13\hat j - 7 \hat k\)
+\item \(2 \cdot \left( \vec u - 3 \vec v \right) = -10\hat i + 30\hat j - 10 \hat k \)
+\item \(4 \hat u - 2 \hat v = \frac{\sqrt{84}}{21}\left[\left(\sqrt{6} - 2 \right) \hat i + \left(3\sqrt{2} + 4 \right) \hat j - \left(1 + 2\sqrt{6}\right) \hat k\right] \)
+\end{enumerate}
+\item
+\begin{enumerate}
+\item \( \hat u = \frac{2}{3}\hat i + \frac{2}{3}\hat j + \frac{\hat k}{3}\)
+
+\item \( \hat v = - \frac{\sqrt{11}}{11}\hat i + \frac{3\sqrt{11}}{11}\hat j - \frac{\sqrt{11}}{11}\hat k\)
+
+\item \( \hat w = \frac{3\sqrt{11}}{11}\hat i - \frac{\sqrt{11}}{11}\hat j - \frac{\sqrt{11}}{11}\hat k\)
+\end{enumerate}
+\end{enumerate}
+
+\section{1.3.3}
+\begin{enumerate}
+\item
+\begin{enumerate}
+
+\item \( \theta \approx 36^{\circ} \)
+
+\item \( \theta \approx 132^{\circ} \)
+\end{enumerate}
+
+\end{enumerate}
+
+\section{1.4.3}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item \( \theta = 159^{\circ} \)
+\item \( \theta = 72^{\circ} \)
+\item \( \theta = 41^{\circ} \)
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item \( \| \vec u \| = \sqrt{14}\), com direção diagonal e sentido para cima, para esquerda em relação ao eixo \(y\) e acima do eixo \(x\).
+
+\item \( \| \vec v \| = \sqrt{6}\), com direção diagonal e sentido para baixo, para direita em relação ao eixo \(y\) e acima do eixo \(x\).
+
+\item \( \| \vec w \| = \sqrt{6}\), com direção diagonal e sentido para baixo, para direita em relação ao eixo \(y\) e abaixo do eixo \(x\).
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item \( \vec u \cdot \vec v = 3\), \( \vec u \times \vec v = -5\hat i -\hat j +11\hat k\)
+\item \( \vec u \cdot \vec v = -14\), \( \vec u \times \vec v = 8\hat i -10\hat j +2\hat k\)
+\item \( \vec u \cdot \vec v = -7\), \( \vec u \times \vec v = 5\hat i +\hat j +3\hat k\)
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item \( \theta = 10^{\circ} \)
+\item \( \theta = 58^{\circ} \)
+\item \( \theta = 128^{\circ} \)
+\end{enumerate}
+
+\end{enumerate}
+
+\section{1.4.5}
+\begin{enumerate}
+\item Área \(\sqrt{209}\) u.a.
+\item Área \(\sqrt{593}\) u.a.
+\item Área \(3,5\) u.a.
+\item Área \(\frac{\sqrt{29}}{2}\) u.a.
+\item Área \(\frac{\sqrt{230}}{2}\) u.a.
+\item Área \(5\) u.a.
+\item Área \(\sqrt{447}\) u.a.
+\item
+\begin{enumerate}
+\item Área \(\frac{\sqrt{13}}{2}\) u.a.
+\item Área \(\frac{13}{2}\sqrt{2}\) u.a.
+\item Área \(\frac{5}{2}\sqrt{5}\) u.a.
+\item Área \(3\sqrt{2}\) u.a.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Área \(\sqrt{6}\) u.a.
+\item Área \(\sqrt{266}\) u.a.
+\item Área \(2\sqrt{6}\) u.a.
+\item Área \(2\sqrt{6}\) u.a.
+\end{enumerate}
+
+\end{enumerate}
+
+\section{2.1.4}
+\begin{enumerate}
+\item \( 3x + y - 2z = 7\)
+\item \( x - 4y + z = 7\)
+\item \( x - 4y + z = -8\)
+\item \( 2x - y - z = 1\)
+\item Não há resposta\dots Tente mostrar que não existe somente uma equação.
+\end{enumerate}
+
+\section{2.2.3}
+\begin{enumerate}
+\item \( d = 1\) u.c.
+\item \( d = 0\) u.c.
+\item \(P\) está sobre a reta.
+\item A reta \(\overline{AB}\) não pertence ao plano.
+\item \( d = \frac{\sqrt{186}}{3}\) u.c.
+\item \( d = \frac{5 \cdot \sqrt{14}}{14}\) u.c.
+\end{enumerate}
+
+\section{2.3.5}
+\begin{enumerate}
+\item Centro \( \left( 3, 4 \right) \) e raio \( 6\) u.c.
+\item \( \left( x - 3 \right)^2 + \left( y +2\right)^2 = 5^{2}\)
+\item É uma Elipse: \( \frac{x^{2}}{16} + \frac{y^{2}}{9} = 1\)
+\item \( \frac{x^{2}}{81} + \frac{y^{2}}{36} = 1\)
+\item O vértice será \(\left( \frac{3}{4}, 3\right)\), o foco \(\left( \frac{7}{4}, 3\right)\) e a diretriz \(\left( -\frac{1}{4}, 3\right)\)
+\item \( x^{2} = 12y\)
+\item \( \frac{x^{2}}{9} - \frac{y^{2}}{16} = 1\)
+\item Gráfico\dots
+\item É uma Elispe.
+\item É uma Hipérbole.
+\end{enumerate}
+\end{document}

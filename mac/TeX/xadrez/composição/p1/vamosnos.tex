@@ -1,0 +1,15 @@
+\documentclass{standalone}
+\usepackage{skak}
+\usepackage{xskak}
+\usepackage{chessboard}
+\usepackage[brazilian]{babel}
+\usepackage{animate}
+
+\begin{document}
+\setchessboard{
+smallboard,
+showmover=false}
+\newchessgame
+\def\piecelist{Ka1,Qd5 , Rh1, Ra8, Nd4, Ng5, Nf8, Nd8, Nc7}
+\chessboard[setpieces={ kg7, pg6,pf6, rh8, re7, bd7, nf4, nc5, qg4}, addpieces=\piecelist]
+\end{document}

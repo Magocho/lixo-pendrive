@@ -1,0 +1,341 @@
+\documentclass[aspectratio=169]{beamer}	 	
+
+\usetheme{Dresden}
+% Enconte mais temas e cores em http://www.hartwork.org/beamer-theme-matrix/ 
+\usecolortheme{beaver}
+\usefonttheme[onlymath]{serif}			
+
+% Customizações de Cores: fg significa cor do texto e bg é cor do fundo
+%\setbeamercolor{normal text}{fg=black}
+%\setbeamercolor{alerted text}{fg=red}
+%\setbeamercolor{author}{fg=blue}
+%\setbeamercolor{institute}{fg=blue}
+%\setbeamercolor{date}{fg=green}
+%\setbeamercolor{frametitle}{fg=red}
+%\setbeamercolor{framesubtitle}{fg=brown}
+%\setbeamercolor{block title}{bg=blue, fg=white}		%Cor do título
+%\setbeamercolor{block body}{bg=gray, fg=darkgray}	%Cor do texto (bg= fundo; fg=texto)
+
+% ---
+% PACOTES
+% ---
+\usepackage[brazil]{babel}		
+\usepackage{color}			
+\usepackage[T1]{fontenc}		
+\usepackage{graphicx}			
+\usepackage[utf8]{inputenc}		
+\usepackage{txfonts}			
+\usepackage{csquotes}
+\usepackage[
+style=abnt
+]{biblatex}
+
+\addbibresource{refAROC.bib}
+% ---
+\graphicspath{{./images/}}
+% --- Informações do documento (do artigo) ---
+\title{\textbf{Uso de Transfer Learning em Dispositivos IoT de Baixo Custo}}
+\author{Anelise Abade Nunes da Rocha \and Lucas Cavallaro Lin \and Lucas Dabin Lupo Cho}
+\institute{Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (IFSP)}
+\date{2025}
+% ---
+
+% ----------------- INÍCIO DO DOCUMENTO --------------------------------------
+\begin{document}
+	
+	% ----------------- SLIDE 1: TÍTULO --------------------------------
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	% ----------------- SLIDE 2: SUMÁRIO --------------------------------
+	\begin{frame}{Sumário}
+		\tableofcontents
+	\end{frame}
+	
+	% ----------------- SEÇÃO: INTRODUÇÃO --------------------------------
+	\section{Introdução}
+	
+	\begin{frame}{Introdução: Contextualização}
+		\framesubtitle{Indústria 4.0 e a Expansão do IoT Industrial}
+		
+		\begin{itemize}
+			\item Transformação digital via Indústria \(4.0\) e Internet das Coisas Industrial (IIoT).
+			\item O mercado global de IIoT deve alcançar \(106,1\) bilhões de dólares até 2026, impulsionado por Machine Learning (ML).
+			\item A "ponta" da rede é composta por sensores de baixo custo, com severas restrições de hardware.
+		\end{itemize}
+	
+	\end{frame}
+	
+	\begin{frame}{Introdução: O Dilema Dados-Recurso}
+		\framesubtitle{Desafios para a IoT}
+		
+		\begin{block}{Problematização: O Dilema Dados-Recursos}
+			\begin{enumerate}
+				\item \textbf{Escassez de Dados Rotulados:} Difícil e caro obter dados de anomalias, levando ao problema de "cold-start" em novos ambientes.
+				\item \textbf{Restrições Computacionais:} Dispositivos de borda não suportam o treinamento \textit{from scratch} de modelos complexos, devido à memória/processamento limitados e alto consumo energético.
+			\end{enumerate}
+		\end{block}
+	\end{frame}
+	
+	% ----------------- SLIDE: OBJETIVOS --------------------------------
+	\begin{frame}{Objetivo e Justificativa}
+		\framesubtitle{Transfer Learning como vetor de viabilidade}
+		
+		\begin{itemize}
+			\item \textbf{Objetivo:} Analisar como o \textbf{Transfer Learning (TL)} soluciona os dilemas de dados escassos e recursos limitados.
+			\item O TL permite a reutilização de conhecimento de domínios ricos em dados para domínios limitados.
+			\item \textbf{Justificativa:} Necessidade premente de arquiteturas de IA que sejam "leves" (\textit{lightweight}) e precisas, reduzindo o Custo Total de Propriedade (TCO) e permitindo operação em tempo real.
+		\end{itemize}
+	\end{frame}
+	
+	% ----------------- SEÇÃO: REFERENCIAL TEÓRICO --------------------------------
+	\section{Referencial Teórico}
+	
+	\begin{frame}{Definição Formal de Transfer Learning (TL)}
+		\framesubtitle{Domínio, Tarefa e Discrepância}
+		
+		\begin{itemize}
+			\item O TL baseia-se em: \textbf{Domínio ($\mathcal{D}$)} e \textbf{Tarefa ($\mathcal{T}$)}.
+			\item Um Domínio $\mathcal{D}$ é composto por:
+			\begin{itemize}
+				\item Espaço de características $\mathcal{X}$
+				\item Distribuição de probabilidade marginal $P(X)$
+			\end{itemize}
+			\item Uma Tarefa $\mathcal{T}$ consiste em:
+			\begin{itemize}
+				\item Espaço de rótulos $\mathcal{Y}$
+				\item Função preditiva $f(\cdot)$
+			\end{itemize}
+			\item \textbf{Objetivo do TL:} Melhorar $f_T(\cdot)$ no domínio alvo ($\mathcal{D}_T$) usando conhecimento do domínio fonte ($\mathcal{D}_S$) onde $\mathcal{D}_S \neq \mathcal{D}_T$ ou $\mathcal{T}_S \neq \mathcal{T}_T$.
+			\item \textbf{Desafio Central:} Minimizar a \textit{Domain Discrepancy} (discrepância entre domínios).
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Definição Formal de Transfer Learning (TL)}
+		\framesubtitle{Diagramas ilustrativos}
+		
+		\begin{figure}
+			\begin{minipage}{.5\textwidth}
+				\caption{Diagrama de \textcite{Coutinho2022}}
+				\label{figura1}
+				%\centering
+				\includegraphics[width=0.65\linewidth]{Coutfig1}
+			\end{minipage}%
+			\begin{minipage}{0.5\textwidth}
+				\caption{Diagrama de \textcite{Yilmaz2021}}
+				\label{figura11}
+				\centering
+				\includegraphics[width=1\linewidth]{Yilmazfig1}
+			\end{minipage}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Taxonomias}
+		\framesubtitle{Classificações}
+		
+		\begin{block}{Taxonomias de TL na Indústria 4.0}
+			\begin{itemize}
+				\item \textbf{Baseado na Disponibilidade de Dados:} Quatro cenários cruzando o tamanho do conjunto de dados (Grande vs. Pequeno) com a arquitetura de processamento (Centralizada vs. Distribuída).
+				\item \textbf{Baseado na Técnica de Adaptação:} Adaptação de Domínio (baseada em características, instâncias ou adversária), Aumento de Dados ou Modelos Híbridos.
+				\item \textbf{Baseado no Nível de Aplicação:} Nível de Maquinário (diagnóstico de falhas) vs. Nível de Rede (gerenciamento de recursos 5G).
+			\end{itemize}
+		\end{block}
+	\end{frame}
+		
+	\begin{frame}{Tecnologias Habilitadoras}
+		\begin{block}{Integração com IIoT}
+			\begin{itemize}
+				\item \textbf{Edge Computing:} TL permite a implantação de modelos leves, reduzindo latência.
+				\item \textbf{Redes 5G/B5G:} TL auxilia na alocação dinâmica de recursos, \textit{beamforming} e balanceamento de carga.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	% ----------------- SEÇÃO: METODOLOGIA --------------------------------
+	\section{Metodologia}
+	
+	\begin{frame}{Metodologia da Pesquisa}
+		\framesubtitle{Revisão Sistemática da Literatura Recente (2021-2024)}
+		
+		\begin{itemize}
+			\item Abordagem \textbf{analítico-descritiva} baseada em revisão sistemática de literatura;
+			\item Análise crítica de quatro trabalhos seminais que cobrem aspectos complementares do tema;
+			\item \textbf{Validação:} Extração de métricas quantitativas e qualitativas para validar a hipótese do TL como fator de viabilidade para IoT de baixo custo.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Metodologia da Pesquisa}
+		\framesubtitle{Resumo dos Trabalhos Encontrados}
+		
+		\textbf{Autores e descrição:}
+		\begin{itemize}
+
+		\item	\citeauthor{Liu2021}: Focado em reconhecimento de componentes e arquiteturas distribuídas/centralizadas;\\
+		\item	\citeauthor{Yilmaz2021}: Focado em segurança (IDS) em redes de recursos restritos (RPL) e otimização multi-objetivo;\\
+		\item	\citeauthor{Coutinho2022}:  Focado em redes 5G e diagnóstico de falhas em maquinário;\\
+		\item	\citeauthor{Yadav2024}:  Uma análise empírica abrangente e taxonomia de soluções.\\
+		\end{itemize}
+
+	\end{frame}
+	
+	% ----------------- SEÇÃO: DISCUSSÃO --------------------------------
+	\section{Desenvolvimento e Análise Crítica}
+	
+	\begin{frame}{Eficiência em Reconhecimento Industrial (\textcite{Liu2021})}
+		\framesubtitle{Acurácia}
+		
+		\begin{block}{Acurácia em Cenários de Dados Escassos (300 imagens/cat)}
+			\begin{itemize}
+				\item \textbf{CNN Clássica (do zero):} Acurácia média de apenas $92,1\%$ (sofreu \textit{overfitting}).
+				\item \textbf{Abordagem com TL (VGG-16):} Alcançou \textbf{97,6\%} de acurácia. 
+				\item \textbf{Conclusão:} Características de "baixo nível" aprendidas em grandes \textit{datasets} genéricos são transferíveis e robustas.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+		\begin{frame}{Eficiência em Reconhecimento Industrial (\textcite{Liu2021})}
+		\framesubtitle{Resultados obtidos da acurácia}
+		\begin{figure}[!htb]
+			\centering
+			\caption{Gráfico comparativo adaptado de \textcite{Liu2021}}
+			\label{figura2}
+			\begin{minipage}{.5\textwidth}
+				\centering
+				\includegraphics[width=1\linewidth]{Liufig13}
+			\end{minipage}%
+			\begin{minipage}{0.5\textwidth}
+				\centering
+				\includegraphics[width=1\linewidth]{Liufig14}
+			\end{minipage}
+		\end{figure}
+	\end{frame}
+	
+
+	\begin{frame}{Eficiência em Reconhecimento Industrial (\textcite{Liu2021})}
+	\framesubtitle{Tempo de Treinamento}
+		\begin{block}{Redução Drástica no Tempo de Treinamento}
+			\begin{itemize}
+				\item Para $94\%$ de acurácia:
+				\begin{itemize}
+					\item \textbf{Modelo com TL:} Apenas \textbf{2-3 épocas} (3 segundos/época).
+					\item \textbf{CNN Clássica:} Cerca de \textbf{30 épocas} (17 segundos/época).
+				\end{itemize}
+				\item \textbf{Impacto:} Representa uma redução de custo computacional que viabiliza o retreinamento frequente em dispositivos de borda.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{Segurança e Eficiência Energética (\textcite{Yilmaz2021})}
+		\framesubtitle{Detecção de Intrusão (IDS) em Redes RPL Restritas}
+		
+		\begin{itemize}
+			\item \textbf{Contexto:} Segurança em redes de sensores (RPL) é crítica devido à limitação energética.
+			\item \textbf{Abordagem:} Uso de TL evolutivo (Programação Genética - GP) para gerar algoritmos de IDS leves.
+		\end{itemize}
+		
+		\begin{block}{Desempenho na Detecção de Novos Ataques}
+			\begin{itemize}
+				\item No cenário \textbf{"single-to-multi"}, o TL superou a abordagem tradicional em \textbf{18 de 24 casos} de teste.
+				\item \textbf{Taxa de Falsos Positivos (FPR):} Consistente e significativamente menor na abordagem com TL (Ex: $0.01$ vs $0.04$ no cenário multi-to-multi).
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{Segurança e Eficiência Energética (\textcite{Yilmaz2021})}
+		\framesubtitle{Desempenho na Detecção}
+		\begin{figure}[!htb]
+			\centering
+			\caption{Gráfico comparativo adaptado de \textcite{Yilmaz2021}}
+			\label{figura3}
+				%\centering
+				\includegraphics[width=0.45\linewidth]{Yilmazfig5}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Segurança e Eficiência Energética (\textcite{Yilmaz2021})}
+	\framesubtitle{Detecção de Intrusão (IDS) em Redes RPL Restritas (par. 2)}
+		\begin{block}{Otimização Multi-Objetivo (Acurácia vs. Energia)}
+			\begin{itemize}
+				\item O TL permitiu encontrar soluções na fronteira de Pareto que mantinham alta acurácia com menor impacto energético.
+				\item O TL garante um ponto de equilíbrio (\textit{trade-off}) superior, essencial para dispositivos alimentados por bateria.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+\begin{frame}{Segurança e Eficiência Energética (\textcite{Yilmaz2021})}
+	\framesubtitle{Resultados entre acurácia e energia}
+	\begin{figure}[!htb]
+		\centering
+		\caption{Gráfico comparativo adaptado de \textcite{Yilmaz2021}}
+		\label{figura3}
+		\begin{minipage}{.5\textwidth}
+			\centering
+			\includegraphics[width=0.70\linewidth]{Yilmazfig9}
+		\end{minipage}%
+		\begin{minipage}{0.5\textwidth}
+			\centering
+			\includegraphics[width=0.70\linewidth]{Yilmazfig10}
+		\end{minipage}
+	\end{figure}
+\end{frame}
+	
+	
+	
+	\begin{frame}{Diagnóstico de Falhas e Aplicações em Redes 5G (\textcite{Coutinho2022})}
+		\framesubtitle{Adaptação de Domínio em Maquinário e Redes}
+		
+		\begin{block}{Diagnóstico de Maquinário}
+			\begin{itemize}
+				\item O TL é utilizado para alinhar distribuições de dados (vibração) que mudam conforme a carga ou tipo de máquina.
+				\item Modelos como o DCTLN demonstram eficácia na classificação utilizando dados não rotulados do domínio alvo.
+				\item \textbf{Benefício:} Elimina a necessidade de coletar dados de falhas destrutivas em cada nova máquina.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+		
+	\begin{frame}{Diagnóstico de Falhas e Aplicações em Redes 5G (\textcite{Coutinho2022})}
+			\framesubtitle{Adaptação de Domínio em Maquinário e Redes (par. 2)}
+		\begin{block}{Gerenciamento de Rede 5G}
+			\begin{itemize}
+				\item \textbf{Localização Indoor:} O sistema AdaRF utiliza TL para adaptar um modelo pré-treinado de simulação para o ambiente real com apenas pequeno \textit{fine-tuning}.
+				\item \textbf{MEC (\textit{Multi-access Edge Computing}):} O TL auxilia na previsão de popularidade de conteúdo para \textit{caching} proativo.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	% ----------------- SEÇÃO: CONCLUSÃO --------------------------------
+	\section{Conclusão e Trabalhos Futuros}
+	
+	\begin{frame}{Conclusão}
+		\framesubtitle{TL como Habilitador Fundamental da IIoT de Baixo Custo}
+		
+		O \textit{Transfer Learning} não é apenas uma técnica de otimização, mas um habilitador fundamental para a próxima geração de IIoT em dispositivos de baixo custo.
+		
+		\begin{itemize}
+			\item \textbf{Economia de Recursos:} Redução drástica no tempo de convergência (em até uma ordem de magnitude) e economia direta de energia.
+			\item \textbf{Desempenho Superior:} Em cenários de dados escassos, modelos adaptados via TL superam consistentemente modelos treinados do zero.
+			\item \textbf{Flexibilidade:} A capacidade de adaptar modelos para novos domínios confere uma resiliência essencial para a dinâmica da Indústria 4.0.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Trabalhos Futuros}
+		\framesubtitle{Campo de interesse de TL em IIoT para estudos}
+		
+		\begin{itemize}
+			\item \textbf{Transferência Negativa:} Desenvolver mecanismos para detectar e evitar a transferência de conhecimento prejudicial.
+			\item \textbf{Explainable AI (XAI) em TL:} Aumentar a transparência dos modelos transferidos para aceitação em ambientes críticos.
+			\item \textbf{Segurança Adversária:} Aprofundar o estudo sobre a robustez dos modelos transferidos contra ataques.
+			\item \textbf{Técnicas Adicionais:} Explorar o \textit{Federated Transfer Learning} para permitir a colaboração entre indústrias sem compartilhamento direto de dados brutos.
+		\end{itemize}
+	\end{frame}
+	
+	% ----------------- SEÇÃO: REFERÊNCIAS --------------------------------
+	\section{Referências}
+	
+	\begin{frame}[allowframebreaks]{Referências}
+		\printbibliography[heading=none] 
+	\end{frame}
+	
+	% ----------------- FIM DO DOCUMENTO -----------------------------------------
+\end{document}

@@ -1,0 +1,536 @@
+%% abtex2-modelo-projeto-pesquisa.tex, v-1.9.7 laurocesar
+%% Copyright 2012-2018 by abnTeX2 group at http://www.abntex.net.br/ 
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2005/12/01 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%% 
+%% The Current Maintainer of this work is the abnTeX2 team, led
+%% by Lauro César Araujo. Further information are available on 
+%% http://www.abntex.net.br/
+%%
+%% This work consists of the files abntex2-modelo-projeto-pesquisa.tex
+%% and abntex2-modelo-references.bib
+%%
+
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Projeto de pesquisa em conformidade com 
+% ABNT NBR 15287:2011 Informação e documentação - Projeto de pesquisa -
+% Apresentação 
+% ------------------------------------------------------------------------ 
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	oneside,			% para impressão em recto e verso. Oposto a oneside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	french,				% idioma adicional para hifenização
+	spanish,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	]{abntex2}
+
+% ---
+% PACOTES
+% ---
+
+% ---
+% Pacotes fundamentais 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+% ---
+
+% ---
+% Pacotes adicionais, usados apenas no âmbito do Modelo Canônico do abnteX2
+% ---
+\usepackage{lipsum}				% para geração de dummy text
+% ---
+
+% ---
+% Pacotes de citações
+% ---
+%\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+%\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+\usepackage[
+    style=abnt
+]{biblatex}
+
+\addbibresource{refPIPO.bib}
+
+% Compatibilidade com comandos antigos do abnTeX2
+%\newcommand{\citeonline}[1]{\textcite{#1}}
+%\newcommand{\apud}[2]{\textcite{#1} apud \textcite{#2}}
+%\newcommand{\citefull}[1]{\fullcite{#1}}      % Seus arquivos de
+
+% --- 
+% CONFIGURAÇÕES DE PACOTES
+% --- 
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+%\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+%\renewcommand{\backref}{}
+% Define os textos da citação
+%\renewcommand*{\backrefalt}[4]{
+%	\ifcase #1 %
+%		Nenhuma citação no texto.%
+%	\or
+%		Citado na página #2.%
+%	\else
+%		Citado #1 vezes nas páginas #2.%
+%	\fi}%
+% ---
+
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\titulo{OS EFEITOS DA GAMIFICAÇÃO NA PERCEPÇÃO DE PROBABILIDADE NOS JOGOS DE AZAR}
+\autor{Edson Medeiros da Silva Pezuti Júnior \\ Icaro Marchiori \\ Lucas Dabin Lupo Cho \\ Samuel Silva}
+\local{Salto - SP}
+\data{2025}
+\instituicao{%
+  Instituto Federal de Educação, Ciência e Tecnologia de São Paulo
+  \par  
+  Campus Salto
+  \par
+  Bacharelado de Ciência da Computação}
+\tipotrabalho{Projeto de pesquisa}
+% O preambulo deve conter o tipo do trabalho, o objetivo, 
+% o nome da instituição e a área de concentração 
+\preambulo{
+Projeto de pesquisa elaborado para a disciplina Projeto Interdisciplinar de Computação, do Curso de Ciência da Computação do Instituto Federal de Educação, Ciência e Tecnologia de São Paulo, Campus Salto, como parte dos requisitos necessários para avaliação da disciplina.}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={\imprimirpreambulo},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{projeto de pesquisa}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+%\selectlanguage{english}
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+% \pretextual
+
+% ---
+% Capa
+% ---
+\imprimircapa
+% ---
+
+% ---
+% Folha de rosto
+% ---
+\imprimirfolhaderosto
+% ---
+
+% ---
+% NOTA DA ABNT NBR 15287:2011, p. 4:
+%  ``Se exigido pela entidade, apresentar os dados curriculares do autor em
+%     folha ou página distinta após a folha de rosto.''
+% ---
+
+% ---
+% inserir lista de ilustrações
+% ---
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de tabelas
+% ---
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de abreviaturas e siglas
+% ---
+\begin{siglas}
+  \item[ABNT] Associação Brasileira de Normas Técnicas
+  \item[abnTeX] ABsurdas Normas para TeX
+\end{siglas}
+% ---
+
+% ---
+% inserir lista de símbolos
+% ---
+\begin{simbolos}
+  \item[$ \Gamma $] Letra grega Gama
+  \item[$ \Lambda $] Lambda
+  \item[$ \zeta $] Letra grega minúscula zeta
+  \item[$ \in $] Pertence
+\end{simbolos}
+% ---
+
+% ---
+% inserir o sumario
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Introdução
+% ----------------------------------------------------------
+\chapter{Introdução}
+%\addcontentsline{toc}{chapter}{Introdução}
+A crescente popularização das bets no cenário brasileiro e sua grande presença no meio digital com significativa movimentação financeira, justifica uma análise de suas técnicas operacionais. Nesse contexto, o estudo visa compreender os efeitos de gamificação sobre as percepções da probabilidade de vitória no jogo de azar virtual e o estudo de suas consequências. Deste modo, reúne-se a bibliografia disponível em língua portuguesa  sobre “jogo de azar” e “gamificação” em duas plataformas — Google Scholar e Scielo — de busca de artigos, em seguida, revisa-se o material coletado entre os que se enquadram no escopo do trabalho. Dessa base, elabora-se uma pesquisa a partir do Iowa Gambling Task e recursos computacionais  para avaliar as percepções das probabilidades frente às táticas de gamificação. Essa pesquisa consiste na implementação de softwares de caça-níquel com diferentes meios de gamificação, em um usuário, que após o teste avalia em voto ordenado: em qual daqueles ele é mais provável de vencer. Na discussão analisa-se os resultados obtidos com a bibliografia coletada, para na conclusão pontuar a relevância dos estudos nessa área.
+
+% ----------------------------------------------------------
+% Capitulo de textual  
+% ----------------------------------------------------------
+
+\section{Objetivo}
+
+Apresentar a bibliografia científica acerca do uso de técnicas de gamificação em jogos de azar e seus efeitos nas percepções de probabilidade de vitória, com intuito de fundamentar a elaboração de uma pesquisa de campo que observe suas possíveis consequências.
+
+\section{Justificativa}
+
+\chapter{Revisão Teórica}
+Para responder ao objetivo, realizou-se uma revisão bibliográfica sistemática para reunir o material disponível em língua portuguesa sobre o tema. A partir das práticas indicadas por \textcite{Caldwell2020}, definiram-se as seguintes questões norteadoras:
+
+\begin{enumerate}
+\item[Q1.] A gamificação foi delimitada no material coletado?
+\item[Q2.] Quais práticas da gamificação utilizam os jogos de azar?
+\item[Q3.] Que efeito os jogos de azar gamificados obtiveram sobre os usuários?
+\end{enumerate}
+
+A pesquisa inicial ocorreu durante o mês de setembro e considerou toda literatura disponível até 21/09/2025, em duas plataformas de busca de artigo: Google Scholar e Scielo. Na primeira plataforma, Google Scholar, realizou-se uma pesquisa avançada definida por “gamificação AND jogo de azar” que retornou 826 items. Contudo no Scielo, aplicou o mesmo método e obteve-se nenhuma resposta, assim optou-se por utilizar nessa plataforma outra pesquisa limitada por “gamificação OR jogo de azar”, a qual forneceu 63 resultados.
+
+Assim, a pesquisa inicial se constituiu de 889 resultados, dos quais foram analisados através de seus títulos, resumo e língua do material de acordo com os seguintes critérios de inclusão:
+
+\begin{enumerate}
+\item[C1.] O material está escrito em língua portuguesa?
+\item[C2.] O estudo aborda a gamificação em jogos de azar?
+\end{enumerate}
+
+Se a resposta de uma das duas questões for negativa, assume-se que o material não se enquadra no escopo deste estudo. Após essa triagem, a amostra final compôs-se de 9 artigos.
+O modelo conceitual para a elaboração da pesquisa de campo foi fundamentado na tarefa Iowa Gambling Task revisada por \textcite{Areias2013} e nos perfis de jogadores definidos por \textcite{Bartle}.
+
+\section{Resultado}
+
+Os artigos da amostra final foram tabulados e analisados quanto à identificação de resposta às questões norteadoras, veja \autoref{tabela1}
+
+\begin{table}[htb]
+\IBGEtab{
+	\caption{Análise em relação às questões norteadoras}
+	\label{tabela1}
+}{
+	\begin{tabular}{ccccc}
+	\toprule
+	id & Referência & Q1 & Q2 & Q3 \\
+	\midrule
+	1 & \cite{Menezes2015} & X & & \\
+	2 &\cite{Tinico2025} & X & & X \\
+	3 & \cite{Cardoso2023} & X & X & X \\
+	4 & \cite{Henriques2024} & X & X & X \\
+	5 & \cite{Mussa2024} & X & X & X \\
+	6 & \cite{Martins2023} & X & & X \\
+	7 & \cite{Araujo2024} & & & X \\
+	8 & \cite{Verbicaro2025} & & & X \\
+	9 & \cite{Morato2023} & X & X & X \\
+	\bottomrule
+	\end{tabular}
+}{
+ \fonte{Produzido pelos autores}
+ \nota{O X indica se os autores encontraram resposta para a questão no trabalho.}
+}
+\end{table}
+
+Do ponto de vista da Q1 somente dois trabalhos não forneceram definições delimitativas formais: \textcite{Araujo2024} não contemplou a questão porque sua pesquisa restringiu-se a analisar quantitativamente os perfis de usuários das plataformas de apostas online, apesar de referenciar o papel estruturante da tecnologia e gamificação, o maior aprofundamento não foi relevante no seu escopo de pesquisa; Em \textcite{Verbicaro2025} houve generalizações dos Dark patterns, algoritmos determinísticos ofuscados que reforçam o engajamento dos apostadores em favor das bets (casas de apostas), que se poderia inferir como uma possível gamificação. Contudo os autores não corroboram essa inferência. O foco do estudo se voltou principalmente nas questões legislativas do consumidor e contextualização circunstancial das motivações envolvidas, sem se aprofundar na questão em consideração.
+
+Dentro dos artigos que atenderam a Q1, nota-se duas tendências delimitadora gerais acerca da gamificação como:
+
+\begin{table}[htb]
+\IBGEtab{
+	\caption{Delimitação de acordo com Q1}
+	\label{tabela2}
+}{
+	\begin{tabular}{cc}
+	\toprule
+	Tendência & Referência \\
+	\midrule
+	Artifício de engajamento e reforço & \cites{Cardoso2023}{Henriques2024}{Mussa2024}\\ para um certo propósito \\ \\
+	Apropriação de técnicas e elementos & \cites{Tinico2025}{Martins2023}{Morato2023}\\ comuns em videogames ou jogos \\ \\
+	Ambas interpretação válidas & \cite{Menezes2015} \\
+	\bottomrule
+	\end{tabular}
+}{
+ \fonte{Produzido pelos autores}
+}
+\end{table}
+
+
+\begin{itemize}
+\item Artifício de engajamento e reforço para um certo propósito, nesse grupo enquadra-se \textcites{Cardoso2023}{Henriques2024}{Mussa2024};
+\item Apropriação de técnicas e elementos comuns em videogames ou jogos, nos quais enquadram-se: \textcites{Tinico2025}{Martins2023}{Morato2023};
+\end{itemize}
+
+Deve-se notar que ambas as tendências não são mutuamente exclusivas. No trabalho de \textcite{Menezes2015}, por exemplo, o autor utiliza e trabalha ambas as vertentes.
+
+A Q2 constitui a categoria de menor respostas. Em \textcites{Araujo2024}{Verbicaro2025} o mesmo motivo da Q1 justificou a ausência de Q2. Em \textcite{Menezes2015}, o objetivo de formação de corpo teórico mostrou-se abrangente e generalista, eventuais análises podem correlacionar possivelmente os designs e artifícios específicos de jogos de azar com os de gamificação apresentados pelo autor, mas este não assinalou significativamente nenhuma prática. De forma semelhante em \textcites{Martins2023}, a abordagem mais elevada da gamificação e seus usos fora de lazer, omite pontuações significativas das práticas, mas estudos posteriores poderiam especificar certas correlações.
+
+	No caso de \textcite{Tinico2025}, o processo contrário se observou, o autor apresentou a aproximação existente entre as loot box e mercado de skin com cassinos onlines e apostas. Essa aproximação é classificada como gamblificação dos videojogos, possivelmente a intersecção das técnicas demonstradas, entre loot box e skin betting com cassino online, seria resultante de uma possível prática de gamificação. Contudo, como o autor não contextualizou essa possibilidade, considerou-se que não atendeu a Q2.
+	
+	Dentro dos artigos que responderam Q2, \textcite{Henriques2024} estudou somente o impacto do near-miss (quase acerto) no caso de raspadinha, mas apresentou seu uso como forma de reforço de engajamento. 
+	
+	Em \textcite{Cardoso2023} o foco é o estudo das loot box, observa-se nelas a presença de predatory design (design pervasivo) também encontrados em gachas que se assemelham significativamente com caça-níquel. Suas principais práticas mencionadas são o efeito near-miss, exclusividade (oportunidades temporárias de certos prêmios) e “esquema de reforço de proporção variável” \apud[48]{Cardoso2023} — quando se recompensa em períodos inconstantes.
+	
+	No artigo de \textcite{Mussa2024} o objeto de análise é a plataforma Roblox e os jogos oferecidos dentro dela, as principais práticas apontadas pelo autor são: a exclusividade de certos itens no jogos (com oportunidades temporárias e raras); sociabilidade da plataforma como “catalisador dos comportamentos compulsivos online” e “elementos visuais e interacionais dos videogames para camuflar práticas e sistema de jogos” \apud[48]{Mussa2024} e a algoritmização aleatória argumentada no processo de popularização dos jogos dentro do sistema.
+	
+	O modelo gancho demonstrado por \textcite{Morato2023}, possivelmente pode ser considerado no todo como uma prática gamificada, mas optou-se neste estudo salientar para a Q2 suas particularidades como casos individuais. Visto que na exemplificação dos autores do artigo, estas táticas de notificação push, recompensa variável e armazenamento de valor, desempenharam esforços de engajamentos específicos e independentes, somente significativos na totalidade do modelo.  Assim, pode ser possível que uma implementação de exclusividade ou near-miss substitua a recompensa variável sem disrupções do modelo gancho.
+	
+	A seguir tabelou-se para Q2 as práticas encontradas:
+
+\begin{table}[htb]
+\IBGEtab{
+	\caption{Análise de Q2 sobre os artigos}
+	\label{tabela3}
+}{
+	\begin{tabular}{cc}
+	\toprule
+	Referência & Prática considerada \\
+	\midrule
+	\cites{Cardoso2023} & near-miss; exclusividade;\\ & “esquema de reforço de proporção variável” \\ \\
+	\cite{Henriques2024} & near-miss\\ \\
+	\cite{Mussa2024} & exclusividade; sociabilidade; algoritmização aleatória\\ \\
+	\cite{Morato2023} & notificação push; recompensa variável;\\
+	 & armazenamento de valor; (modelo gancho)\\
+
+	\bottomrule
+	\end{tabular}
+}{
+ \fonte{Produzido pelos autores}
+}
+\end{table}
+
+Finalizadas as observações de Q2, considerou-se a Q3 sobre os artigos. Somente \textcite{Menezes2015} não satisfez uma resposta, justifica-se esse caso pelo mesmo contexto de Q2 — o objetivo abrangente e generalista do trabalho — e mantém-se a mesma observação que possivelmente novas análises podem encontrar correlações alicerçada no corpo teórico construído, contudo o autor não confirma nenhuma consequência de forma significativa.
+
+Todos os outros artigos apontam para um certo incentivo do vício semelhante aos jogos de aposta, sem percepções da maioria das consequências e dos processos envolvidos. Os trabalhos de \textcites{Tinico2025}{Cardoso2023}{Mussa2024} ilustram essa propensão ao vício no contexto de jogos voltados ao público juvenil.
+
+Na pesquisa de \textcites{Henriques2024}, observa-se que no contexto das raspadinhas a prática de near-miss sobre os usuários incentivou a continuidade do jogo. No caso de \textcites{Martins2023}, um processo semelhante de incentivo da continuidade se dá pela suspensão de risco e o foco do usuário somente no meio de jogar, o qual se classifica como flow.
+
+No contexto de \textcites{Araujo2024} sua pesquisa de campo, apesar de local e limitada por conveniência pelo autor, evidencia que em Naviraí (MS) dos usuários de jogos de apostas online gamificados houve uma tendência de um grupo jovem. Os quais na sua maioria, percebia sua probabilidade de vitória alta pois consideraram como um investimento os valores gastos até o momento. Contudo, ressalta-se as observações do autor, do caráter restritivo que houve na pesquisa e a limitação de localidade. 
+
+Em \textcites{Verbicaro2025} os autores enfatizaram o caráter de desconhecimento dos usuários de sua exploração pela bets, mas deve se pontuar que o trabalho prioriza as questões legais e direitos do consumidor. 
+
+Dentro do trabalho de \textcites{Morato2023} nota-se de destaque o efeito emocional, em certos casos com liberação de dopamina para a continuidade do engajamento e do vício, porém não houve aprodundamento extensivo da parte dos autores. Então, de forma geral dentre os trabalhos que atenderam a Q3, considereou-se a seguinte generalização dos jogos de azar gamificados sobre o usúario: Esses incentivam um vício semelhante ao jogo de azar físico, contudo sem a percepção da consequências e dos processos envolvidos por parte dos jogadores envolvidos.   
+
+
+\chapter{Metodologia}
+
+\chapter{Cronograma}
+
+
+\chapter{Elementos textuais}
+
+\index{elementos textuais}A norma ABNT NBR 15287:2011, p. 5, apresenta a
+seguinte orientação quanto aos elementos textuais:
+
+\begin{citacao}
+O texto deve ser constituído de uma parte introdutória, na qual devem ser
+expostos o tema do projeto, o problema a ser abordado, a(s) hipótese(s),
+quando couber(em), bem como o(s) objetivo(s) a ser(em) atingido(s) e a(s)
+justificativa(s). É necessário que sejam indicados o referencial teórico que
+o embasa, a metodologia a ser utilizada, assim como os recursos e o cronograma
+necessários à sua consecução. \cite[10]{entrada2018}
+\end{citacao}
+
+Consulte as demais normas da série ``Informação e documentação'' da ABNT
+para outras informações. Uma lista com as principais normas dessa série, todas
+observadas pelo \abnTeX, é apresentada em %\citeonline{abntex2classe}.
+
+% ----------------------------------------------------------
+% Capitulo com exemplos de comandos inseridos de arquivo externo 
+% ----------------------------------------------------------
+
+\include{abntex2-modelo-include-comandos}
+
+% ---
+% Finaliza a parte no bookmark do PDF
+% para que se inicie o bookmark na raiz
+% e adiciona espaço de parte no Sumário
+% ---
+\phantompart
+
+% ---
+% Conclusão
+% ---
+
+
+\chapter*[Considerações finais]{Considerações finais}
+\addcontentsline{toc}{chapter}{Considerações finais}
+
+\nocite{*}
+\printbibliography
+%[title={Referências}]
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+%\bibliography{abntex2-modelo-references}
+
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Consulte o manual da classe abntex2 para orientações sobre o glossário.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+\begin{apendicesenv}
+
+% Imprime uma página indicando o início dos apêndices
+\partapendices
+
+% ----------------------------------------------------------
+\chapter{Quisque libero justo}
+% ----------------------------------------------------------
+
+\lipsum[50]
+
+% ----------------------------------------------------------
+\chapter{Nullam elementum urna vel imperdiet sodales elit ipsum pharetra ligula
+ac pretium ante justo a nulla curabitur tristique arcu eu metus}
+% ----------------------------------------------------------
+\lipsum[55-57]
+
+\end{apendicesenv}
+% ---
+
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+
+% ---
+% Inicia os anexos
+% ---
+\begin{anexosenv}
+
+% Imprime uma página indicando o início dos anexos
+\partanexos
+
+% ---
+\chapter{Morbi ultrices rutrum lorem.}
+% ---
+\lipsum[30]
+
+% ---
+\chapter{Cras non urna sed feugiat cum sociis natoque penatibus et magnis dis
+parturient montes nascetur ridiculus mus}
+% ---
+
+\lipsum[31]
+
+% ---
+\chapter{Fusce facilisis lacinia dui}
+% ---
+
+\lipsum[32]
+
+\end{anexosenv}
+
+%---------------------------------------------------------------------
+% INDICE REMISSIVO
+%---------------------------------------------------------------------
+
+\phantompart
+
+\printindex
+
+
+
+\end{document}

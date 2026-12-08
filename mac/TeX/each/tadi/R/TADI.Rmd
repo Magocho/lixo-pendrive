@@ -1,0 +1,25 @@
+---
+output: pdf_document
+---
+
+# Notas de Tratamento e Análise de Dados
+
+## Conceitos Introdutórios
+
+A sociedade atual é caracterizada por imensa disponibilidade de dados acerca de diversos fenômenos. Esses dados podem ser analisados e utilizados para elaboração de conclusões acerca de um determinado fenômeno. Esses dados são adquiridos em um processo que denominaremos experimento. Um experimento é um processo sistemático de observação de uma característica de interesse, que chamaremos de variável. Um experimento dará origem a conjunto de dados, isto é, os resultados obeservados, ou valores da variável, após múltiplas observações. O tratamento e análise sistemática desse conjunto de dados pode ser realizado pelo emprego de diversas técnicas da Estatística.
+
+Tratamento e Análise de Dados/Informações. Conjunto de técnicas baseadas em Estatística. A Estatística é constituída por três grandes disciplinas: Estatística Descritiva, Probabilidades e Inferência Estatística.
+
+Nesse curso enfocamos a Estatística Descritiva: conjunto de técnicas para organizar, visualizar e sintetizar os dados obtidos
+
+```{r}
+summary(cars)
+```
+
+You can also embed plots, for example:
+
+```{r, echo=FALSE}
+plot(cars)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

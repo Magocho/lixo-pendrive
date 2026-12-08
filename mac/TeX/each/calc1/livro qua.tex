@@ -1,0 +1,138 @@
+\documentclass[a4paper]{report}
+
+\usepackage[a4paper, top=3cm,
+bottom=2cm,
+left=3cm,
+right=2cm]{geometry}
+
+\usepackage[brazilian]{babel}
+
+\usepackage{enumerate}
+\usepackage{lettrine}
+%Símbolos
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{relsize}
+\usepackage{xcolor}
+
+%Gráfico
+\usepackage{tikz}
+\usepackage{pgfplots} 
+ \usetikzlibrary{patterns}
+\usetikzlibrary{angles}
+\usetikzlibrary {arrows.meta}
+\usetikzlibrary {3d}
+
+
+\newtheorem{definir}{defin.} 
+\newtheorem{obs}{obs.}
+
+\title{Cálculo 1 }
+\author{L.D.L.C.}
+\date{2024}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\chapter{Cálculo 1}
+
+\section{Números Reais}
+\lettrine{E}{stamos} familiarizados com os \emph{números naturais}, denotados por \( \mathbb{N} \), em que \( \mathbb{N} \equiv \{ 1 , 2 , \dots \} \); Os \emph{números inteiros}, denotados por \( \mathbb{Z} \), em que \( \mathbb{Z} \equiv \{ \dots , -2 , -1 , 0 , 1 ,  2 , \dots \} \); Os \emph{números racionais}, denotados por \( \mathbb{Q} \), são da forma \( \frac{p}{q} \), em que são dois inteiros \( p \text{ e } q, \text{com } q \neq 0. \text{ Note que } N \in Z \in Q. \)
+
+Exemplos de números racionais: 
+\[ \frac{5}{7} ; \frac{5}{4} = 1,2500\dots; \frac{6}{1} = 6,00\cdots = 6,\bar0; \frac{2}{3} = 0,6666\cdots = 0,\bar6\] 
+
+Números racionais podem ser representados como dízimas periódicas finitas ou infinitas.
+
+Chamamos de \emph{números irracionais} aqueles que são representados por decimais infinitos não-periódicos.
+
+Exemplos: \[ \sqrt{2} = 1,41421356\dots , \, \pi = 3,1415926\dots , \, e^{-2} , \, \sin 20^{\circ} ,\log_{2}{3,8}. \]
+
+A união dos conjuntos racionais e irracionais resulta no conjunto dos \emph{números reais}, representado por \( \mathbb{R} \). Em geral, a palavra número se refere a um elemento do conjunto \( \mathbb{R} \). Os números reais são ordenados segundo sua magnitude, ou seja, dados dois números reais, \( x \text{ e } y \), somente uma das relações abaixo é satisfeita:
+\[ x > y \, , \, x = y \, , \, x < y.\]
+Podemos usar essa propriedade para representar os números reais por uma reta infinita (também chamada reta). Tomamos um ponto \( O \) como a origem (onde se localiza o zero); Uma direção positiva denotada por uma seta (em geral apontada para a direita); Uma unidade de comprimento denotando a distância entre dois inteiros consecutivos. Um número positivo \(  x_{1} \) é representado à direita de \( O \), tal que o segmento de reta \( \overline{OM}_{1} = x_{1} \). A representação de um número negativo é análoga. Portanto, temos uma correspondência um-a-um entre cada número e cada ponto da reta real.
+
+\begin{minipage}{0.36\linewidth}
+\begin{tikzpicture}[scale = 0.5]
+\draw[thick, -Stealth] (0,0) -- node[below] {$M_{2}$} (1, 0) --  node[below] {$\cdots$}(2, 0) -- node[below] {$-2$}(3, 0) -- node[below] {$-1$}(4, 0) -- node[below]{$0$} (5,0)-- node[below] {$1$}(6, 0) -- node[below] {$2$}(7, 0)  -- node[below] {$\cdots$}(8, 0) --  node[below] {$M_{1}$}(9, 0) -- (10,0) node[below right]{$x$};
+\draw[thin, - ] (1.5,0.05)-- (1.5,-0.05) (2.62, 0.05)--(2.62, -0.05) (3.62, 0.05)--(3.62, -0.05) (4.5, 0.05)--(4.5, -0.05) (5.5, 0.05)--(5.5, -0.05) (6.5, 0.05)--(6.5, -0.05) (7.5, 0.05)--(7.5, -0.05);
+\filldraw [black] (8.5,0) circle (1pt);
+\filldraw [black] (0.5,0) circle (1pt);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.3\linewidth}
+\begin{tikzpicture}
+\draw[thick, -Stealth] (2,-2) --(2,2) node[ right]{$y$};
+\draw[thick, -Stealth] (0,0)--(1,0)node[below left]{$-1$}-- (2,0)node[below left]{$0$}--(3,0)node[below right]{$1$} --(4,0) node[below right]{$x$};
+\draw[thick, ->](2,0) --( 2.5,0.825)node[above right]{$M$} -- (2.5,0) node[below]{$x$};
+\draw[thin, -] (2.2,0) to[bend right] (2.1, 0.165) node[right]{\scriptsize$\alpha$};
+\draw[black, thick] (2,0) circle (1 cm); 
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.33\linewidth}
+\begin{tikzpicture}[scale = 0.5]
+\draw[thick, -Stealth] (0,0) -- node[below] {$0$} (1, 0) --  (2, 0) -- node[above] {$x_{0} - \varepsilon$}(3, 0) -- (4, 0) -- node[above]{$x_{0}$} (5,0)-- (6, 0) -- node[above] {$x_{0} + \varepsilon$}(7, 0)  -- (8, 0) --  (9,0) node[below right]{$x$};
+\draw[thin, - ]  (2.62, 0.05)--(2.62, -0.05)  (4.5, 0.05)--(4.5, -0.05) (6.5, 0.05)--(6.5, -0.05);
+\draw[arrows=->] (2.62, 0) to[bend right] (3.555, -0.75) node[below] {$\varepsilon$} to[bend right] (4.5,0);
+\draw[arrows=->] (6.5, 0) to[bend left] (5.5, -0.75) node[below] {$\varepsilon$} to[bend left] (4.5,0);
+\filldraw [black] (0.5,0) circle (1pt);
+\end{tikzpicture}
+\end{minipage}
+
+\emph{Valor absoluto} (ou \emph{módulo}): o módulo de um número \(x\), denotado por \(x\), é um número não-negativo tal que:
+\[| x | =
+\begin{cases}
+x, \text{ se } x \geq 0\\
+-x, \text{ se } x < 0
+\end{cases}\text{é a distância entre um número real e a origem da reta real.}
+\]\[
+\text{Note que }
+x \leq | x |;
+\text{ Ex \(1\). } | 2 | = 2; | -5 | = 5, | 0 | = 0 .
+\]
+Propriedades do valor absoluto.
+\begin{enumerate}
+\item Dados dois reais, $x$ e $y$, o valor absoluto de sua soma será menor ou igual à soma de seus valores absolutos: \( | x + y | \leq | x | + | y |\)
+
+Prova:\[ \text{Seja } x + y \geq 0 \text{, então } | x + y | = x + y \leq | x | + | y | \text{, pois } x \leq | x | \text{ e } y \leq | y |\]
+\[ \text{Se } x + y < 0\text{, então } | x + y | = - \left( x + y \right) = - \left( x \right) - \left( y \right) \leq | x | + | y |\]
+Ex \(2\). \( | -2 + 3 | < | -2 | + | 3 | = 2 + 3 = 5\); \( | -3 - 5 | = | -3| + | -5| = 3 + 5 = 8\).
+
+\item Dados dois reais, $x$ e $y$, o valor absoluto de sua diferença será maior ou igual à diferença de seus valores absolutos: \( | x - y | \geq | x | - | y |\)
+
+Prova: seja \( x - y = z \), então \( x = y + z  \). Já provamos que: \( | x | = | y + z | \leq | y | + | z | = | y | + | x - y | \) e então \( | x | - | y | \leq | x - y | \).
+
+\item O módulo do produto de três números \( x, y, z \) é o produto de seus módulos: \( |xyz| = |x| |y| |z|\).
+
+\item O módulo do quociente entre dois números \(x, y\), com \( y \ne 0 \) é o quociente de seus módulos: \( \left| \frac{x}{y} \right| = \frac{|x|}{|y|} \).
+ 
+\end{enumerate}
+
+\emph{Variáveis e constantes}: quando descrevemos um fenômeno quantitativamente, podemos definir duas classes de números, as variáveis e as constantes. As variáveis são números cujos valores se modificam como o tempo, a posição de um móvel, etc. Permanecem constantes quantidades como a velocidade de um automóvel no movimento uniforme, a constante da gravitação universal, etc.
+
+\emph{Intervalo de uma variável}: o conjunto de números reais que podem ser assumidos por uma variável é chamado \emph{intervalo}. Os intervalos podem ser representados como desigualdades ou na reta. Tomemos dois números reais \(a\) e \(b\), que satisfazem \( a < b\). Um \emph{intervalo aberto} é o conjunto de números \(x\) tais que \(a < x < b\), também representado por \( \left( a, b \right) \). Um \emph{intervalo fechado} inclui as extremidades, tal que \(x\) satisfaz \( a \leq x \leq b\), e pode ser representado por \( \left[ a, b \right]\). Também temos o \emph{intervalo parcialmente fechado}, à \emph{esquerda} ou \emph{direita}, representados por, respectivamente, \( a \leq x < b \) ou \( a < x \leq b \) (e também por \( \left[ a, b\right) \) ou \( \left( a, b \right] \)). Se a variável assume um valor infinito, então a representação será: \( a \leq x < \infty \), \( -\infty < x \leq b \) ou \( -\infty < x < \infty\) (ou então \( \left[ a, \infty \right)\), \( \left(-\infty, b \right]\), \( \left( -\infty, \infty \right) \)).
+
+Ex 3. O intervalo da variável \( x = \cos \alpha \), para todos os valores possíveis a \( \alpha\) é \( \left[ -1, 1 \right] \) ou então \( -1 \leq x \leq 1 \).
+
+O conceito de intervalo pode ser usado para definir a \emph{vizinhança} de um ponto \(x_{0}\), denotada por \( a < x_{0} < b\). Em geral, definimos a vizinhança do ponto \(x_{0}\) como o ponto médio de um intervalo \( \left( a, b \right) \), tal que escrevemos a vizinhança de \(x_{0}\) como \( \left( x_{0} - \varepsilon, x_{0} + \varepsilon \right) \), em que \( \varepsilon > 0\).
+
+\emph{Variáveis ordenadas}: uma variável é chamada ordenada se podemoa estabelecer, para cada um de seus valores, o valor anterior e posterior (no sentido de ordem, por exemplo, na reta seriam os valores à esquerda e direita). Chamaremos um variável de \emph{crescente} (ou \emph{decrescente}) se cada um de seus valores subsequentes forem maiores (ou menores) que o anterior. Uma quantidade que é crescente ou decrescente é chamada de \emph{monotonicamente variável}. Dizemos que uma variável é limitada se existe uma constante \(M > 0\) tal que \( -M \leq x \leq M \) ou \( x \leq | M | \) (ou ainda, \( x \in \left[ -M, M\right]\)).
+
+\section{Função}
+
+\subsection{Tipos}
+
+\subsubsection{Funções potências:}
+\( f(x) = x^{a}\) e para \( n \in \mathbb{N}\begin{cases}
+x^{n}, a = n \text{ }f\text{(polinômio)}\\
+x^{\frac{1}{n}}, a = \frac{1}{n} \text{ }f\text{(raiz)}\\
+\frac{1}{x}, a = -1 \text{ }f\text{(recíproca)}
+\end{cases}\)
+
+\subsubsection{Funções racionais:}
+\( f(x) = \frac{P(x)}{Q(x)}; P(x), Q(x) \text{ são polinômios}\) i.e.: \[ P(x) = p_{m}x^{m} + p_{m - 1}x^{m - 1} + \cdots + p_{1}x + p_{0}, m, n \in \mathbb{N}\]\[
+Q(x) = q_{n}x^{n} + q_{n - 1}x^{n - 1} + \cdots + q_{1}x + q_{0}\]
+\end{document}

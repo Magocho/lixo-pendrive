@@ -1,0 +1,483 @@
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Artigo Acadêmico em conformidade com
+% ABNT NBR 6022:2018: Informação e documentação - Artigo em publicação 
+% periódica científica - Apresentação
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	article,			% indica que é um artigo acadêmico
+	12pt,				% tamanho da fonte
+	oneside,			% para impressão apenas no recto. Oposto a twoside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE % títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	sumario=tradicional
+	]{abntex2}
+
+
+% ---
+% PACOTES
+% ---
+
+% ---
+% Pacotes fundamentais 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{nomencl} 			% Lista de simbolos
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+% ---
+		
+% ---
+% Pacotes adicionais, usados apenas no âmbito do Modelo Canônico do abnteX2
+% ---
+\usepackage{lipsum}				% para geração de dummy text
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{pgfplots} 
+\usetikzlibrary{patterns}
+\usetikzlibrary{angles}
+\usetikzlibrary {arrows.meta}
+\usetikzlibrary {3d}
+
+%\usepackage{enumerate}
+% ---
+	
+\newtheorem{obs}{Obs.}
+\newtheorem{definir}{Defin.}
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+% ---
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% --- Informações de dados para CAPA e FOLHA DE ROSTO ---
+\titulo{Anotações de Matemática Discreta}
+\tituloestrangeiro{}
+
+\autor{
+Prof. Renato\thanks{``Recomenda-se que os dados de vinculação e
+endereço constem em nota, com sistema de chamada próprio, diferente do sistema 
+adotado para citações no texto.'' \url{http://www.abntex.net.br/}} 
+\\[0.5cm] 
+L.D.L.C.\thanks{``Constar currículo sucinto de cada autor, com 
+vinculação corporativa e endereço de contato.''} }
+
+\local{Brasil}
+\data{2018, v-1.9.7}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={Modelo de artigo científico com abnTeX2},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{atigo científico}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ---
+% Altera as margens padrões
+% ---
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+% ---
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% Espaçamento simples
+\SingleSpacing
+
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+%\selectlanguage{english}
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+
+%---
+%
+% Se desejar escrever o artigo em duas colunas, descomente a linha abaixo
+% e a linha com o texto ``FIM DE ARTIGO EM DUAS COLUNAS''.
+% \twocolumn[    		% INICIO DE ARTIGO EM DUAS COLUNAS
+%
+%---
+
+% página de titulo principal (obrigatório)
+\maketitle
+
+
+% titulo em outro idioma (opcional)
+
+
+
+% resumo em português
+\begin{resumoumacoluna}
+ Conforme a ABNT NBR 6022:2018, o resumo no idioma do documento é elemento obrigatório. 
+ Constituído de uma sequência de frases concisas e objetivas e não de uma 
+ simples enumeração de tópicos, não ultrapassando 250 palavras, seguido, logo 
+ abaixo, das palavras representativas do conteúdo do trabalho, isto é, 
+ palavras-chave e/ou descritores, conforme a NBR 6028. (\ldots) As 
+ palavras-chave devem figurar logo abaixo do resumo, antecedidas da expressão 
+ Palavras-chave:, separadas entre si por ponto e finalizadas também por ponto.
+ 
+ \vspace{\onelineskip}
+ 
+ \noindent
+ \textbf{Palavras-chave}: latex. abntex. editoração de texto.
+\end{resumoumacoluna}
+
+% ]  				% FIM DE ARTIGO EM DUAS COLUNAS
+% ---
+
+\begin{center}\smaller
+\textbf{Data de submissão e aprovação}: elemento obrigatório. Indicar dia, mês e ano
+
+\textbf{Identificação e disponibilidade}: elemento opcional. Pode ser indicado 
+o endereço eletrônico, DOI, suportes e outras informações relativas ao acesso.
+\end{center}
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Introdução
+% ----------------------------------------------------------
+\pagebreak
+\section{Introdução}
+\begin{tikzpicture}[scale = 0.5]
+	\draw[thick] (0,-2) -- (2,-2);
+	\draw[thick] (4,-2) -- (10,-2) node[right]{\(\left[a, b\right] \rightarrow \text{ contínua}\)};
+	
+	\filldraw [black] (0,-2) circle (2.5pt);
+	\filldraw [black] (2,-2) circle (2.5pt);
+	\filldraw [black] (4,-2) circle (2.5pt);
+	\filldraw [black] (10,-2) circle (2.5pt);
+	
+	\filldraw [black] (1,0) circle (2.5pt);
+	\filldraw [black] (2,0) circle (2.5pt);
+	\filldraw [black] (3,0) circle (2.5pt);
+	\filldraw [black] (4,0) circle (2.5pt);
+	\filldraw [black] (5,0) circle (2.5pt);
+	\filldraw [black] (6,0) circle (2.5pt) node[right]{\(\left\lbrace x_{1}, x_{2}, x_{3, \dots}\right\rbrace \longrightarrow \text{ discreta}\)};
+\end{tikzpicture}
+
+\paragraph*{Por que importa?}
+
+“Pois o computador não é capaz de operar continuamente” (\small{\textsc{Falta Citação}}).
+
+Ou se quer apreender Prolog\footnote{Linguagem declarativa, fundamentada na matemática discreta.}, só há essas respostas válidas. Ao resto, capim!
+
+\begin{obs}
+	A teoria de grafo também seria discreta, mas a importância requere matéria a parte.
+\end{obs}
+
+\section{Conjunto}
+Relação de pertinência \(\begin{cases}
+	\text{\underline{Notação}: } A, B, C, \dots\\
+	\text{Elementos: } A = \left\lbrace a, b, c, \dots \right\rbrace\\
+	\text{Cardinal: } n^{\circ} \text{ de elementos} \rightarrow | A |, \; n\left(A\right) \text{ ou } \# A.\\
+\end{cases}\)\footnote{\(\#\) (Cedilha)}
+
+\begin{obs}
+	Não têm noção de “ordem”, nem enxerga repetições.
+\end{obs}
+\[
+B = \left\lbrace b, a, n, a, n, a \right\rbrace \rightarrow \# B = 3 \; \left( \text{veja que } B = \left\lbrace a, b, n \right\rbrace \right)
+\]
+
+Pertinência: \(a \in B\): «\(a\) pertence a B» \(\;c \notin B\): «\(c\) não pertence a B».
+
+Igualdade de conjunto:\footnote{\(\forall\) (Quantificador universal — “para todo”)\\ \(\Leftrightarrow\) (Bicondicional — “se e somente se”)}\[
+A = B \Leftrightarrow \forall x \left( x \in A \leftrightarrow x \in B \right) \text{ ou } x \in A \Leftrightarrow x \in B
+\]
+Conjunto vazio: \(\emptyset = \left\lbrace \right\rbrace\), propriedades:
+\begin{enumerate}
+	\item \(\forall x = \left( x \notin \emptyset \right)\)
+	\item Cardinal: \(\#\emptyset = 0\)
+\end{enumerate}
+
+\subsection{Subconjuntos}
+
+\begin{definir}
+	Dizemos que \(A\) é subconjunto de \(B\) ou \(A\) está contido em \(B\) \(\left(A \subset B\right)\)\footnote{\(\subset\) (Relação de inclusão)} se:\[
+		\forall x \left( x \in A \longrightarrow x \in B \right)
+	\]
+\end{definir}
+
+Nesse caso, dizemos equivalentemente que \(B\) é \emph{superconjunto} de \(A\) ou \(B\) contém \(A\).\[
+A \subset B \Leftrightarrow B \supset A
+\]
+\begin{obs}
+	\(A \not \subset B\) (\(A\) \underline{não} está contido em \(B\))
+\end{obs}
+
+Outra notação: \(\subseteq, \supseteq, \nsubseteq, \nsupseteq\)
+
+\paragraph*{Propriedades \textnormal{(para todo conjunto \(A, B, C\))}}
+\begin{enumerate}[label=\roman*.]
+	\item \(\emptyset \subset A\)
+	\item \(A \subset A\) (reflexividade)
+	\item \(\left( A \subset B \right) \land \left( B \subset A \right) \Leftrightarrow \left( A = B\right) \) (antissimetria)
+	\item \(\left( A \subset B \right) \land \left( B \subset C \right) \Leftrightarrow \left( A \subset C\right) \) (transitividade)
+\end{enumerate}
+
+\underline{Exemplo}: \(\leqslant\) (Relação de ordem ampla)\footnote{\(<\) (Relação de ordem estrita)}
+\begin{align}
+	x &\leqslant x &&\\
+	x &\leqslant y \text{ e } y \leqslant x \Rightarrow x = y &&\\
+	x &\leqslant y \text{ e } y \leqslant z \Rightarrow x \leqslant z &&
+\end{align}
+
+\subsubsection{Inclusão própria}
+
+\begin{definir}
+	Dizemos que \(A\) é subconjunto \underline{próprio} de \(B\) ou que \(A\) está \underline{propriamente} contido em \(B\) se \(A \subset B\) mas \(A \neq B\):
+	
+	\centering\(
+		A \subsetneq B \Leftrightarrow \left(A \subset B \right) \land \left(A \neq B \right)
+	\)\footnote{Ou seja, todo elemento de \(A\) é elemento de \(B\), mas nem todo elemento de \(B\) é elemento de \(A\).}
+\end{definir}
+
+\noindent Equivalentemente dizemos que (notação: \(B \supsetneq A\)):\begin{itemize}
+	\item \(B\) é superconjunto próprio de A;
+	\item \(B\) contém \(A\) propriamente.
+\end{itemize}
+
+\begin{table}[htb]
+\IBGEtab{
+	Notações alternativas
+	}{
+\begin{tabular}{lccc}
+	\toprule
+	Relação & i & ii & iii\\
+	\midrule
+	está contido & \(\subset\) & \(\subseteq\) & \(\subseteqq\)\\
+	contém & \(\supset\) & \(\supseteq\) & \(\supseteqq\)\\
+	está propriamente & \(\subsetneq\) & \(\subset\) & \(\subsetneqq\)\\
+	contém propriamente & \(\supsetneq\) & \(\supset\) & \(\supsetneqq\)\\
+	\bottomrule
+\end{tabular}
+}{\nota{Usaremos i, em caso de ênfase, opta-se pelos dois primeiros de ii}}
+\end{table}
+
+\subsubsection{Subconjunto definido por um predicado}
+
+Sejam \(A\) um conjunto e \(P\left(x\right)\) um \underline{predicado}\footnote{Ou sentença aberta, normalmente na programação se equivale a uma função booleana.} definido para todo \(x \in A\). O \underline{conjunto-verdade} de \(P\left(x\right)\) é um subconjunto de \(A\) definido por: \[
+S = \left\lbrace x \in | P\left(x\right) \right\rbrace \hspace{0.5cm}
+x \in A \Leftrightarrow P\left(x\right)
+\]
+\begin{tikzpicture}[scale=0.825]
+\coordinate (a) at (0.5,0.5);
+\coordinate (b) at (4,0);
+\coordinate (c) at (5.5,3.5);
+\coordinate (d) at (0,4);
+
+\coordinate (e) at (3,3);
+\coordinate (f) at (1,1);
+
+\draw (f) rectangle (e);
+\draw (a) rectangle (c);
+
+\draw (2,2.15) node{\smaller{\(P\left(x\right)\) é}};
+\draw (2,1.8) node{\smaller{verdadeiro}};
+
+\draw (4.25,2.15) node{\smaller{\(P\left(x\right)\) é}};
+\draw (4.25,1.8) node{\smaller{falso}};
+
+\draw[-Stealth] (7, 1.975) node[right]{\(\left\lbrace x \in A | \neg P\left(x\right) \right\rbrace\)}-- (4.80, 1.975);
+
+\draw [-Stealth] (4.25, 0) node[right]{\(\left\lbrace x \in A | P\left(x\right) \right\rbrace\)} to [bend left=45] (2.25 ,1.5);
+\end{tikzpicture}
+
+\subsection{Operações entre conjuntos}
+
+\begin{itemize}
+	\item \(A \cup B\) (União): \(x \in A \cup B  \Leftrightarrow \left( x \in A \right) \lor \left( x \in B \right)\);
+	\item \(A \cap B\) (Interseção): \(x \in A \cap B  \Leftrightarrow \left( x \in A \right) \land \left( x \in B \right)\);
+	\item \(A - B\) ou \(A \setminus B\) (Diferença): \(x \in A - B  \Leftrightarrow \left( x \in A \right) \land \left( x \notin B \right)\);
+	\item \(A \bigtriangleup B \) (Diferença simétrica\footnote{\(\dot{\lor}\) (Ou exclusivo)}): \(A \bigtriangleup B = \left( A - B \right) \cup \left( B - A\right)\) \begin{align}
+		\text{ou } x \in A \bigtriangleup B &\Leftrightarrow \left[\left( x \in A \right) \land \left( x \notin B \right)\right] \lor \left[\left( x \notin A \right) \land \left( x \in B \right)\right]\\
+		&\Leftrightarrow \left( x \in A \right) \dot{\lor} \left( x \in B \right).
+	\end{align} 
+\end{itemize}
+
+\subsection{Conjunto das partes}
+\(\mathcal{P}\left(A\right) = \left\lbrace S | S \subset A\right\rbrace\) (Conjunto dos subconjuntos de \(A\))\footnote{Não P, mas sim \(\mathcal{P}\). Uns pontos a mais: parece que antes no \emph{Unicode} seria \(\wp\), mas reatribuíram esse para função de Weierstrass, por ser mais apropriado ao contexto e \(\wp\) ser o p minusculo. Curioso, não? Para mais:
+\href{https://en.wikipedia.org/wiki/Weierstrass_elliptic_function}{Wikipedia}; \href{https://tex.stackexchange.com/questions/476660/what-is-the-name-of-the-character-wp}{Fórum \TeX}.}
+
+\begin{enumerate}[label=(\alph*)]
+	\item \(\mathcal{P}\left(\emptyset\right) = \left\lbrace \emptyset \right\rbrace\)
+	\item \(\mathcal{P}\left(A\right) = \left\lbrace \emptyset, \left\lbrace a \right\rbrace, \left\lbrace b \right\rbrace, \left\lbrace a, b \right\rbrace \right\rbrace\) (\(A = \left\lbrace a, b\right\rbrace\))
+\end{enumerate}
+\begin{obs}
+	\(| \mathcal{P}\left(A\right) | = 2^{|A|}\) ou \(\# \mathcal{P}\left(A\right) = 2^{\# A}\).\footnote{Cresce \emph{absurdamente} rápido, palpite meu.} 
+\end{obs}
+
+\subsubsection{Conjunto dos \(n\)-subconjuntos}
+
+\(A^{(k)} = \left\lbrace S \in \mathcal{P}\left(A\right) | \# S = k\right\rbrace\)
+
+\begin{obs}
+	Os elementos de \(A^{(k)}\) são chamados de \(k\)-uplas não ordenados
+\end{obs}
+% ---
+% Finaliza a parte no bookmark do PDF, para que se inicie o bookmark na raiz
+% ---
+\bookmarksetup{startatroot}% 
+% ---
+
+% ---
+% Conclusão
+% ---
+\section{Considerações finais}
+
+\lipsum[1]
+
+\begin{citacao}
+\lipsum[2]
+\end{citacao}
+
+\lipsum[3]
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliography{abntex2-modelo-references}
+
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Há diversas soluções prontas para glossário em LaTeX. 
+% Consulte o manual do abnTeX2 para obter sugestões.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+\begin{apendicesenv}
+
+% ----------------------------------------------------------
+\chapter{Nullam elementum urna vel imperdiet sodales elit ipsum pharetra ligula
+ac pretium ante justo a nulla curabitur tristique arcu eu metus}
+% ----------------------------------------------------------
+\lipsum[55-56]
+
+\end{apendicesenv}
+% ---
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+\cftinserthook{toc}{AAA}
+% ---
+% Inicia os anexos
+% ---
+%\anexos
+\begin{anexosenv}
+
+% ---
+\chapter{Cras non urna sed feugiat cum sociis natoque penatibus et magnis dis
+parturient montes nascetur ridiculus mus}
+% ---
+
+\lipsum[31]
+
+\end{anexosenv}
+
+% ----------------------------------------------------------
+% Agradecimentos
+% ----------------------------------------------------------
+
+\section*{Agradecimentos}
+Texto sucinto aprovado pelo periódico em que será publicado. Último 
+elemento pós-textual.
+
+\end{document}

@@ -1,0 +1,224 @@
+\documentclass[a4paper]{article}
+
+\usepackage[a4paper, top=3cm,
+bottom=2cm,
+left=3cm,
+right=2cm]{geometry}
+
+\usepackage[brazilian]{babel}
+
+\usepackage{enumerate}
+
+%Símbolos
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{relsize}
+\usepackage{xcolor}
+\usepackage{cancel}
+%Gráfico
+\usepackage{tikz}
+\usepackage{pgfplots} 
+ \usetikzlibrary{patterns}
+\usetikzlibrary{angles}
+\usetikzlibrary {arrows.meta}
+\usetikzlibrary {3d}
+
+%controle
+\usepackage{IEEEtrantools}
+\usepackage{mathtools}
+
+\newtheorem{definir}{defin.} 
+\newtheorem{obs}{obs.}
+
+\title{Cálculo \(2\)}
+\author{L.D.L.C.}
+\date{2022}
+
+\begin{document}
+
+\maketitle
+\clearpage
+\thispagestyle{empty}
+\hfill
+\clearpage
+\begin{abstract}
+Essas anotações tinham a finalidade de introduzir o referido aluno \emph{de jure} ao cálculo \(2\), \emph{de facto} foi um convite dado pelo docente a sua locura e capricho. Infelizmente, não me recordo de seu nome, mas posso descrevê-lo com a memória e rumores: calvo, latino-hispânico — momentos certos falara mais espanhol que português, comumente nos pedia ajuda com tradução — e tendia a se vestir mais como um torcedor perunano que um doutor — título que possuia. Ademais, tinha um caráter exótico para um colegiado, pávio algo curto e honesta sinceridade de transmitir seus saberes e paixões ao púpilo, tudo isso o constituia, vezes muita não o ajudavam nenhum dos dois, célebre é sua reputação como o prof. espanhol que aremessara uma cadeira no aluno. Esse fato, justifica uma sala de apenas dez alunos, quando as outras possuiam mais de 30, porém isso não o compeliu, e se o afetou não o demonstrou. Com isso aprendi e descobri deveras bem, soube do \LaTeX , de Donald Knuth, a graça de um desvairo matemático, a beleza oculta nas miudezas, honestidade, importância da determinação, da ciência e coisas mais sobre ego, nas palavras dele que inda me lembro: ``Senhores ensiná-los-ei como integrar, derivar e diferenciar tudo (abre o Google e pesquisa cálculadora de cálculo, mostra uma equação de diversas formas) pronto! Até uma besta pode integrar nos dias de hojes. Formalidades a parte e conteúdo programático dado, mostrarei se forem capazes de pensar e me ouvir uma mera faísca da ciência por trás disso tudo e sua complexidade, aos que me seguirem na jornada sairão das aulas com várias perguntas e nenhuma resposta. Com isso, iluminarei a ciência, mesmo que uma minúscula dela no celébro de vocês. Quase me esqueço, não cobro presença e desde que respondam seu nome na avaliação final, considerem-se feito Cálculo \(2\). Agora vamos à diversão." No fim, sou grato de ter cursado sua aula e só culpo minha timidez de não me ousar mais protagonismo em nossas sextas-feiras.  \end{abstract}
+\tableofcontents
+\pagebreak
+\section{Primeiros papéis}
+
+\subsection{Considere \(f(x) = \sqrt{1 + x}\).}
+
+\begin{minipage}{0.4\linewidth}
+\(f\) contínua.
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}[scale=1]
+\draw[thin, -Stealth] (0,-0.5) -- (0,2.5) node[right]{$y$};
+\draw[thin, -Stealth] (-1.25,0) -- (3,0) node[below right]{$x$};
+
+\draw[red, thin,domain=-1:2.5,smooth] plot (\x,{(\x + 1)^(1/2)});
+
+
+\fill (0, 1) circle[radius=1pt] node[left]{\(1\)};
+\fill (-1,0) circle[radius=1pt] node[below]{\(-1\)};
+
+\end{tikzpicture}
+\end{minipage}
+
+\begin{align*}
+\therefore x \sim 0 &\implies f(x) \sim f(0) = 1.\\
+\\
+\therefore f(x) &= 1 + R_{0}; \text{   } R_{0} = R_{0}(x) = \ ?\\
+&\begin{aligned}
+\cancel{1} + x &= {f(x)}^{2} = \left( 1 + R_{0} \right)^{2} = \cancel{1} + 2 R_{0} + \underbrace{{R_{0}}^{2}}_{\ll R_{0} ?}\\
+x &= 2R_{0} \implies R_{0} = \frac{x}{2}.
+\end{aligned}\\
+\\
+\therefore R_{0}(x) &= O(x), \text{ ou } R_{0}(x) = o(1)\\
+&\begin{aligned}
+f(x) = 1 + \frac{x}{2} + R_{1}, \text{ com } R_{1} = R_{1}(x) &= O(x^{2})\\ 
+\text{ou } \frac{R_{1}(x)}{x} &= o(1).
+\end{aligned}\\
+\\
+&\begin{aligned}
+\cancel{1} + \cancel{x} &= {f(x)}^{2} = 1 + 2\left( \frac{x}{2} + R_{1} \right) + \left( \frac{x}{2} + R_{1} \right)^{2} = \cancel{1} + \cancel{x} + 2R_{1} + \frac{\!\hphantom{^2}x^{2}\!}{4} + \underbrace{\frac{\cancel{2}x}{\cancel{2}}R_{1}}_{O(x^{3})} + \underbrace{{R_{1}}^{2}}_{O(x^{4})}
+\end{aligned}\\
+\therefore 2R_{1} &= - \frac{\!\hphantom{^2}x^{2}\!}{4} \implies R_{1} = - \frac{\!\hphantom{^2}x^{2}\!}{8}.\\
+\\
+\therefore f(x) &= 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + R_{2}, \text{ com } R_{2}(x) = O(x^{3})\\
+&\phantom{= 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + R_{2}, \text{ co}}\text{ou } \frac{R_{2}(x)}{x^{2}} = o(1).\\
+\\
+\cancel{1} + \cancel{x} &= {f(x)}^{2} = 1 + 2 \left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + R_{2} \right) + {\left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + R_{2} \right)}^{2}\\
+&= \cancel{1} + \cancel{x} - \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}} + 2R_{2} + \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}} - 2\frac{\!\hphantom{^2}x^{3}\!}{16} + \underbrace{2\frac{x}{2}R_{2} + \frac{\!\hphantom{^4}x^{4}\!}{64} - 2\frac{\!\hphantom{^2}x^{2}\!}{8}R_{2} + R^{2}}_{O(x^{4}) \text{ ou superior}}\\
+\therefore \frac{\cancel{2}}{16}x^{3} &= \cancel{2}R_{2} \implies R_{2} = \frac{\!\hphantom{^3}x^{3}\!}{16}.\\
+\\
+\therefore f(x) &= 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + R_{3}, \text{ com } R_{3}(x) = O(x^{4})\\
+&\phantom{= 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + R_{2}, \text{ co}}\text{ou } \frac{R_{3}(x)}{x^{3}} = o(1).
+\end{align*}
+\pagebreak
+\subsection{Exercício}
+\paragraph{Prove que \(f(x)\) não pode ser um polinômio.}
+\begin{proof}
+Por red. ao absurdo, se \(f(x) = P(x)\) com \(gr  P = n\), tem-se:
+
+\[\underbrace{1 + x}_{gr = 1} = {f(x)}^{2} = \underbrace{{P(x)}^{2}}_{gr = 2n} \text{ , absurdo, pois } n \in \mathbb{N}.\qedhere\]
+\end{proof}
+
+Logo tem-se: \(f(x) = 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + \cdots + a_{n}x^{n} + R_{n}(x)\), com \( \frac{R_{n}(x)}{x^{n}} = o(1)\).\\
+
+\subsection{Como calcular \(a_{n}\) para todo \(n \in \mathbb{N}\)?}
+
+Por exemplo, para \(a_{4}\) tem-se que:
+\begin{align*}
+\cancel{1} + \cancel{x} &= {f(x)}^{2} = 1 + 2 \left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + R_{3} \right) + {\left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + R_{3} \right)}^{2}\\
+&= \cancel{1} + \cancel{x} - \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}}+ \cancel{\frac{\!\hphantom{^3}x^{3}\!}{8}} + 2R_{3} + \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}} - \cancel{2\frac{\!\hphantom{^3}x^{3}\!}{16}} + 2\frac{\!\hphantom{^4}x^{4}\!}{32} + \frac{x}{2}R_{3} + \frac{\!\hphantom{^4}x^{4}\!}{64} - 2\frac{\!\hphantom{^5}x^{5}\!}{8 \cdot 16} - \frac{\!\hphantom{^2}x^{2}\!}{8}R_{3} + \underbrace{O(x^{5})}_{\text{ou superior}}\\
+\therefore 2R_{3} &= -x^{4}\left(\frac{2}{32} + \frac{1}{64}\right) = -x^{4}\frac{4 + 1}{64} \implies R_{3} = - \frac{5}{128}x^{4}.\\
+\\
+\therefore f(x) &= 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} - \frac{5}{128}x^{4} + R_{4}(x), \text{ com } R_{4}(x) = O(x^{5})\\
+&\phantom{= 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} - \frac{5}{128}x^{4} + R_{4}(x)---, \text{ co}}\text{ou } \frac{R_{4}(x)}{x^{4}} = o(1).
+\end{align*}
+
+\subsubsection{Fórmula do Binômio e genealizações.}
+\begin{align*}
+\left(1+x\right)^{2} &= 1 + 2x + x^{2}&&\\
+\left(1+x\right)^{3} &= 1 + 3x + 3x^{2} + x^{3}&&
+\end{align*}
+Em geral, para \(n \in \mathbb{N}\) tem-se,
+\begin{align*}
+\left(1+x\right)^{n} &= \sum^{n}_{k = 0} \binom{n}{k} x^{k}\\
+&= 1 + nx + \frac{n\left(n - 1\right)}{2}x^{2} + \frac{n\left(n - 1\right)\left(n - 2\right)}{3}x^{3} + \cdots + nx^{n-1} + x^{n} 
+\end{align*}
+
+Onde\[\binom{n}{k} x^{k} = \frac{n!}{\left(n - k\right)!\,k!} = \frac{n\left(n - 1\right)\cdots\left(n - k + 1\right)}{k!}.\]
+
+Em particular:
+\begin{align*}
+\binom{n}{0} &= \frac{n!}{n!}; && \binom{n}{1} = n,\\
+\binom{n}{2} &= \frac{n\left(n - 1\right)}{2!}; && \binom{n}{3} = \frac{n\left(n - 1\right)\left(n - 2\right)}{3!},\\
+\binom{n}{n - 1} &= \frac{n!}{\left(n - 1\right)!} = n; && \binom{n}{n} = 1,
+\end{align*}
+
+Agora, para \(r \notin \mathbb{N}\)
+\[\left( 1+ x \right)^{r} =^{?} 1 + rx + \frac{r\left( r - 1 \right)}{2!} x^{2} + \frac{r\left( r - 1 \right)\left(r - 2\right)}{3!} x^{3} + \dots\]
+
+\begin{align*}
+\binom{r}{k} &= \frac{r\left(r - 1\right) \cdots \left(r - k + 1\right)}{k!} && \forall k > 0\\
+\binom{r}{0} &= 1 && \text{se } k = 0\\
+\binom{r}{k} &= 0 && \forall k < 0.\\
+\end{align*}
+
+\paragraph{Exemplos:}
+
+\begin{enumerate}[(a)]
+\item Se \(r = -1\)
+\[\binom{-1}{k} = \frac{-1\overset{-2}{\left(-1 - 1\right)} \cdots \overset{-k}{\left(-1 - k + 1\right)}}{k!} = \left(-1\right)^{k} \frac{k!}{k!} = \left(-1\right)^{k}\]
+
+\item Se \(r = -2\)
+\[\binom{-2}{k} = \frac{-2\overset{-3}{\left(-2 - 1\right)} \cdots \overset{-\left(k + 1\right)}{\left(-2 - k + 1\right)}}{k!} = \left(-1\right)^{k} \frac{\left(k + 1\right)!}{k!} = \left(-1\right)^{k}\left( k + 1 \right)\]
+
+\item \( r = \frac{1}{2}\)
+\begin{align*}
+\binom{r}{1} &= r = \frac{1}{2}; && \binom{r}{2} = \frac{\frac{1}{2}\overset{-\frac{1}{2}}{\left( \frac{1}{2} - 1 \right)}}{2!} = \left(-1\right) \frac{1}{2^{2} 2!}\\
+\binom{r}{3} &= \frac{\frac{1}{2}\left(-\frac{1}{2}\right)\left( \frac{1}{2} - 2 \right)}{3!} = \left(-1\right)^{2} \frac{3}{2^{3} 3!}\\
+\binom{r}{4} &= \left(-1\right)^{3} \frac{3 \cdot 5}{2^{4} 4!}; && \binom{r}{5} = \left(-1\right)^{4} \frac{3 \cdot 5 \cdot 7}{2^{5} 5!},\\
+& \frac{1}{2} - k + 1 = \frac{1 - 2k + 2}{2} = - \frac{2k - 3}{2}\\
+\binom{r}{k} &= \left(-1\right)^{k - 1} \frac{\left(  - 3 \right)!!}{2^{k} \cdot k!}
+\end{align*}
+
+\end{enumerate}
+
+\paragraph{Caso particular \(r = 1\):} Série geométrica.
+
+\begin{align*}
+\frac{1}{1 + x} &= \left( 1 + x \right)^{-1} = \sum^{\infty}_{ k = 0 } \binom{-1}{k} x^{k} = \sum^{\infty}_{k = 0} \left(-1\right)^{k} x^{k}\\
+&= 1 - x + x^{2} - x^{3} + \cdots + \left( - 1 \right)^{n} x^{n} + \cdots
+\end{align*}
+Alternativamente, tem-se:
+
+\begin{align}
+S_{n} &= 1 + x + \cdots + x^{n}\\
+x \cdot S_{n} &= x + x^{2} + \cdots + x^{n+1}\\
+\shortintertext{Ao subtrair \(\left(2\right)\) de \(\left(1\right)\) observamos que:}
+\left( 1 - x \right) S_{n}&= 1 - x^{ n + 1 } \implies S_{n} = \frac{1 - x^{n+1}}{1 - x} = \frac{1}{1 - x} - \frac{x^{n+1}}{1 - x}\notag\\
+&\begin{aligned}
+\therefore \frac{1}{1 + x} &= S_{n} + \frac{x^{n+1}}{1 - x}\\
+&= 1 + x + \cdots + x^{n} + \underbrace{\frac{x^{n+1}}{1 - x}}_{R_{n}\left(-x\right)}
+\end{aligned}\notag\\
+\shortintertext{Trocando \(x\) por \(-x\) tem-se:}
+\frac{1}{1 + x} &= 1 - x + x^{2} - x^{3} + \cdots + \left( - 1 \right)^{n} x^{n} + R_{n} \left(-x\right). \notag
+\end{align}
+
+\paragraph{Caso particular \(r = \frac{1}{2}\):}
+
+\begin{align*}
+\sqrt{1 + x} &= \left( 1 + x \right)^{\frac{1}{2}} = \sum^{\infty}_{ k = 0 } \binom{\frac{1}{2}}{k} x^{k} = 1 + \sum^{\infty}_{k = 1} \left(-1\right)^{k - 1} \frac{\left(2k - 3\right)!!}{2^{k}\cdot k!} x^{k}\\
+&= 1 + \frac{1}{2} x - \frac{1}{8} x^{2} + \frac{1}{16} x^{3} - \frac{5}{128} x^{4} + \cdots.
+\end{align*}
+Exemplo: Se \( x = 1 \);
+\[
+f\left(1\right) = \sqrt{2} \approx 1 + \frac{1}{2} - \frac{1}{8} + \frac{1}{16} - \frac{5}{128} = \frac{128 + 64 \overbrace{-16 + 8}^{-8} - 5}{128} = \frac{128 + 51}{128} = \frac{179}{128}.
+\]
+
+Trocando \(x\) por \(-x\) tem-se:
+\[
+\sqrt{1 - x}= f\left(-x\right) =  1 - \frac{x}{2} - \frac{x^{2}}{8} - \frac{x^{3}}{16} - \frac{5}{128} x^{4} - \cdots.
+\]
+
+Trocando \(x\) por \(x^{2}\) acima, resulta:
+\[
+\sqrt{1 - x^{2}}= f\left(-x^{2}\right) =  1 - \frac{x^{2}}{2} - \frac{x^{4}}{8} - \frac{x^{6}}{16} - \frac{5}{128} x^{8} - \cdots.
+\]
+Integrando formalmente a identidade
+\[\frac{1}{1 + x} = 1 - x + x^{2} - x^{3} + \cdots\]
+
+tem-se:
+\[\ln\left( 1 + x\right) = x - \frac{x^{2}}{2} + \frac{x^{3}}{3} - \frac{x^{4}}{4} + \cdots\]
+
+Analogamente, integrando:
+\[\frac{1}{1 + x} = 1 + x + x^{2} + x^{3} + \cdots\]
+
+tem-se: \(-\ln\left( 1 - x\right) = x + \frac{x^{2}}{2} + \frac{x^{3}}{3} + \frac{x^{4}}{4} + \cdots\)
+ 
+\end{document}

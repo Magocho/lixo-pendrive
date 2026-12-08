@@ -1,0 +1,136 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[brazilian]{babel}
+
+\usepackage{listings}
+\usepackage{drawstack}
+\usepackage[left=3cm,right=2cm,top=3cm,bottom=2cm]{geometry}
+\title{Resumo Estrutura de Dados}
+\author{L.D.L.C.}
+
+\lstset{language=C, basicstyle=\small,}
+
+\usepackage[most]{tcolorbox}
+
+\tcbset{
+  examplebox/.style={
+    colback=white,
+    colframe=yellow!10,
+    coltitle=black,
+    fonttitle=\bfseries,
+    left=1mm,
+    enhanced,
+    borderline west={2pt}{0pt}{yellow!20},
+    rounded corners,
+    boxrule=0pt,
+  }
+}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Ponteiros e Arrays}
+\subsection{Ponteiros em C}
+Ponteiros são varipaveis que guardam um endereço de memória. Há duas operações básicas que podem ser feitas com ponteiros:
+\begin{itemize}
+\item \textsc{Atribuição}: quando um ponteiro	recebe um endereço de memória;
+\item \textsc{Desreferência} ou \textsc{derreferência} (\emph{dereference} em inglês): quando se acessa o endereço de memória para o qual o ponteiro está apontando.
+\end{itemize}
+
+Em linguagem C, o operador \& permite obter o endereço de memória de uma variável nomeada. A derreferência é feita com o operador *.
+
+\begin{lstlisting}[caption=Exemplo 1, numbers=left]
+void exemplo1(void){
+    int x = 3;
+    int *p = NULL;
+    p =  &x;
+    *p = *p + 1;
+    printf( " X = %d\n ", x);
+    printf("O endereco de memoria da variavel X e = %X\n", (int) p);
+    printf("O endereco de memoria da variavel P e = %X\n", (int) &p);
+}
+\end{lstlisting}
+
+\begin{tcolorbox}[examplebox, title=Obs. exemplo 1]
+\begin{enumerate}
+\footnotesize{
+\item[3.] O apontador de inteiro p inicia apontando para NULL que é um valor especial. Uma tentativa de \emph{derreferenciar} um apontador em NULL leva a uma exceção que encerra a execução do programa.
+
+Por isso, é sempre bom iniciar um apontador com o valor NULL. Caso o apontador seja \emph{derreferenciado} antes de ser atribuído a ele um endereço válido, ocorrerá o encerramento do programa, facilitando a descoberta desse \emph{bug}.
+
+\item[4.] O apontador p recebe o endereço de memória da variável x. Essa é a operação de atribuição com ponteiros.
+
+\item[5.] O conteúdo para onde o apontador p aponta é incrementado. Essa é a operação de derreferenciamento, ou seja, é a operação que atua no conteúdo do apontador.
+
+\item[6.] Quando imprimimos o valor da variável x, notamos que ela não vale mais 3 e sim 4. Isso porque o incremento foi realizado a partir do ponteiro p.
+Quando duas variáveis com nomes diferentes apontam para uma mesma localização de memória (como x e p), chamamos de \emph{aliases}.
+}
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Ponteiros em parâmetros}
+
+Uma forma muito comum de uso de ponteiros em linguagem C é para simular a passagem de parâmetros por referência, uma vez que a linguagem C provê apenas a passagem de parâmetros por valor.
+
+\begin{lstlisting}[caption=Exemplo 2]
+void exemplo2Swap(int *x, int *y){
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+\end{lstlisting}
+\begin{lstlisting}
+	int a = 10;
+	int b = 20;
+	exemplo2Swap(&a, &b);
+	printf("A = %d, B = %d\n", a, b);
+\end{lstlisting}
+\begin{tcolorbox}[examplebox, title=Obs. exemplo 2]
+\footnotesize 
+Após a execução da função exemplo2Swap(), as variáveis a e b estarão com seus valores trocados.
+\end{tcolorbox}
+
+\subsection{Ponteiros e \emph{Arrays}}
+Em linguagem C, ponteiros mantêm uma relação muito estreita com \emph{arrays}.
+\begin{lstlisting}[caption=Exemplo 3]
+void exemplo3Array(int arr[], int size){
+    for (int i = 0; i < size; i++)
+        printf("Array[%2d]  = %3d\n", i, arr[i]);
+}
+\end{lstlisting}
+Essa função imprime os valores  de um array cujo tamanho é \emph{size}.
+\begin{lstlisting}
+	int arr[] = {10, 20, 30, 40, 50};
+	exemplo3Array(arr, 5);
+\end{lstlisting}
+\begin{tcolorbox}[examplebox, title=Obs. exemplo 3]
+\footnotesize 
+Lembre-se que em C, dentro de uma função, não é possível saber o tamanho de um \emph{array} que foi passado como parâmetro. A solução é passar um parâmetro adicional que indique o tamanho do \emph{array}, no caso, \emph{size}.
+\end{tcolorbox}
+A função Exemplo 3, pode equivalentemente ser escrita com uso de ponteiros:
+\begin{lstlisting}[caption=Exemplo 4]
+void exemplo4Array(int *arr, int size){
+    for (int i = 0; i < size; i++){
+        printf("Array[%2d]  = %3d\n", i, *arr);
+        arr++;
+    }
+}
+\end{lstlisting}
+\begin{tcolorbox}[examplebox, title=Obs. exemplo 4]
+\footnotesize {
+Isso nos orienta no sentido de que sempre que temos um \emph{array}, podemos dar um tratamento com ponteiros.
+
+Além disso, um \emph{array} em C quando é parâmetro em função, não pode ser passado por valor. Passar uma cópia do \emph{array} seria muito caro em termos de tempo e espaço. Imagine o tempo que levaria para copiar um \emph{array} com 10.000 elementos e o espaço que a cópia ocuparia.
+
+A solução da linguagem C é passar apenas o endereço do primeiro elemento do \emph{array}. Copiar um endereço numa arquitetura de 32 bits envolve copiar apenas 4 bytes e isso é barato.
+}
+\end{tcolorbox}
+Mas o que significa incrementar um ponteiro, como em arr++?
+
+Como a ideia da linguagem C é dar um tratamento uniforme para \emph{arrays} e ponteiros, então quando incrementamos um ponteiro precisamos avançar na memória para a posição que estará (ou estaria) o próximo elemento de um \emph{array} do tipo de dados apontado pelo ponteiro. No nosso exemplo o tipo apontado é inteiro.
+
+
+\end{document}

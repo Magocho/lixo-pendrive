@@ -1,0 +1,159 @@
+\documentclass[11pt, a4]{article} % use larger type; default would be 10pt
+
+\usepackage[brazilian]{babel}
+\usepackage{tikz}
+\usepackage{pgfplots} 
+\usepackage{Scrabble}
+
+\usepackage{enumerate}
+
+\usepackage{lipsum}
+
+\usepackage{pdfpages}
+
+\usepackage{graphicx}
+
+
+
+\title{Estudo de Jogos — Projeto Extensionista}
+%\author{Diego 
+%\and 
+%Gustavo 
+%\and 
+%Maria 
+%\and 
+%Lucas Lin 
+%\and 
+%Lucas Cho 
+%\and 
+%Samuel}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neste relatório apresentamos a construção, formação e atuação do grupo de Estudo de Jogos no IFSP, junto das experiências obtidas e observações de suas sessões. Em seguida concluímos sobre sua permanência e continuação. 
+\end{abstract}
+
+\tableofcontents
+
+\listoffigures
+
+\section{Introdução}
+
+ 
+
+
+\section{Phutball — Futebol dos Filósofos}
+
+\pagebreak
+
+\section{Scrabble}
+
+O jogo de palavras-cruzadas foi inventado durante a Grande Depressão, por Alfred Mosher Butts, um arquiteto na época desempregado com um interesse em jogos de tabuleiro. Após esse estudar e classificar os jogos de sua época entre aqueles: de número; de turnos e de palavras veio-lhe a ideia de combinar todos em um. Assim, surgiu Scrabble e apesar do receio das companhias de jogos tornou-se um sucesso. (Veja \cite{scra}, de onde se resumiu a história)
+
+Frente a esse contexto, uma partida Scrabble ocorre em um tabuleiro $15 \times 15$, no qual os participantes possuem uma mão de sete letras que será combinada para descer palavras ou as derivar.
+
+No início da partida, a primeira palavra deve ser colocada na estrela com as seguintes partindo dela, como palavras-cruzadas. Caso um participante não possua uma jogada é permitido trocar todas suas letras por novas. Depois disso, pontua-se pela soma dos pontos das letras da palavra e ao final da partida aquele que obter a maior soma ganha.
+
+\begin{figure}[ht]
+\begin{minipage}{0.5\linewidth}
+\begin{EnvScrabble}<FR>[Scale=0.35,Border=false,Labels=false,Help]
+\end{EnvScrabble}
+\end{minipage}
+\begin{minipage}{0.5\linewidth}
+Outro aspecto que influência a pontuação são os quadrados coloridos que possuem multiplicadores:
+no azul, letra dupla; 
+no rosa, letra tripla; 
+no amarelo, palavra dupla; 
+no verde, palavra tripla.
+\end{minipage}
+\caption{Tabuleiro de Scrabble}
+\end{figure} 
+
+Ao longo da partida, outra ação que os jogadores podem realizar é a contestação da palavra do oponente, com direito ao uso do dicionário, quanto a sua ortográfia ou existência na lingua portuguesa. Se essa for positiva, a palavra é removida e o oponente perde a vez, do contrário o contestador perderá dez pontos.
+
+
+\subsection{Observações}
+
+Durante a sessão com o Scrabble, observou-se seu potencial no desenvolvimento de vocabulário e como veículo para discussão de variedade linguística, principalmente, em relação à contestação. Em destaque para a segunda, que caso em presença de um professor, pode se tornar mais interessante que a própria partida.
+
+Dentro desse cenário, outra vertente levantada é da possibilidade de utilizar o jogo como ponte para o aprendizado de línguas estrangeiras, com a vantagem dos alunos explorarem ao máximo as conjugações e derivações para pontuar. Dentro disso, é curioso a viabilidade de permitir duas línguas na mesma partida, por exemplo português e inglês.
+
+\paragraph{Pontos interessantes}
+
+Sugestões de variações foram apresentadas, destaca-se as mais interessantes:
+\begin{itemize}
+\item Jogar em duplas ou mais, porque visto a concentração exigida, a presença de parceiros incentivaria o diálogo e dividira o esforço mental. (Porém, cabe ainda avaliar o número ideal para a equipe);
+\item Adicionar um tempo máximo por turno, para evitar prolongação desnecessária da partida; 
+\item Utilizar um tabuleiro infinito, com a vitória determinada com o primeiro a alcançar um meta definida;
+\item Maior liberdade de posicionar as letras, com intuito de permitir palavras reversas e  na diagonal.
+\end{itemize}
+
+\subsubsection{Exemplo de partida}
+
+No início da partida, a equipe A mostrou-se dominante nas rodadas inciais, com a equipe B em seguida e a C por último. Após o quarto turnos, a equipe B superou a A e aumentou sua vantagem com uso tático de plurais, enquanto isso a D somente trocou letras sem pontuar.
+
+Esse cenário se manteu por mais três turnos, com exceção da formação da equipe C.
+
+\begin{figure}[ht]
+\begin{minipage}{0.6\linewidth}
+\begin{EnvScrabble}<FR>[Scale=0.45,Border=false,Labels=false,Help]
+\ScrabblePutWord{Riscamos}{6,15}
+\ScrabblePutWord[V]{Rifas}{6,15}
+\ScrabblePutWord{Joia}{3,12}
+\ScrabblePutWord{Verao}{9,12}
+\ScrabblePutWord[V]{Bolsas}{4,13}
+\ScrabblePutWord[V]{Vel}{9,12}
+\ScrabblePutWord{Dele}{7,10}
+\ScrabblePutWord[V]{Dom}{7,10}
+\ScrabblePutWord{Cal*o}{3,9}
+\ScrabblePutWord{Mel}{7,8}
+\ScrabblePutWord[V]{Lupa}{9,8}
+\ScrabblePutWord[V]{Quais}{11,7}
+\ScrabblePutWord[ V]{Lei*e*}{6,6}
+\ScrabblePutWord{Beiradas}{5,5}
+\ScrabblePutWord[V]{Ruir}{8,5}
+\ScrabblePutWord[V]{Odor}{14,5}
+\ScrabblePutWord{Ma*ei}{4,3}
+\ScrabblePutWord{senos}{11,3}
+\ScrabblePutWord{mai*}{3,1}
+\end{EnvScrabble}
+\end{minipage}
+\begin{minipage}{0.4\linewidth}
+\small
+Pontuação das equipes:
+\begin{enumerate}
+\item Equipe B: 79\footnote{Composta de mais jogadores.}
+\item Equipe D: 75
+\item Equipe C: 55\footnote{Entrou no meio da partida.}
+\item Equipe A: 43
+\end{enumerate}
+Obs. palavra de maior pontuação: \textsc{Riscamos} - 30
+\par
+\end{minipage}
+\caption{Partida teste de Scrabble}
+\end{figure}
+
+No oitavo turno as posições mudaram, a equipe A recuou para o terceiro lugar frente aos avanços da D  em pontos críticos — de dobrar pontuações — e C trocou mais letras. Logo em seguida, começou os últimos turnos da partida, marcados pelo avanço da equipe C, essa aproveitou dos pontos críticos e plurais para rapidamente pontuar, contudo, mesmo com tais jogadas a equipe B conseguiu manter a vantagem com somente 4 pontos.   
+
+\subsection{Comentários}
+
+Durante a partida teste, apesar de certa equipe dominar do começo até perto do fim, isso não obstruiu ou reduziu a experiência geral, ao ponto de suspender o engajamento das outras equipes. Infere-se que tal fator se deva a possibilidade de grandes pontuações, dados os pontos críticos e derivação das palavras, acompanhado de um isolamento das equipes nas próprias letras, os quais garantiram pouco contato entre as equipes adversárias e percepção da derrota.
+
+Contudo, nossa experiência consistiu de alunos do ensino superior com interesses semelhantes, o que eventuais sessões podem evindeciar como consoante decisiva no balaceamento entres as equipes.
+
+\subsection{Conclusão}
+
+Sei lá!
+
+\begin{figure}
+  \includegraphics[width=\linewidth]{teste.png}
+  \caption{Partida teste}
+\end{figure}
+
+\begin{thebibliography}{99}
+\bibitem{scra}\textbf{SCRABBLE history - NASPAWiki}. Disponível em: <https://scrabbleplayers.org/w/SCRABBLE\_History>. Acesso em: $3$ out. $2024$.
+\end{thebibliography}
+
+\end{document}

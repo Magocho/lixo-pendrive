@@ -1,0 +1,187 @@
+\documentclass{article}
+
+\usepackage[a4paper, top=3cm,
+bottom=2cm,
+left=1.5cm,
+right=1cm]{geometry}
+
+\usepackage{pdflscape}
+\usepackage[brazilian]{babel}
+\usepackage{asymptote}
+\usepackage{enumerate}
+\usepackage{booktabs}
+\usepackage{longtable}
+%Símbolos
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{relsize}
+\usepackage{xcolor}
+
+%Gráfico
+\usepackage{tikz}
+\usepackage{pgfplots} 
+ \usetikzlibrary{patterns}
+\usetikzlibrary{angles}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{3d}
+
+
+\begin{document}
+\begin{landscape}
+\begin{longtable}{lccccccccr}
+\toprule
+Ano & PIB\footnote{Fonte: IBGE - Contas Nacionais Anuais, Tabelas 6784} & PIB trimestral\footnote{Fonte: IBGE - Contas Nacionais Trimestrais, Tabelas 1846} - soma & Agropecuária & Indústria & Serviços &Impostos líquidos &Happiness\footnote{World Happiness Report} &SPI\footnote{Social Progress Index} &IDH\footnote{Human Development Report}\\
+& (valores correntes) &  (a preços de mercado) &(total) &(total) &(total) & sobre produtos &Score\\
+\midrule
+2012 & 4.814.760 & 4.814.759,9996 &200.695 &1.065.682 &2.827.882 &720.500,9999 &6,7 &69,07 &0,732\\
+2013 & 5.331.619 & 5.331.619 &240.289,9999 &1.131.626 &3.181.844 &777.858,9998 &- &69,69 &0,75\\
+2014 & 5.778.953 & 5.778.953 &249.975 &1.183.094 &3.539.665 &806.218,9998 &- &69,65 &0,753\\
+2015 & 5.995.787 & 5.995.787 &258.967 &1.160.787 &3.735.847 &840.185,9997 &6,98 &70,26 &0,752\\
+2016 & 6.269.328 & 6.269.328,001 &306.655 &1.150.720 &3.962.447 &849.506,0003 &6,95 &70,50 &0,753\\
+2017 & 6.592.743 & 6.585.479 &302.971 &1.197.800 &4.171.155 &913.552,9999 &6,64 &69,81 &0,758\\
+2018 & 6.996.861 &  7.004.141 &309.610,9999 &1.313.210 &4.388.329 &992.991,0001 &6,42 &69,76 &0,762\\
+2019 & 7.394.332 & 7.389.131 &310.714 &1.385.804 &4.660.166 &1.032.447 &6,3 &69,42 &0,764\\
+2020 & 7.609.597 & 7.609.597,001 &434.621 &1.484.337 &4.675.979 &1.014.660 &6,38 &68,72 &0,758\\
+2021 & 9.012.142 & 9.012.141,999 &591.085	&1.993.799	&5.129.115 &1.298.143 &6,42 &68,94 &0,756\\
+2022 & 10.079.677 & 10.079.676,68 &581.342,8234 &2.300.127,471 &5.855.005,084 &1.343.201,301 &6,29 &68,94 &0,760\\
+2023 & (10.740.237)\footnote{Monitor do PIB-FGV} &10.943.344,67 &659.124,241 &2.423.313,276 &6.476.154,921 &1.384.752,229 &6,1 &68,9 &-\\
+2024\footnote{Para este ano falta os dados do último trimestre} & (11.655.000) &8.664.342,5554&544.751,3198 &1.866.374,022 &5.080.153,289 &1.173.063,924 & 6,27\footnote{Média das notas: 6,44 (menos que 30); 6,3 (30 - 44); 6,16 (45 - 59); 6,12 (mais que 60).} &- &-\\
+\bottomrule
+\end{longtable}
+\begin{longtable}{lcccr}
+\toprule
+Ano  & Agropecuária (\%)& Indústria (\%)& Serviços (\%) &Impostos líquidos (\%)\\
+\midrule
+2012 &0,041683282	&0,221336474	&0,587336025	&0,149644219\\
+2013 &0,045068862	&0,2122481	&0,59678758	&0,145895459\\
+2014 &0,043256105	&0,204724627	&0,61250974	&0,139509527\\
+2015 &0,043191494	&0,19360044	&0,623078672	&0,140129394\\
+2016 &0,048913536	&0,183547583	&0,632036958	&0,135501923\\
+2017 &0,046005917	&0,181885023	&0,633386729	&0,138722331\\
+2018	&0,044203993	&0,187490515	&0,626533504	&0,141771989\\
+2019	&0,042050141	&0,187546276	&0,630678493	&0,139725091\\
+2020	&0,057114851	&0,195061184	&0,614484446	&0,133339519\\
+2021	&0,065587626	&0,221234752	&0,569133842	&0,14404378\\
+2022	&0,057674749	&0,228194569	&0,580872311	&0,133258372\\
+2023	&0,060230602	&0,221441739	&0,591789359	&0,1265383\\
+2024	&0,062872782	&0,215408614	&0,586328767	&0,135389837\\
+\bottomrule
+\end{longtable}
+Obs. Dados do World Values Survey: (2014) $92\%$; (2017-2022) $89,2\%$  brasileiros se consideram felizes.
+\end{landscape}
+\pagebreak
+\begin{landscape}
+\begin{minipage}{0.55\linewidth}
+\begin{tikzpicture}
+\begin{axis}[
+ylabel={$Agro$},
+xlabel={$Ind$},
+zlabel={$Ser$},
+        ]
+    \addplot3 table {
+        x   y   z
+        0.221 0.0416 0.587
+        0.212 0.0450 0.596
+        0.204 0.0432 0.612
+        0.193 0.0431 0.623
+        0.183 0.0489 0.632
+        0.181 0.0460 0.633
+        0.187 0.0442 0.626
+        0.187 0.0420 0.630
+        0.195 0.0571 0.614
+        0.221 0.0655 0.569
+        0.228 0.0576 0.580
+        0.221 0.0602 0.591
+        0.215 0.0628 0.586
+    };
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.55\linewidth}
+\begin{tikzpicture}
+\begin{axis}[
+xlabel={$Ind$},
+ylabel={$WHR$},
+zlabel={$Ser$},
+        ]
+    \addplot3 table {
+        x   y   z
+        0.221 6.7 0.587
+        0.193 6.98 0.623
+        0.183 6.95 0.632
+        0.181 6.64 0.633
+        0.187 6.42 0.626
+        0.187 6.3 0.630
+        0.195 6.38 0.614
+        0.221 6.42 0.569
+        0.228  6.29 0.580
+        0.221 6.1 0.591
+        0.215 6.27 0.586
+    };
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}{0.55\linewidth}
+\begin{tikzpicture}
+\begin{axis}[
+xlabel={$Agro$},
+ylabel={$WHR$},
+zlabel={$Ser$},
+        ]
+    \addplot3 table {
+        x   y   z
+        0.0416 6.7 0.587
+        0.0431 6.98 0.623
+        0.0489 6.95 0.632
+        0.0460 6.64 0.633
+        0.0442 6.42 0.626
+        0.0420 6.3 0.630
+        0.0571 6.38 0.614
+        0.0655 6.42 0.569
+        0.0576  6.29 0.580
+        0.0602 6.1 0.591
+        0.0628 6.27 0.586
+    };
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.55\linewidth}
+\begin{tikzpicture}
+\begin{axis}[
+xlabel={$Agro$},
+ylabel={$WHR$},
+zlabel={$Ind$},
+        ]
+    \addplot3 table {
+        x   y   z
+        0.0416 6.7 0.221
+        0.0431 6.98 0.193
+        0.0489 6.95 0.183
+        0.0460 6.64 0.181
+        0.0442 6.42  0.187
+        0.0420 6.3  0.187
+        0.0571 6.38 0.195
+        0.0655 6.42  0.221
+        0.0576  6.29 0.228
+        0.0602 6.1 0.221
+        0.0628 6.27 0.215
+    };
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{landscape}
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+%8664342,555

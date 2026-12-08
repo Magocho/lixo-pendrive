@@ -1,0 +1,812 @@
+\documentclass[a4paper]{article}
+\usepackage[a4paper, left=0.5cm, right=1.5cm, top=1cm, bottom=1cm,]{geometry}
+\usepackage{tikz}
+\usepackage[brazilian]{babel}
+%\usepackage{pifont}
+%\usepackage{anttor}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{nopageno}
+\usepackage{ragged2e}
+\begin{document}
+\pgfmathsetmacro{\cardwidth}{6.3}
+\pgfmathsetmacro{\cardheight}{11.3}
+\pgfmathsetmacro{\stripwidth}{0.6} %0.6
+\pgfmathsetmacro{\strippadding}{1} %0.3 e outro 0.3
+\pgfmathsetmacro{\textpadding}{0.9}
+
+\noindent\begin{tikzpicture} %carta-poema
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+    %\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+
+    \node[text width=(\cardwidth-\stripwidth -\strippadding)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{No meio\\ do caminho}}\\
+        \vspace{0.5cm}
+        $\cdots$\\
+        \vspace{0.5cm}
+        Nunca me esquecerei que no\\ \raggedleft meio do caminho\\
+        \vspace{0.125cm}
+        \raggedright Tinha uma pedra\\
+        Tinha uma pedra no meio do\\ \raggedleft caminho\\
+        \vspace{0.125cm}
+        \raggedright No meio do caminho tinha\\ 
+        \raggedleft uma pedra.\\
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Carlos Drummond\\De Andrade}\\
+        ($1902$ - $1987$)\\
+        \vspace{0.5cm}
+   \includegraphics[scale=0.45]{CDDA.png}
+  	\centering
+    };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Soneto\\ de fidelidade}}\\
+        \vspace{0.5cm}
+
+$\cdots$\\
+\vspace{0.5cm}
+Eu possa me dizer do amor\\ \raggedleft(que tive):\\
+\vspace{0.125cm}
+\raggedright Que não seja imortal, posto\\ \raggedleft que é chama\\
+\vspace{0.125cm}
+\raggedright Mas que seja infinito\\ \raggedleft enquanto dure.\\
+ };
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+\draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Vinicius de Moraes}\\
+        ($1913$ - $1980$)\\
+        \vspace{0.5cm}
+	
+
+   \includegraphics[scale=0.12]{VDM.png}
+  	\centering
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Via Láctea - XIII}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+E eu vos direi:\\ \raggedleft``Amai para entendê-las!\\
+\vspace{0.125cm}
+\raggedright Pois só quem ama pode ter\\ \raggedleft ouvido\\
+\vspace{0.125cm}
+\raggedright Capaz de ouvir e de entender\\ \raggedleft estrelas''.\\
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Olavo Bilac}\\
+        ($1865$ - $1918$)\\
+        \vspace{0.5cm}
+	
+
+\includegraphics[angle=45,scale=0.075]{OLB.png}
+ \centering
+  };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+   	\draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Tenta-me de novo}}\\
+        \vspace{0.5cm}
+         $\cdots$\\
+         \vspace{0.5cm}
+       	 E te repito: por que haverias\\
+	\raggedright De querer minha alma na tua\\ \raggedleft cama?\\
+	\vspace{0.125cm}
+	\raggedright Jubila-te da memória de\\ \raggedleft coitos e acertos.\\
+	\vspace{0.125cm}
+	\raggedright Ou tenta-me de novo.\\ \raggedleft Obriga-me.\\
+ };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Hilda Hilst}\\
+        ($1930$ - $2004$)\\
+        \vspace{0.5cm}
+	
+   \includegraphics[scale=0.5]{HH.jpg}
+  	\centering
+  
+    };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Retrato}}\\
+        \vspace{0.5cm}
+         $\cdots$\\
+         \vspace{0.5cm}
+        Eu não dei por esta mudança,\\
+Tão simples, tão certa, tão\\ \raggedleft fácil:\\
+\vspace{0.125cm}
+\raggedright— Em que espelho ficou\\ \raggedleft perdida\\
+\vspace{0.125cm}
+\raggedright a minha face?
+
+ };
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Cecília Meireles}\\
+        ($1901$ - $1964$)\\
+        \vspace{0.5cm}
+	
+
+   \includegraphics[scale=0.35]{CM.jpg}
+  	\centering
+  
+    };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Aninha\\ e Suas Pedras}}\\
+        \vspace{0.5cm}
+         $\cdots$\\
+         \vspace{0.5cm}
+Toma a tua parte.\\
+Vem a estas páginas\\
+e não entraves seu uso\\
+aos que têm sede.
+
+ };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Cora Coralina}\\
+        ($1889$ - $1985$)\\
+        \vspace{0.5cm}
+           \includegraphics[scale=0.45]{ALGB.jpg}
+  	\centering
+  
+    };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Porquinho\\ da índia}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+— O meu porquinho-da-índia foi minha primeira namorada.
+ };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Manuel Bandeira}\\
+        ($1886$ - $1968$)\\
+        \vspace{0.5cm}
+	
+
+   \includegraphics[scale=0.5]{MB.jpg}
+  	\centering
+  
+    };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Moinho de versos}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+ vai vir o dia\\
+ quando tudo que eu diga\\
+seja poesia
+
+ };
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Leminski}\\
+        ($1944$ - $1989$)\\
+        \vspace{0.5cm}
+	
+
+   \includegraphics[scale=0.25]{BL2.jpg}
+  	\centering
+  
+    };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Canção do exílio}}\\
+        \vspace{0.5cm}
+
+$\cdots$\\
+\vspace{0.5cm}
+Não permita Deus que eu\\ \raggedleft morra,\\
+\vspace{0.125cm}
+\raggedright Sem que eu volte para lá;\\
+Sem que desfrute os primores\\
+Que não encontro por cá;\\
+Sem qu’inda aviste as\\ \raggedleft palmeiras,\\
+\vspace{0.125cm}
+\raggedright Onde canta o Sabiá.
+
+ };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Gonçalves Dias}\\
+        ($1823$ - $1864$)\\
+        \vspace{0.5cm}
+	
+
+ \includegraphics[angle=45, scale=0.075]{GD.png}
+  	\centering
+  };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Erro português}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+ Fosse uma manhã de sol\\
+O índio tinha despido\\
+O português.
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Oswald de Andrade}\\
+        ($1890$ - $1954$)\\
+        \vspace{0.5cm}
+	
+
+   \includegraphics[scale=0.5]{ODA.jpg}
+  	\centering
+  };
+\end{tikzpicture}\hspace{0.27875cm} \begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Eras}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+ Encostado na Porta da Tarde\\ \raggedleft estava um caramujo.\\
+ \vspace{0.125cm}
+\raggedright Estavas um caramujo - disse o\\ \raggedleft menino\\
+\vspace{0.125cm}
+\raggedright Porque a Tarde é oca e não pode ter porta.\\
+A porta eras.\\
+Então é tudo faz de conta\\ \raggedleft como antes?\\
+};
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Manoel de Barros}\\
+        ($1916$ - $2014$)\\
+        \vspace{0.5cm}
+	
+
+  \includegraphics[scale=0.75]{MDB.png}
+  	\centering
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{O Navio Negreiro}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Mas é infâmia demais!\\ \raggedleft \dots Da etérea plaga\\
+\vspace{0.125cm}
+\raggedright Levantai-vos, heróis do Novo\\ \raggedleft Mundo!\\
+\vspace{0.125cm}
+\raggedright Andrada! arranca esse pendão\\ \raggedleft dos ares!\\
+\vspace{0.125cm}
+\raggedright Colombo! fecha a porta dos\\ \raggedleft teus mares!\\
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Castro Alves}\\
+        ($1847$ - $1871$)\\
+        \vspace{0.5cm}
+	
+
+\includegraphics[angle=45, scale=2]{CAN.png}
+  	\centering
+  };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Passa uma\\ borboleta}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+O perfume é que tem perfume\\ \raggedleft no perfume da flor\\
+\vspace{0.125cm}
+\raggedright A borboleta é apenas\\ \raggedleft borboleta\\
+\vspace{0.125cm}
+\raggedright E a flor é apenas a flor.
+
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Alberto Caeiro}\\
+        ($1889$ - $1915$)\\
+        \vspace{0.5cm}
+	
+  \includegraphics[scale=1]{ABC.png}
+  	\centering
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Para ser grande}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+\justify Assim em cada lago a lua toda\\
+\vspace{0.125cm}
+\raggedright Brilha, porque alta vive.
+};
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Ricardo Reis}\\
+        ($1887$ - $1935$)\\
+        \vspace{0.5cm}
+	
+  \includegraphics[scale=1]{RR.png}
+  	\centering
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Todas as cartas de amor}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+\justify (Todas as palavras esdrúxulas,\\
+\raggedright Como os sentimentos\\ \raggedleft esdrúxulos,\\
+\vspace{0.125cm}
+\raggedright São naturalmente\\
+Ridículas.)
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Álvaro de Campos}\\
+        ($1890$ - $1935$)\\
+        \vspace{0.5cm}
+	
+  \includegraphics[scale=1]{AC.png}
+  	\centering
+  };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Autopsicografia}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+E assim nas calhas de roda\\
+Gira, a entreter a razão,\\
+Esse comboio de corda\\
+Que se chama coração.
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Fernando Pessoa}\\
+        ($1888$ - $1935$)\\
+        \vspace{0.5cm}
+	
+  \includegraphics[scale=1]{FP.png}
+  	\centering
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Psicologia de um vencido}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Anda a espreitar meus olhos\\ \raggedleft para roê-los,\\
+\vspace{0.125cm}
+\raggedright E há-de deixar-me apenas os\\ \raggedleft cabelos,\\
+\vspace{0.125cm}
+\raggedright Na frialdade inorgânica da\\ \raggedleft terra!\\
+};
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Augusto dos Anjos}\\
+        ($1884$ - $1914$)\\
+        \vspace{1.5cm}
+        
+	\begin{center}
+	{\textcolor{red}{\fontsize{5cm}{6cm}\selectfont \textbf{\textsf{EU}}}}
+	\end{center}
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Amor é o fogo}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Mas como causar pode seu\\ \raggedleft favor\\
+\vspace{0.125cm}
+\raggedright Nos corações humanos\\ \raggedleft amizade,\\
+\vspace{0.125cm}
+\raggedright Se tão contrário a si é o\\ \raggedleft mesmo Amor?\\
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Luís de Camões}\\
+        ($1524$ - $1580$)\\
+        \vspace{0.5cm}
+	
+\includegraphics[angle=45, scale=0.5]{C.png}
+  	\centering
+  };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Meus oitos anos}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Que amor, que sonhos,\\ \raggedleft que flores,\\
+\vspace{0.125cm}
+\raggedright Naquelas tardes fagueiras\\
+À sombra das bananeiras,\\
+Debaixo dos laranjais!
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Casimiro de Abreu}\\
+        ($1839$ - $1860$)\\
+        \vspace{0.5cm}
+	
+\includegraphics[scale=0.45]{CSAB.jpg}
+  	\centering
+\emph{Maria Leontina Franco}
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Arda de raiva}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Durmo feliz sobre o suave riso\\
+De uns lábios de mulher\\ \raggedleft gentis, ufanos;\\
+\vspace{0.125cm}
+\raggedright E o mais que os homens são desprezo e piso.
+
+};
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Junqueira Freire}\\
+        ($1832$ - $1855$)\\
+        \vspace{0.5cm}
+        \includegraphics[scale=0.45]{JF.jpg}
+  	\centering
+
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Pobre amor}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Não te rias de mim, meu anjo\\ \raggedleft lindo!\\
+\vspace{0.125cm}
+\raggedright Por ti - as noites eu velei\\ \raggedleft chorando,\\
+\vspace{0.125cm}
+\raggedright Por ti - nos sonhos morrerei\\ \raggedleft sorrindo!\\
+
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Álvares de Azevedo}\\
+        ($1831$ - $1852$)\\
+        \vspace{0.5cm}
+  	  \includegraphics[scale=0.2]{ADA.jpg}
+  	\centering
+
+  };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Antes do nome}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Em momentos de graça,\\ \raggedleft  infrequentíssimos,\\
+\vspace{0.125cm}
+\raggedright se poderá apanhá-la:\\ \raggedleft um peixe vivo com a mão.\\
+\vspace{0.125cm}
+\raggedright puro susto e terror.
+
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Adelia Padro}\\
+        ($1935$ - )\\
+        \vspace{0.5cm}
+        \includegraphics[scale=0.3]{AP.jpg}
+  	\centering
+
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{No corpo}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Agora são apenas esta\\
+contração (este clarão)\\
+do maxilar dentro do rosto.\\
+\vspace{0.25cm}
+A poesia é o presente.
+
+};
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Ferreira Gullar}\\
+        ($1930$ - $2016$)\\
+        \vspace{0.5cm}
+  	  \includegraphics[scale=0.75]{FC.jpg}
+  	\centering
+
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Poeminha\\ do Contra}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Eles passarão\dots\\
+Eu passarinho.
+
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Mario Quintana}\\
+        ($1906$ - $1994$)\\
+        \vspace{0.5cm}
+  	  \includegraphics[scale=0.3]{MQQQ.jpg}
+  	\centering
+
+  };
+\end{tikzpicture}
+
+\pagebreak
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Desmembramento de um semicírculo}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Mas no fundo sabemos\\
+que o que importa mesmo\\
+é roçar a superfície negra\\
+da pele dos anjos\\
+que está vivo\\
+que não dorme.
+
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Matilde Campilho}\\
+        ($1982$ - )\\
+        \vspace{0.5cm}
+  };
+  \fill[red] (2.65,5.15)rectangle(3.65,6.15); 
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Cabeceira}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Dito isto\\
+\raggedright o livro de cabeceira cai no\\ \raggedleft chão.\\
+\vspace{0.125cm}
+\raggedright Tua mão desliza\\
+distraidamente?\\
+sobre a minha mão.
+
+};
+\end{tikzpicture}
+
+\vspace{5.025cm}
+
+\noindent\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Ana Cristina Cesar}\\
+        ($1952$ - $1983$)\\
+        \vspace{0.5cm}
+  	  	  \includegraphics[scale=0.175]{ACCA3.jpg}
+  	\centering
+  };
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+	%\draw[rounded corners=0.2cm] (0.4,0.4) rectangle (\cardwidth - 0.4,\cardheight -0.4);
+	
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+       {\Large \textsc{Alma Luz}}\\
+        \vspace{0.5cm}
+$\cdots$\\
+\vspace{0.5cm}
+Pesa como pesa uma ausência \\
+E a lágrima que não chorou\\
+\raggedright Tem o imaterial peso de uma\\ \raggedleft solidão\\
+\vspace{0.125cm}
+\raggedright No meio de outros. 
+
+};
+\end{tikzpicture}\hspace{0.27875cm}\begin{tikzpicture}
+    \draw[rounded corners=0.5cm] (0,0) rectangle (\cardwidth,\cardheight);
+
+    \node[text width=(\cardwidth-\strippadding-\stripwidth)*1cm,below right] at (\stripwidth,\cardheight-\textpadding) {
+        {\Large Clarice Lispector}\\
+        ($1920$ - $1977$)\\
+        \vspace{0.5cm}
+
+  \includegraphics[scale=0.5]{CL.png}
+  	\centering
+
+  };
+\end{tikzpicture}
+
+
+
+\end{document}

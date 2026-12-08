@@ -1,0 +1,477 @@
+
+\documentclass[
+	% -- opções da classe memoir --
+	article,			% indica que é um artigo acadêmico
+	12pt,				% tamanho da fonte
+	oneside,			% para impressão apenas no recto. Oposto a twoside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE % títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	sumario=tradicional
+	]{abntex2}
+
+% ---
+% Pacotes fundamentais 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{nomencl} 			% Lista de simbolos
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+% ---
+
+% ---
+% Pacotes adicionais, usados apenas no âmbito do Modelo Canônico do abnteX2
+% ---
+\usepackage{lipsum}				% para geração de dummy text
+%\usepackage{enumerate}
+%Símbolos
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{relsize}
+\usepackage{xcolor}
+\usepackage{cancel}
+%Gráfico
+\usepackage{tikz}
+\usepackage{pgfplots} 
+\usetikzlibrary{patterns}
+\usetikzlibrary{angles}
+\usetikzlibrary {arrows.meta}
+\usetikzlibrary {3d}
+%controle
+\usepackage{mathtools}
+\newtheorem{definir}{defin.} 
+\newtheorem{obs}{obs.}
+% ---
+		
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+% ---
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% --- Informações de dados para CAPA e FOLHA DE ROSTO ---
+\titulo{Notas Breves de Cálculo II}
+\tituloestrangeiro{}
+
+\autor{
+Lucas Dabin Lupo Cho\thanks{``Constar currículo sucinto de cada autor, com 
+vinculação corporativa e endereço de contato.''} }
+
+\local{Brasil}
+\data{2025}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={Modelo de artigo científico com abnTeX2},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{atigo científico}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ---
+% Altera as margens padrões
+% ---
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+% ---
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% Espaçamento simples
+\SingleSpacing
+
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+%\selectlanguage{english}
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+
+%---
+%
+% Se desejar escrever o artigo em duas colunas, descomente a linha abaixo
+% e a linha com o texto ``FIM DE ARTIGO EM DUAS COLUNAS''.
+% \twocolumn[    		% INICIO DE ARTIGO EM DUAS COLUNAS
+%
+%---
+
+% página de titulo principal (obrigatório)
+\maketitle
+
+
+% titulo em outro idioma (opcional)
+
+
+
+% resumo em português
+\begin{resumoumacoluna}
+Essas anotações tinham a finalidade de introduzir o referido aluno \emph{de jure} ao cálculo \(2\), \emph{de facto} foi um convite dado pelo docente a sua loucura e capricho. Infelizmente, não me recordo de seu nome, mas posso descrevê-lo com a memória e rumores: calvo, latino-hispânico — momentos certos falara mais espanhol que português, comumente nos pedia ajuda com tradução — e tendia a se vestir mais como um torcedor peruano que um doutor — título que possuía. Ademais, tinha um caráter exótico para um colegiado, pavio algo curto e honesta sinceridade de transmitir seus saberes e paixões ao pupilo, tudo isso o constituía, vezes muita não o ajudavam nenhum dos dois, célebre é sua reputação como o prof. espanhol que arremessara uma cadeira no aluno. Esse fato, justifica uma sala de apenas dez alunos, quando as outras possuíam mais de 30, porém isso não o compeliu, e se o afetou não o demonstrou. Com isso aprendi e descobri deveras bem, soube do \LaTeX , de Donald Knuth, a graça de um desvairo matemático, a beleza oculta nas miudezas, honestidade, importância da determinação, da ciência e coisas mais sobre ego, nas palavras dele que inda me lembro: ``Senhores ensiná-los-ei como integrar, derivar e diferenciar tudo (abre o Google e pesquisa calculadora de cálculo, mostra uma equação de diversas formas) pronto! Até uma besta pode integrar nos dias de hoje. Formalidades a parte e conteúdo programático dado, mostrarei se forem capazes de pensar e me ouvir uma mera faísca da ciência por trás disso tudo e sua complexidade, aos que me seguirem na jornada sairão das aulas com várias perguntas e nenhuma resposta. Com isso, iluminarei a ciência, mesmo que uma minúscula dela no celebro de vocês. Quase me esqueço, não cobro presença e desde que respondam seu nome na avaliação final, considerem-se feito Cálculo \(2\). Agora vamos à diversão." No fim, sou grato de ter cursado sua aula e só culpo minha timidez de não me ousar mais protagonismo em nossas sextas-feiras.
+ \vspace{\onelineskip}
+ 
+ \noindent
+ \textbf{Palavras-chave}: latex. abntex. editoração de texto.
+\end{resumoumacoluna}
+
+% ]  				% FIM DE ARTIGO EM DUAS COLUNAS
+% ---
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Seção de explicações
+% ----------------------------------------------------------
+\section{Primeiros Papéis}
+
+\subsection{Considere \(f(x) = \sqrt{1 + x}\).}
+% ---&
+\begin{figure}[h!]
+	\caption{Gráfico de \(f(x)\)}
+	\centering
+	\begin{tikzpicture}[scale=1.5]
+		\draw[thin, -Stealth] (0,-0.5) -- (0,2.5) node[right]{$y$};
+		\draw[thin, -Stealth] (-1.25,0) -- (3,0) node[below right]{$x$};
+		
+		\draw[red, thin,domain=-1:2.5,smooth] plot (\x,{(\x + 1)^(1/2)});
+		
+		
+		\fill (0, 1) circle[radius=1pt] node[left]{\(1\)};
+		\fill (-1,0) circle[radius=1pt] node[below]{\(-1\)};
+	\end{tikzpicture}
+	\nota{\(f\) contínua.}
+\end{figure}
+
+\(\therefore x \sim 0 \implies f(x) \sim f(0) = 1.\)
+\begin{align}
+	\therefore f(x) = 1 &+ R_{0}; \hspace{0.5cm} R_{0} = R_{0}(x) = \ ?\\
+		\cancel{1} + x &= {f(x)}^{2} = \left( 1 + R_{0} \right)^{2} = \cancel{1} + 2 R_{0} + \underbrace{{R_{0}}^{2}}_{\ll R_{0} ?}\\
+		x &= 2R_{0} \implies R_{0} = \frac{x}{2}.
+\end{align}
+
+\begin{align}
+	\therefore R_{0}(x) &= O(x), &&\text{ ou } R_{0}(x) = o(1)\\
+	f(x) &= 1 + \frac{x}{2} + R_{1}, \text{ com } R_{1} = R_{1}(x) = O(x^{2}) &&\text{ ou } \frac{R_{1}(x)}{x} = o(1). \\
+	\cancel{1} + \cancel{x} &= {f(x)}^{2} = 1 + 2\left( \frac{x}{2} + R_{1} \right) + \left( \frac{x}{2} + R_{1} \right)^{2}\\ 
+	&= \cancel{1} + \cancel{x} + 2R_{1} + \frac{\!\hphantom{^2}x^{2}\!}{4} + \underbrace{\frac{\cancel{2}x}{\cancel{2}}R_{1}}_{O(x^{3})} + \underbrace{{R_{1}}^{2}}_{O(x^{4})}
+\end{align}
+
+\[\therefore 2R_{1} = - \frac{\!\hphantom{^2}x^{2}\!}{4} \implies R_{1} = - \frac{\!\hphantom{^2}x^{2}\!}{8}.\]
+
+\begin{align}
+	\therefore f(x) &= 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + R_{2}, \text{ com } R_{2}(x) = O(x^{3}) \hspace{1.5cm} \text{ou } \frac{R_{2}(x)}{x^{2}} = o(1).
+	\\
+	\cancel{1} + \cancel{x} &= {f(x)}^{2} = 1 + 2 \left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + R_{2} \right) + {\left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + R_{2} \right)}^{2}
+	\\
+	&= \cancel{1} + \cancel{x} - \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}} + 2R_{2} + \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}} - 2\frac{\!\hphantom{^2}x^{3}\!}{16} + \underbrace{2\frac{x}{2}R_{2} + \frac{\!\hphantom{^4}x^{4}\!}{64} - 2\frac{\!\hphantom{^2}x^{2}\!}{8}R_{2} + R^{2}}_{O(x^{4}) \text{ ou superior}}
+\end{align}
+
+\[	\therefore \frac{\cancel{2}}{16}x^{3} = \cancel{2}R_{2} \implies R_{2} = \frac{\!\hphantom{^3}x^{3}\!}{16}.\]
+
+\[	\therefore f(x) = 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + R_{3}, \text{ com } R_{3}(x) = O(x^{4}) \hspace{1.25cm} \text{ou } \frac{R_{3}(x)}{x^{3}} = o(1).\]
+% ---&
+\subsubsection{Exercício}
+
+Prove que \(f(x)\) não pode ser um polinômio.
+\begin{proof}
+	Por red. ao absurdo, se \(f(x) = P(x)\) com \(gr  P = n\), tem-se\footnote{\(gr\) significa grau do polinômio.\\
+		
+	Podemos adaptar essa mesma prova na escrita:\\
+	
+	Assuma que exista o \(f(x)\) é um polinômio, assim temos que possuiu grau dois. Contudo se observarmos sua operação nota-se ter grau um, isso leva ao absurdo, pois nenhum quadrado de polinômio pode ser ímpar pois é sempre par, \(2n\).}:
+	
+	\[\underbrace{1 + x}_{gr = 1} = {f(x)}^{2} = \underbrace{{P(x)}^{2}}_{gr = 2n} \text{ , absurdo, pois } n \in \mathbb{N}.\qedhere\]
+\end{proof}
+
+\subsection{Continuação}
+
+Logo tem-se: \[f(x) = 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + \cdots + a_{n}x^{n} + R_{n}(x), \hspace{0.5cm} \text{com }  \frac{R_{n}(x)}{x^{n}} = o(1).\]
+
+Como calcular \(a_{n}\) para todo \(n \in \mathbb{N}\)?\\
+
+Por exemplo, para \(a_{4}\) tem-se que:
+\begin{align}
+	\cancel{1} + \cancel{x} &= {f(x)}^{2} = 1 + 2 \left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + R_{3} \right) + {\left( \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} + R_{3} \right)}^{2}\\
+	&\begin{aligned}
+		= \cancel{1} + \cancel{x} - \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}}+ \cancel{\frac{\!\hphantom{^3}x^{3}\!}{8}} + 2R_{3} + \cancel{\frac{\!\hphantom{^2}x^{2}\!}{4}} &- \cancel{2\frac{\!\hphantom{^3}x^{3}\!}{16}} + 2\frac{\!\hphantom{^4}x^{4}\!}{32}\\
+		&+ \frac{x}{2}R_{3} + \frac{\!\hphantom{^4}x^{4}\!}{64} - 2\frac{\!\hphantom{^5}x^{5}\!}{8 \cdot 16} - \frac{\!\hphantom{^2}x^{2}\!}{8}R_{3} + \underbrace{O(x^{5})}_{\text{ou superior}}
+	\end{aligned}\\
+	\therefore 2R_{3} &= -x^{4}\left(\frac{2}{32} + \frac{1}{64}\right) = -x^{4}\frac{4 + 1}{64} \implies R_{3} = - \frac{5}{128}x^{4}.
+\end{align}
+
+\[	\therefore f(x) = 1 + \frac{x}{2} - \frac{\!\hphantom{^2}x^{2}\!}{8} + \frac{\!\hphantom{^3}x^{3}\!}{16} - \frac{5}{128}x^{4} + R_{4}(x), \text{ com } R_{4}(x) = O(x^{5}) \hspace{0.5 cm} \text{ou } \frac{R_{4}(x)}{x^{4}} = o(1).\]
+
+\subsection{Fórmula do Binômio e generalizações.}
+\begin{align*}
+	\left(1+x\right)^{2} &= 1 + 2x + x^{2}&&\\
+	\left(1+x\right)^{3} &= 1 + 3x + 3x^{2} + x^{3}&&
+\end{align*}
+Em geral, para \(n \in \mathbb{N}\) tem-se:
+\begin{align*}
+	\left(1+x\right)^{n} &= \sum^{n}_{k = 0} \binom{n}{k} x^{k}\\
+	&= 1 + nx + \frac{n\left(n - 1\right)}{2}x^{2} + \frac{n\left(n - 1\right)\left(n - 2\right)}{3}x^{3} + \cdots + nx^{n-1} + x^{n} 
+\end{align*}
+
+Onde\[\binom{n}{k} x^{k} = \frac{n!}{\left(n - k\right)!\,k!} = \frac{n\left(n - 1\right)\cdots\left(n - k + 1\right)}{k!}.\]
+
+Em particular:
+\begin{align*}
+	\binom{n}{0} &= \frac{n!}{n!}; && \binom{n}{1} = n,\\
+	\binom{n}{2} &= \frac{n\left(n - 1\right)}{2!}; && \binom{n}{3} = \frac{n\left(n - 1\right)\left(n - 2\right)}{3!},\\
+	\binom{n}{n - 1} &= \frac{n!}{\left(n - 1\right)!} = n; && \binom{n}{n} = 1,
+\end{align*}
+
+Agora, para \(r \notin \mathbb{N}\)
+\[\left( 1+ x \right)^{r} =^{?} 1 + rx + \frac{r\left( r - 1 \right)}{2!} x^{2} + \frac{r\left( r - 1 \right)\left(r - 2\right)}{3!} x^{3} + \dots\]
+\begin{align*}
+	\binom{r}{k} &= \frac{r\left(r - 1\right) \cdots \left(r - k + 1\right)}{k!} && \forall k > 0\\
+	\binom{r}{0} &= 1 && \text{se } k = 0\\
+	\binom{r}{k} &= 0 && \forall k < 0.\\
+\end{align*}
+
+\subsubsection{Exemplos:}
+
+\begin{enumerate}[label=(\alph*)]
+	\item Se \(r = -1\)
+	\[\binom{-1}{k} = \frac{-1\overset{-2}{\left(-1 - 1\right)} \cdots \overset{-k}{\left(-1 - k + 1\right)}}{k!} = \left(-1\right)^{k} \frac{k!}{k!} = \left(-1\right)^{k}\]
+	
+	\item Se \(r = -2\)
+	\[\binom{-2}{k} = \frac{-2\overset{-3}{\left(-2 - 1\right)} \cdots \overset{-\left(k + 1\right)}{\left(-2 - k + 1\right)}}{k!} = \left(-1\right)^{k} \frac{\left(k + 1\right)!}{k!} = \left(-1\right)^{k}\left( k + 1 \right)\]
+	
+	\item \( r = \frac{1}{2}\)
+	\begin{align*}
+		\binom{r}{1} &= r = \frac{1}{2}; && \binom{r}{2} = \frac{\frac{1}{2}\overset{-\frac{1}{2}}{\left( \frac{1}{2} - 1 \right)}}{2!} = \left(-1\right) \frac{1}{2^{2} 2!}\\
+		\binom{r}{3} &= \frac{\frac{1}{2}\left(-\frac{1}{2}\right)\left( \frac{1}{2} - 2 \right)}{3!} = \left(-1\right)^{2} \frac{3}{2^{3} 3!}; && \binom{r}{4} = \left(-1\right)^{3} \frac{3 \cdot 5}{2^{4} 4!}\\
+		\binom{r}{5} &= \left(-1\right)^{4} \frac{3 \cdot 5 \cdot 7}{2^{5} 5!}; && \binom{r}{k} = \left(-1\right)^{k - 1} \frac{\left( 2k - 3 \right)!!}{2^{k} \cdot k!}
+	\end{align*}
+	
+	\begin{obs}
+		para \(\binom{r}{k}\) note que: \[\frac{1}{2} - k + 1 = \frac{1 - 2k + 2}{2} = - \frac{2k - 3}{2}\]
+		E a operação \(!!\) chama-se um duplo fatorial\footnote{É o produto de todos inteiros positivos até \(n\) com a mesma paridade de \(n\).}.
+	\end{obs}
+	
+\end{enumerate}
+\textbf{Caso particular} \(r = 1\): Série geométrica.
+\begin{align*}
+	\frac{1}{1 + x} &= \left( 1 + x \right)^{-1} = \sum^{\infty}_{ k = 0 } \binom{-1}{k} x^{k} = \sum^{\infty}_{k = 0} \left(-1\right)^{k} x^{k}\\
+	&= 1 - x + x^{2} - x^{3} + \cdots + \left( - 1 \right)^{n} x^{n} + \cdots
+\end{align*}
+
+Alternativamente, tem-se:\\
+
+\begin{tabular}{c}
+	\hspace{0.75cm}\(S_{n} = 1 + x + \cdots + x^{n}\)\\
+	\raisebox{0.5cm}{\textbf{(–)}} \(x \cdot S_{n} = x + x^{2} + \cdots + x^{n+1}\)\\
+	\midrule 
+	\(\left( 1 - x \right) S_{n} = 1 - x^{ n + 1 }\) \hspace{1.80cm}
+\end{tabular}
+\(\displaystyle\implies S_{n} = \frac{1 - x^{n+1}}{1 - x} = \frac{1}{1 - x} - \frac{x^{n+1}}{1 - x}\)
+\begin{align*}
+	\therefore \frac{1}{1 + x} &= S_{n} + \frac{x^{n+1}}{1 - x}\\
+	&= 1 + x + \cdots + x^{n} + \underbrace{\frac{x^{n+1}}{1 - x}}_{R_{n}\left(-x\right)}
+\end{align*}
+
+Trocando \(x\) por \(-x\) tem-se:
+\[
+	\frac{1}{1 + x} = 1 - x + x^{2} - x^{3} + \cdots + \left( - 1 \right)^{n} x^{n} + R_{n} \left(-x\right).
+\]
+\textbf{Caso particular} \(r = \frac{1}{2}\):
+\begin{align*}
+	\sqrt{1 + x} &= \left( 1 + x \right)^{\frac{1}{2}} = \sum^{\infty}_{ k = 0 } \binom{\frac{1}{2}}{k} x^{k} = 1 + \sum^{\infty}_{k = 1} \left(-1\right)^{k - 1} \frac{\left(2k - 3\right)!!}{2^{k}\cdot k!} x^{k}\\
+	&= 1 + \frac{1}{2} x - \frac{1}{8} x^{2} + \frac{1}{16} x^{3} - \frac{5}{128} x^{4} + \cdots.
+\end{align*}
+Exemplo: Se \( x = 1 \);
+\[
+f\left(1\right) = \sqrt{2} \approx 1 + \frac{1}{2} - \frac{1}{8} + \frac{1}{16} - \frac{5}{128} = \frac{128 + 64 \overbrace{-16 + 8}^{-8} - 5}{128} = \frac{128 + 51}{128} = \frac{179}{128}.
+\]
+
+Trocando \(x\) por \(-x\) tem-se:
+\[
+\sqrt{1 - x}= f\left(-x\right) =  1 - \frac{x}{2} - \frac{x^{2}}{8} - \frac{x^{3}}{16} - \frac{5}{128} x^{4} - \cdots.
+\]
+
+Trocando \(x\) por \(x^{2}\) acima, resulta:
+\[
+\sqrt{1 - x^{2}}= f\left(-x^{2}\right) =  1 - \frac{x^{2}}{2} - \frac{x^{4}}{8} - \frac{x^{6}}{16} - \frac{5}{128} x^{8} - \cdots.
+\]
+% ---&
+Integrando formalmente a identidade
+\[\frac{1}{1 + x} = 1 - x + x^{2} - x^{3} + \cdots\]
+
+tem-se:
+\[\ln\left( 1 + x\right) = x - \frac{x^{2}}{2} + \frac{x^{3}}{3} - \frac{x^{4}}{4} + \cdots\]
+Analogamente, integrando:
+\[\frac{1}{1 - x} = 1 + x + x^{2} + x^{3} + \cdots\]
+
+tem-se: \(-\ln\left( 1 - x\right) = x + \frac{x^{2}}{2} + \frac{x^{3}}{3} + \frac{x^{4}}{4} + \cdots\)
+\[	\therefore \ln\left( \frac{1 + x}{1 - x} \right) = \ln\left( 1 + x\right) - \ln\left( 1 - x\right) = 2 \left(x + \frac{x^{3}}{3} +\frac{x^{5}}{5} + \cdots\right)\]
+
+\[ \therefore \frac{1}{2} \ln\left( \frac{1 + x}{1 - x} \right) = x + \frac{x^{3}}{3} +\frac{x^{5}}{5} + \cdots
+\]
+Por outro lado, integrando
+\[\frac{1}{1 + x^{2}} = 1 - x^{2} + x^{4} - x^{6} + \cdots\]
+
+tem-se: \[\arctan x = x - \frac{x^{3}}{3} + \frac{x^{5}}{5} - \frac{x^{7}}{7} + \cdots\]
+
+% ---&
+\begin{align}
+	\therefore \arctan ix &= ix - \frac{\left(ix\right)^{3}}{3} + \frac{\left(ix\right)^{5}}{5} - \frac{\left(ix\right)^{7}}{7} + \cdots\\
+	&= ix + i\frac{x^{3}}{3} + i\frac{x^{5}}{5} + i\frac{x^{7}}{7} + \cdots\\
+	&= i \left( x + \frac{x^{3}}{3} + \frac{x^{5}}{5} + \frac{x^{7}}{7} + \cdots \right)
+\end{align}
+
+\begin{obs}
+	Lembre-se da propriedade dos números complexos.\footnote{
+			\(i^{2} = -1 \\
+			i^{3} = -i \\
+			i^{4} = -i^{2} = 1\\
+			i^{5} = i\\
+			i^{6} = i^{2} = -1\\
+			\vdots\)
+	}
+\end{obs}
+\[\therefore -i \arctan ix =  x + \frac{x^{3}}{3} + \frac{x^{5}}{5} + \cdots = \frac{1}{2} \ln\left( \frac{1 + x}{1 - x} \right).\]
+% ---&
+
+\subsubsection{Exercício}
+% ---&
+
+\section{Segundos Papéis}
+
+% ---&
+
+% ---
+% Finaliza a parte no bookmark do PDF, para que se inicie o bookmark na raiz
+% ---
+\bookmarksetup{startatroot}% 
+% ---
+
+% ---
+% Conclusão
+% ---
+\section{Considerações finais}
+
+\begin{citacao}
+\lipsum[2]
+\end{citacao}
+
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliography{abntex2-modelo-references}
+
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Há diversas soluções prontas para glossário em LaTeX. 
+% Consulte o manual do abnTeX2 para obter sugestões.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+%\begin{apendicesenv}
+
+% ----------------------------------------------------------
+%\chapter{Nullam elementum urna vel imperdiet sodales elit ipsum pharetra ligula
+%ac pretium ante justo a nulla curabitur tristique arcu eu metus}
+% ----------------------------------------------------------
+%\lipsum[55-56]
+
+%\end{apendicesenv}
+% ---
+
+% ----------------------------------------------------------
+% Agradecimentos
+% ----------------------------------------------------------
+
+\section*{Agradecimentos}
+Texto sucinto aprovado pelo periódico em que será publicado. Último 
+elemento pós-textual.
+
+\end{document}
